@@ -1,0 +1,16 @@
+# Phase 10 E10-4 confirmation: T=0.75 gate_draw05 vs Phase 5 release, 100 ms/move, 96 games.
+engine:
+  name: NovaZero-Phase10-T075
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase10-T075', '--model', 'artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: movetime
+  movetime_ms: 100
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase5', '--model', 'release/NovaZero2_GMStyle/weights/nnue_primary.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase10/benchmarks/confirm_T075_movetime100.json
+pgn: artifacts/phase10/benchmarks/confirm_T075_movetime100.pgn

@@ -1,0 +1,135 @@
+{
+ "config_path": "configs/smoke_wdl_only.yaml",
+ "config": {
+  "seed": 1234,
+  "device": "auto",
+  "data": {
+   "parquet": "/vercel/sandbox/data/chessfens-00000.parquet",
+   "dataset_id": "Maxlegrec/ChessFENS",
+   "revision": "0d8d4e6bbda49d42e84c3272be026701659a457c",
+   "row_group": 0,
+   "max_rows": 20000,
+   "val_frac": 0.15,
+   "test_frac": 0.15,
+   "out_dir": "artifacts/data_smoke"
+  },
+  "model": {
+   "H": 128,
+   "H2": 64,
+   "sparse_grad": false
+  },
+  "train": {
+   "batch_size": 256,
+   "epochs": 24,
+   "lr": 0.003,
+   "weight_decay": 0.0001,
+   "wdl_weight": 1.0,
+   "policy_weight": 0.0,
+   "train_policy": false,
+   "warmup_frac": 0.1,
+   "grad_clip": 1.0,
+   "amp": true,
+   "max_steps": 0,
+   "log_every": 5,
+   "checkpoint_every": 40,
+   "out_dir": "artifacts/smoke_wdl_only"
+  }
+ },
+ "seed": 1234,
+ "device": "cpu",
+ "amp_requested": true,
+ "amp_active": false,
+ "torch_version": "2.16.0+cpu",
+ "params": 5372421,
+ "steps": 1272,
+ "epochs": 24,
+ "train_rows": 13426,
+ "val_rows": 2881,
+ "elapsed_sec": 18.63,
+ "best_val": {
+  "key": 1.0722267285935874,
+  "metrics": {
+   "n": 2881,
+   "wdl_logloss": 1.0722267285935874,
+   "wdl_brier": 0.24726341748063824,
+   "wdl_accuracy": 0.5282887886150642,
+   "policy_ce": 3.17420800052472,
+   "policy_top1": 0.06525511975008677,
+   "policy_top3": 0.18361679972231865
+  },
+  "epoch": 1,
+  "step": 106
+ },
+ "final_val": {
+  "n": 2881,
+  "wdl_logloss": 1.0722267285935874,
+  "wdl_brier": 0.24726341748063824,
+  "wdl_accuracy": 0.5282887886150642,
+  "policy_ce": 3.17420800052472,
+  "policy_top1": 0.06525511975008677,
+  "policy_top3": 0.18361679972231865
+ },
+ "data_manifest": {
+  "config": {
+   "dataset_id": "Maxlegrec/ChessFENS",
+   "revision": "0d8d4e6bbda49d42e84c3272be026701659a457c",
+   "parquet": "/vercel/sandbox/data/chessfens-00000.parquet",
+   "row_group": 0,
+   "max_rows": 20000,
+   "val_frac": 0.15,
+   "test_frac": 0.15,
+   "seed": 1234
+  },
+  "parquet_sha256": "ddce67ab8a226e225351696ce71344b1616956e7c155f0c82c08624579f982d7",
+  "num_features": 40961,
+  "splits": {
+   "train": {
+    "rows": 13426,
+    "clusters": 13404,
+    "sha256": "df68153bdeda0fea52883dcf53c12b51664fe293bbaec03f47a303d1375aec15",
+    "mean_wdl": [
+     0.27035739034322825,
+     0.4296064632553509,
+     0.30003614661698963
+    ]
+   },
+   "val": {
+    "rows": 2881,
+    "clusters": 2875,
+    "sha256": "d4364cfa5b823c391e3d537f81f7bbe8294a4a025dad6baddee06f9547e85fbe",
+    "mean_wdl": [
+     0.2648224211404127,
+     0.42843493048471176,
+     0.3067426478807476
+    ]
+   },
+   "test": {
+    "rows": 2800,
+    "clusters": 2797,
+    "sha256": "536cab51cba088ec48507f3db859578bde8f0a77065f4355137afd6110ab1193",
+    "mean_wdl": [
+     0.2734304826204934,
+     0.42540141203137294,
+     0.3011681055869226
+    ]
+   }
+  },
+  "stats": {
+   "rows_read": 20000,
+   "skipped_illegal_policy_mismatch": 105,
+   "skipped_no_legal_moves": 0,
+   "skipped_duplicate_position": 788,
+   "skipped_feature_overflow": 0
+  },
+  "leakage_check": {
+   "shared_clusters": 0,
+   "split_unit": "piece_placement + side_to_move",
+   "assignment": "md5(seed:cluster)"
+  },
+  "notes": "Rows are white-to-move canonical positions; features are side-to-move relative."
+ },
+ "checkpoint_sha256": "ed7ab7094b16bf6b772bd3acc935770d242db69b1c6ddc912ac8445d80568a3d",
+ "export_sha256": "e5aa7e925040c824741779e69d968df40d3264d07fc014a8f9d30b9403af00b8",
+ "export_path": "artifacts/smoke_wdl_only/model_export.npz",
+ "metrics_jsonl": "artifacts/smoke_wdl_only/metrics.jsonl"
+}

@@ -1,0 +1,31 @@
+seed: 7
+device: cpu
+model_pt: artifacts/smoke/model.pt
+model_npz: artifacts/smoke/model_export.npz
+selfplay:
+  model: artifacts/smoke/model_export.npz
+  out_dir: artifacts/rl_smoke/selfplay
+  games: 32
+  sims: 64
+  cpuct: 1.5
+  dirichlet_alpha: 0.3
+  dirichlet_eps: 0.25
+  temp_moves: 8
+  temperature: 1.0
+  max_plies: 100
+  seed: 1234
+  threads: 4
+data:
+  dir: artifacts/data_smoke
+  replay_fraction: 0.95
+  max_replay: 13426
+rl:
+  steps: 300
+  batch_size: 128
+  lr: 0.0003
+  weight_decay: 0.0
+  wdl_weight: 1.0
+  policy_weight: 1.0
+  grad_clip: 1.0
+  eval_every: 100
+  out_dir: artifacts/rl_smoke

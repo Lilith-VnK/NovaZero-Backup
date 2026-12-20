@@ -1,0 +1,529 @@
+{
+ "phase": 12,
+ "official_release_unchanged": "release/NovaZero2_GMStyle/",
+ "preservation": {
+  "files_hashed": 977,
+  "mismatched": [],
+  "missing": [],
+  "ok": true
+ },
+ "audit_root_causes": [
+  "Evaluation target is noisy GM-game WDL: held-out CE of Phase 9-11 nets (1.13-1.19) is worse than a constant class-prior predictor (1.097).",
+  "Tiny HalfKP net (H=32/64, 41,601 features) trained on ~400k correlated GM plies cannot learn a useful value function.",
+  "Search is shallow: Phase 5 reaches depth ~6 at 100 ms and ~3 at 6000 nodes; missing modern pruning/ordering dominates play quality.",
+  "Style candidate-margin logic operates on a WDL-derived cp scale, confounding candidate width with temperature and margin.",
+  "No engine-evaluation distillation, no multi-purpose data, no reproducible bank of tactical/endgame oracle labels."
+ ],
+ "audit_data": {
+  "train": {
+   "rows": 407451,
+   "unique_fens": 407451,
+   "games": 7372,
+   "wdl_mean": [
+    0.3782,
+    0.2466,
+    0.3751
+   ],
+   "ce_constant_prior": 1.0808,
+   "ce_uniform": 1.0986
+  },
+  "val": {
+   "rows": 18871,
+   "unique_fens": 18862,
+   "games": 328,
+   "wdl_mean": [
+    0.3467,
+    0.3098,
+    0.3435
+   ],
+   "ce_constant_prior": 1.0973,
+   "ce_uniform": 1.0986
+  },
+  "reported_val": {
+   "phase11_report": {
+    "shared_draw05_full_val_logloss": 1.1317,
+    "cap32_val_logloss": 1.154842
+   },
+   "phase9_report": {
+    "shared_draw05_val_logloss": 1.1898
+   },
+   "validated_ce_constant_prior": 1.0973,
+   "interpretation": "Lower is better; Phase 9-11 nets are above the constant-prior CE."
+  }
+ },
+ "hardware": {
+  "cpu_count": 16,
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "gpu": "none",
+  "mem_total_gb": 12.0
+ },
+ "models": {
+  "main": {
+   "hidden": 256,
+   "export_path": "artifacts/phase12/models/main/nnue768_main.nz12",
+   "export_sha256": "8ab175e0713dde092cd02f8b57485d61fc1cbc68f83da05ddccbc7922172e823",
+   "best_epoch": 2,
+   "val_sf_cp_mae": 154.16,
+   "val_sf_cp_pearson": 0.5537,
+   "val_sf_sign_acc": 0.7084
+  },
+  "h128": {
+   "hidden": 128,
+   "export_path": "artifacts/phase12/models/h128/nnue768_h128.nz12",
+   "export_sha256": "f32b529f3c95a8a33ae2244a2003058e2835b3744868d56619350b76b815fb5e",
+   "best_epoch": 2,
+   "val_sf_cp_mae": 153.96,
+   "val_sf_cp_pearson": 0.543,
+   "val_sf_sign_acc": 0.7068
+  },
+  "wdl_game": {
+   "hidden": 256,
+   "export_path": "artifacts/phase12/models/wdl_game/nnue768_wdl_game.nz12",
+   "export_sha256": "e69c2a98196a668fca925415bffc7b6953330407137a3efe0a226ea86f4c2c05",
+   "best_epoch": 2,
+   "val_sf_cp_mae": 389.61,
+   "val_sf_cp_pearson": 0.4234,
+   "val_sf_sign_acc": 0.6726
+  }
+ },
+ "eval_quality": {
+  "test_v4": {
+   "n": 7064,
+   "target_cp_mean": 29.669733861834654,
+   "target_cp_std": 350.5854992888239,
+   "constant_zero_mae": 219.4364382785957,
+   "models": {
+    "main": {
+     "mae_cp": 183.27735568083125,
+     "rmse_cp": 294.5664770087752,
+     "bias_cp": -7.9432587897503115,
+     "pearson": 0.5592580172746885,
+     "sign_accuracy": 0.7214043035107588,
+     "sign_accuracy_nontiny": 0.7804662142224845,
+     "phases": {
+      "opening": {
+       "n": 2588,
+       "mae_cp": 72.76798232901594,
+       "pearson": 0.5027344256006974,
+       "sign_accuracy": 0.7534775888717156
+      },
+      "middlegame": {
+       "n": 3713,
+       "mae_cp": 235.13715257565772,
+       "pearson": 0.5457472556249774,
+       "sign_accuracy": 0.7015890115809319
+      },
+      "endgame": {
+       "n": 763,
+       "mae_cp": 305.74502588267563,
+       "pearson": 0.6196094295280555,
+       "sign_accuracy": 0.709043250327654
+      }
+     }
+    },
+    "h128": {
+     "mae_cp": 187.31975505761287,
+     "rmse_cp": 301.65467911326164,
+     "bias_cp": -15.345329625243563,
+     "pearson": 0.5298452375905187,
+     "sign_accuracy": 0.7175821064552661,
+     "sign_accuracy_nontiny": 0.7657125995868987,
+     "phases": {
+      "opening": {
+       "n": 2588,
+       "mae_cp": 72.88529014499021,
+       "pearson": 0.48223636713325513,
+       "sign_accuracy": 0.7604327666151468
+      },
+      "middlegame": {
+       "n": 3713,
+       "mae_cp": 241.57234674590217,
+       "pearson": 0.5191904937747505,
+       "sign_accuracy": 0.6910853757069755
+      },
+      "endgame": {
+       "n": 763,
+       "mae_cp": 311.45674359660256,
+       "pearson": 0.5795398114851712,
+       "sign_accuracy": 0.7011795543905636
+      }
+     }
+    },
+    "wdl_game": {
+     "mae_cp": 393.3708901418413,
+     "rmse_cp": 519.5618532596625,
+     "bias_cp": 21.606073861863646,
+     "pearson": 0.3797296301465607,
+     "sign_accuracy": 0.6534541336353341,
+     "sign_accuracy_nontiny": 0.6957804662142225,
+     "phases": {
+      "opening": {
+       "n": 2588,
+       "mae_cp": 289.87402810326773,
+       "pearson": 0.36929036614033545,
+       "sign_accuracy": 0.6897217928902627
+      },
+      "middlegame": {
+       "n": 3713,
+       "mae_cp": 455.4431462976334,
+       "pearson": 0.37219078158501645,
+       "sign_accuracy": 0.632103420414759
+      },
+      "endgame": {
+       "n": 763,
+       "mae_cp": 442.3559384372178,
+       "pearson": 0.461717069655725,
+       "sign_accuracy": 0.6343381389252949
+      }
+     }
+    }
+   }
+  },
+  "test_b3": {
+   "n": 7774,
+   "target_cp_mean": 11.409184461023926,
+   "target_cp_std": 221.29530139006096,
+   "constant_zero_mae": 130.10432209930536,
+   "models": {
+    "main": {
+     "mae_cp": 134.01016648551908,
+     "rmse_cp": 201.14936576197874,
+     "bias_cp": 9.246817470356872,
+     "pearson": 0.47093531769814395,
+     "sign_accuracy": 0.6614355544121431,
+     "sign_accuracy_nontiny": 0.7526119402985074,
+     "phases": {
+      "opening": {
+       "n": 1258,
+       "mae_cp": 37.45060671747193,
+       "pearson": 0.5933540136754342,
+       "sign_accuracy": 0.739268680445151
+      },
+      "middlegame": {
+       "n": 3260,
+       "mae_cp": 127.21948230389185,
+       "pearson": 0.4331622105279751,
+       "sign_accuracy": 0.6374233128834356
+      },
+      "endgame": {
+       "n": 3256,
+       "mae_cp": 178.11629566866034,
+       "pearson": 0.49160228441344744,
+       "sign_accuracy": 0.6554054054054054
+      }
+     }
+    },
+    "h128": {
+     "mae_cp": 133.0293011773652,
+     "rmse_cp": 201.07261416713266,
+     "bias_cp": -1.5922873806058502,
+     "pearson": 0.46084594256707834,
+     "sign_accuracy": 0.6553897607409314,
+     "sign_accuracy_nontiny": 0.7451492537313433,
+     "phases": {
+      "opening": {
+       "n": 1258,
+       "mae_cp": 33.992514439024525,
+       "pearson": 0.5800803473668442,
+       "sign_accuracy": 0.7742448330683624
+      },
+      "middlegame": {
+       "n": 3260,
+       "mae_cp": 126.2412160044856,
+       "pearson": 0.4179011814103733,
+       "sign_accuracy": 0.6187116564417178
+      },
+      "endgame": {
+       "n": 3256,
+       "mae_cp": 178.08993857921413,
+       "pearson": 0.4827795351384024,
+       "sign_accuracy": 0.6461916461916462
+      }
+     }
+    },
+    "wdl_game": {
+     "mae_cp": 395.98641996962766,
+     "rmse_cp": 504.3329227501228,
+     "bias_cp": 47.901827252111275,
+     "pearson": 0.3718063230192752,
+     "sign_accuracy": 0.6448417802932853,
+     "sign_accuracy_nontiny": 0.7097014925373134,
+     "phases": {
+      "opening": {
+       "n": 1258,
+       "mae_cp": 257.82788927708594,
+       "pearson": 0.46060031524002115,
+       "sign_accuracy": 0.7273449920508744
+      },
+      "middlegame": {
+       "n": 3260,
+       "mae_cp": 402.2917206594275,
+       "pearson": 0.3205938433123168,
+       "sign_accuracy": 0.6162576687116564
+      },
+      "endgame": {
+       "n": 3256,
+       "mae_cp": 443.0528055232119,
+       "pearson": 0.41430393152494766,
+       "sign_accuracy": 0.6415847665847666
+      }
+     }
+    }
+   }
+  },
+  "test_b4": {
+   "n": 9027,
+   "target_cp_mean": 13.095380525091393,
+   "target_cp_std": 245.37967246213276,
+   "constant_zero_mae": 140.07820981499944,
+   "models": {
+    "main": {
+     "mae_cp": 139.50660053730405,
+     "rmse_cp": 216.77921685907543,
+     "bias_cp": 3.557848583516078,
+     "pearson": 0.48046693038578503,
+     "sign_accuracy": 0.6579151434585133,
+     "sign_accuracy_nontiny": 0.7635203224722875,
+     "phases": {
+      "opening": {
+       "n": 1422,
+       "mae_cp": 37.53635264916081,
+       "pearson": 0.5486597038765766,
+       "sign_accuracy": 0.7454289732770746
+      },
+      "middlegame": {
+       "n": 3877,
+       "mae_cp": 133.8282056817185,
+       "pearson": 0.4295025988384745,
+       "sign_accuracy": 0.6352850141862265
+      },
+      "endgame": {
+       "n": 3728,
+       "mae_cp": 184.30725218753068,
+       "pearson": 0.5144556946247671,
+       "sign_accuracy": 0.648068669527897
+      }
+     }
+    },
+    "h128": {
+     "mae_cp": 139.09709331705318,
+     "rmse_cp": 218.63785157048468,
+     "bias_cp": -2.7483452512536823,
+     "pearson": 0.46387686187347776,
+     "sign_accuracy": 0.6643403123961449,
+     "sign_accuracy_nontiny": 0.7709103123950286,
+     "phases": {
+      "opening": {
+       "n": 1422,
+       "mae_cp": 34.94718630653813,
+       "pearson": 0.5424870039328245,
+       "sign_accuracy": 0.7686357243319268
+      },
+      "middlegame": {
+       "n": 3877,
+       "mae_cp": 134.20932531618936,
+       "pearson": 0.3861656482117855,
+       "sign_accuracy": 0.6213567191127161
+      },
+      "endgame": {
+       "n": 3728,
+       "mae_cp": 183.90692279889367,
+       "pearson": 0.5109699337085478,
+       "sign_accuracy": 0.6692596566523605
+      }
+     }
+    },
+    "wdl_game": {
+     "mae_cp": 396.032776233609,
+     "rmse_cp": 504.36301104606156,
+     "bias_cp": 41.95639131893757,
+     "pearson": 0.35178892068383594,
+     "sign_accuracy": 0.6397474243934862,
+     "sign_accuracy_nontiny": 0.7245549210614712,
+     "phases": {
+      "opening": {
+       "n": 1422,
+       "mae_cp": 278.67148196412205,
+       "pearson": 0.46872308958970615,
+       "sign_accuracy": 0.739803094233474
+      },
+      "middlegame": {
+       "n": 3877,
+       "mae_cp": 426.06329477227683,
+       "pearson": 0.26854469711067247,
+       "sign_accuracy": 0.6033015217952025
+      },
+      "endgame": {
+       "n": 3728,
+       "mae_cp": 409.56803376493826,
+       "pearson": 0.4303434264015069,
+       "sign_accuracy": 0.6394849785407726
+      }
+     }
+    }
+   }
+  }
+ },
+ "tactical": {
+  "definition": "|SF depth-10 cp| >= 250 rows sampled from frozen test_v4 + gm_broadcast_v3 test",
+  "n": 90,
+  "mean_cp_loss": 394.93333333333334,
+  "median_cp_loss": 81.0,
+  "p90_cp_loss": 539.2,
+  "hit_rate_loss_le_50cp": 0.4222222222222222,
+  "blunder_rate_loss_gt_200cp": 0.2777777777777778,
+  "mate_positions": 2,
+  "mate_found": 2
+ },
+ "endgame": {
+  "b3": {
+   "n": 150,
+   "mean_cp_loss": 123.50666666666666,
+   "median_cp_loss": 36.0,
+   "p90_cp_loss": 429.49999999999966,
+   "hit_rate_loss_le_50cp": 0.58,
+   "blunder_rate_loss_gt_200cp": 0.23333333333333334,
+   "mate_positions": 0,
+   "mate_found": 0
+  },
+  "b4": {
+   "n": 150,
+   "mean_cp_loss": 119.46,
+   "median_cp_loss": 23.0,
+   "p90_cp_loss": 489.69999999999993,
+   "hit_rate_loss_le_50cp": 0.6333333333333333,
+   "blunder_rate_loss_gt_200cp": 0.18,
+   "mate_positions": 0,
+   "mate_found": 0
+  }
+ },
+ "gm_identity": {
+  "gm_v3_test": {
+   "n": 100,
+   "mean_cp_loss": 248.05,
+   "median_cp_loss": 106.0,
+   "p90_cp_loss": 663.2,
+   "hit_rate_loss_le_50cp": 0.42,
+   "blunder_rate_loss_gt_200cp": 0.43,
+   "mate_positions": 0,
+   "mate_found": 0,
+   "human_top_move": {
+    "n": 100,
+    "mean_cp_loss": 23.78,
+    "median_cp_loss": 1.0
+   },
+   "top1_human_agreement": 0.29,
+   "note": "candidate has no policy head; agreement is measured on the searched move"
+  },
+  "gm_v4_test": {
+   "n": 100,
+   "mean_cp_loss": 178.26,
+   "median_cp_loss": 32.5,
+   "p90_cp_loss": 603.6000000000004,
+   "hit_rate_loss_le_50cp": 0.58,
+   "blunder_rate_loss_gt_200cp": 0.29,
+   "mate_positions": 0,
+   "mate_found": 0,
+   "human_top_move": {
+    "n": 100,
+    "mean_cp_loss": 129.46,
+    "median_cp_loss": 4.5
+   },
+   "top1_human_agreement": 0.29,
+   "note": "candidate has no policy head; agreement is measured on the searched move"
+  }
+ },
+ "benchmarks": {
+  "nz12_vs_maia1100": {
+   "candidate": "nz12_main",
+   "opponent": "Maia 1100",
+   "time_control": "movetime:100",
+   "opponent_time_control": "nodes:1",
+   "time_control_label": "100 ms/move",
+   "games": 24,
+   "wins": 9,
+   "draws": 4,
+   "losses": 11,
+   "score": 0.4583,
+   "elo": -29.0,
+   "elo_ci95": 130.0,
+   "overruns": 0,
+   "candidate_forfeits": 0,
+   "candidate_mean_move_s": 0.0864,
+   "wall_seconds": 20.5
+  },
+  "nz12_vs_maia1500": {
+   "candidate": "nz12_main",
+   "opponent": "Maia 1500",
+   "time_control": "movetime:100",
+   "opponent_time_control": "nodes:1",
+   "time_control_label": "100 ms/move",
+   "games": 24,
+   "wins": 1,
+   "draws": 4,
+   "losses": 19,
+   "score": 0.125,
+   "elo": -338.0,
+   "elo_ci95": 168.9,
+   "overruns": 0,
+   "candidate_forfeits": 0,
+   "candidate_mean_move_s": 0.0842,
+   "wall_seconds": 16.8
+  },
+  "nz12_vs_phase5_movetime100": {
+   "candidate": "nz12_main",
+   "opponent": "NovaZero2_GMStyle_obj",
+   "time_control": "movetime:100",
+   "opponent_time_control": "movetime:100",
+   "time_control_label": "100 ms/move",
+   "games": 48,
+   "wins": 47,
+   "draws": 1,
+   "losses": 0,
+   "score": 0.9896,
+   "elo": 791.1,
+   "elo_ci95": 344.1,
+   "overruns": 0,
+   "candidate_forfeits": 0,
+   "candidate_mean_move_s": 0.0792,
+   "wall_seconds": 15.3
+  },
+  "nz12_vs_phase5_nodes12000": {
+   "candidate": "nz12_main",
+   "opponent": "NovaZero2_GMStyle_obj",
+   "time_control": "nodes:12000",
+   "opponent_time_control": "nodes:12000",
+   "time_control_label": "12000 nodes/move",
+   "games": 48,
+   "wins": 48,
+   "draws": 0,
+   "losses": 0,
+   "score": 1.0,
+   "elo": 791.1,
+   "elo_ci95": 50.2,
+   "overruns": 0,
+   "candidate_forfeits": 0,
+   "candidate_mean_move_s": 0.0175,
+   "wall_seconds": 6.6
+  },
+  "nz12_vs_phase5_nodes6000": {
+   "candidate": "nz12_main",
+   "opponent": "NovaZero2_GMStyle_obj",
+   "time_control": "nodes:6000",
+   "opponent_time_control": "nodes:6000",
+   "time_control_label": "6000 nodes/move",
+   "games": 48,
+   "wins": 46,
+   "draws": 2,
+   "losses": 0,
+   "score": 0.9792,
+   "elo": 668.8,
+   "elo_ci95": 243.3,
+   "overruns": 0,
+   "candidate_forfeits": 0,
+   "candidate_mean_move_s": 0.0093,
+   "wall_seconds": 5.9
+  }
+ }
+}

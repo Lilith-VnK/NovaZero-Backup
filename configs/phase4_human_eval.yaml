@@ -1,0 +1,29 @@
+# Phase 4 human-likeness evaluation on the public Phase 3 held-out test split.
+seed: 2026
+human_dataset: artifacts/phase3/human_dataset.npz
+split_id: 2
+
+models:
+  primary: artifacts/rl_smoke/promoted/model_export.npz
+  second: artifacts/smoke/model_export.npz
+  style: artifacts/phase3/style/style_net.npz
+
+agreement:
+  max_positions: 3000
+  bootstrap: 1000
+
+hybrid:
+  max_positions: 120
+  max_ply: 80
+  search_depth: 3
+  verify_depth: 4
+  tt_bits: 16
+  objective_margin_cp: 40
+  style_weight: 1.0
+  risk_aversion: 0.5
+  refine_root_moves: 16
+  verify_time_limit: 0.0
+  self_harm_threshold_cp: 150
+
+save_samples: false
+out: artifacts/phase4/human_eval.json

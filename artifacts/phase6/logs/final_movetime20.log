@@ -1,0 +1,30 @@
+<UciProtocol (pid=21457)>: stderr >> Traceback (most recent call last):
+<UciProtocol (pid=21457)>: stderr >>   File "<frozen runpy>", line 198, in _run_module_as_main
+<UciProtocol (pid=21457)>: stderr >>   File "<frozen runpy>", line 88, in _run_code
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/uci.py", line 307, in <module>
+<UciProtocol (pid=21457)>: stderr >>     raise SystemExit(run())
+<UciProtocol (pid=21457)>: stderr >>                      ^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/uci.py", line 300, in run
+<UciProtocol (pid=21457)>: stderr >>     keep, best = engine.handle(line)
+<UciProtocol (pid=21457)>: stderr >>                  ^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/uci.py", line 127, in handle
+<UciProtocol (pid=21457)>: stderr >>     best = self._go(parts[1:], out)
+<UciProtocol (pid=21457)>: stderr >>            ^^^^^^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/uci.py", line 257, in _go
+<UciProtocol (pid=21457)>: stderr >>     res = eng.analyze(self.board)
+<UciProtocol (pid=21457)>: stderr >>           ^^^^^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/hybrid.py", line 92, in analyze
+<UciProtocol (pid=21457)>: stderr >>     type_idx, type_name, type_probs = self.style.position_type(bd)
+<UciProtocol (pid=21457)>: stderr >>                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/style.py", line 397, in position_type
+<UciProtocol (pid=21457)>: stderr >>     probs, _ = self._forward_board(bd)
+<UciProtocol (pid=21457)>: stderr >>                ^^^^^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/style.py", line 390, in _forward_board
+<UciProtocol (pid=21457)>: stderr >>     out = self.forward_features(extract_features(bd))
+<UciProtocol (pid=21457)>: stderr >>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<UciProtocol (pid=21457)>: stderr >>   File "/vercel/sandbox/repo/novazero/style.py", line 376, in forward_features
+<UciProtocol (pid=21457)>: stderr >>     z = self.emb[feats].sum(axis=0) + self.b0
+<UciProtocol (pid=21457)>: stderr >>         ~~~~~~~~^^^^^^^
+<UciProtocol (pid=21457)>: stderr >> IndexError: index 40963 is out of bounds for axis 0 with size 40961
+[gauntlet] phase5_release: W11 D26 L11 (48 games) score=0.500 elo=-0.0±66.5 LLR=0.000 disabled
+wrote artifacts/phase6/benchmarks/final_union_h64_movetime20.json and artifacts/phase6/benchmarks/final_union_h64_movetime20.pgn

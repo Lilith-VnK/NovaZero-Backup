@@ -1,0 +1,29 @@
+# E2: hybrid H128 on depth-12 data with auxiliary Stockfish WDL objective (lambda=0.1).
+model:
+  name: exp_hyb_h128_sf12_wdl
+  arch: hybrid
+  hidden: 128
+  hidden2: 32
+  scale: 100.0
+data:
+  train: artifacts/phase14/datasets/sf12_wdl/train.npz
+  train_cp_key: cp
+  train_wdl_key: wdl
+  val: artifacts/phase14/datasets/frozen_deep/val.npz
+  val_cp_key: cp
+  val_wdl_key: wdl
+  clip_cp: 2000
+  test:
+    - artifacts/phase14/datasets/frozen_deep/test_v4.npz
+    - artifacts/phase14/datasets/frozen_deep/test_b3.npz
+    - artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz
+train:
+  epochs: 12
+  batch: 4096
+  lr: 0.002
+  weight_decay: 0.00001
+  huber_beta: 2.0
+  wdl_weight: 0.1
+  seed: 14
+  threads: 12
+out_dir: artifacts/phase14/models/exp_hyb_h128_sf12_wdl

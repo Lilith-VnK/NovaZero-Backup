@@ -1,0 +1,42 @@
+# Phase 7 controlled training experiments: frozen evaluation on eval60, v4 test and GM-v3 test.
+# Sealed test data is not read. Calibration temperatures are fitted on each eval split's val set.
+out_dir: artifacts/phase7
+output_name: experiment_eval.json
+eval60: evals/phase5_engine_eval.jsonl
+calibration_val_v4: artifacts/phase5/data_gm_v4/val.npz
+datasets:
+  v4:
+    train: artifacts/phase5/data_gm_v4/train.npz
+    val: artifacts/phase5/data_gm_v4/val.npz
+    test: artifacts/phase5/data_gm_v4/test.npz
+  gm_v3:
+    train: artifacts/phase6/gm_broadcast_v3/train.npz
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+    test: artifacts/phase6/gm_broadcast_v3/test.npz
+eval_sets:
+  - name: eval60
+    kind: jsonl
+  - name: v4_test
+    kind: npz
+    eval: artifacts/phase5/data_gm_v4/test.npz
+    val: artifacts/phase5/data_gm_v4/val.npz
+  - name: gm_v3_test
+    kind: npz
+    eval: artifacts/phase6/gm_broadcast_v3/test.npz
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+models:
+  - {name: p5_h32_release, export: release/NovaZero2_GMStyle/weights/nnue_primary.npz, group: baseline}
+  - {name: union_h64_cal_p6, export: artifacts/phase6/models_calibrated/union_h64/model_export.npz, group: baseline}
+  - {name: union_h64_selwdl, export: artifacts/phase7/models/union_h64_selwdl/model_export.npz, group: exp}
+  - {name: union_h64_selwdl_draw05, export: artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz, group: exp}
+  - {name: union_h64_selwdl_domain, export: artifacts/phase7/models/union_h64_selwdl_domain/model_export.npz, group: exp}
+  - {name: union_h64_selwdl_pol025, export: artifacts/phase7/models/union_h64_selwdl_pol025/model_export.npz, group: exp}
+  - {name: v4_h64_p6recipe, export: artifacts/phase7/models/v4_h64_p6recipe/model_export.npz, group: exp}
+  - {name: union_h32_p5recipe, export: artifacts/phase7/models/union_h32_p5recipe/model_export.npz, group: exp}
+curve_models:
+  - {name: union_h64_selwdl, dir: artifacts/phase7/models/union_h64_selwdl}
+  - {name: union_h64_selwdl_draw05, dir: artifacts/phase7/models/union_h64_selwdl_draw05}
+  - {name: union_h64_selwdl_domain, dir: artifacts/phase7/models/union_h64_selwdl_domain}
+  - {name: union_h64_selwdl_pol025, dir: artifacts/phase7/models/union_h64_selwdl_pol025}
+  - {name: v4_h64_p6recipe, dir: artifacts/phase7/models/v4_h64_p6recipe}
+  - {name: union_h32_p5recipe, dir: artifacts/phase7/models/union_h32_p5recipe}

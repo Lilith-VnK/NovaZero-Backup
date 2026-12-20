@@ -1,0 +1,148 @@
+{
+ "revision": "nz12-nnue-sf10-v1",
+ "created_utc": "2026-12-19T10:57:17Z",
+ "teacher": {
+  "engine": "Stockfish 19",
+  "binary": "tools/stockfish/stockfish/stockfish-linux-x86-64-universal",
+  "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "depth": 10,
+  "threads": 1,
+  "hash_mb": 32,
+  "score_perspective": "side-to-move",
+  "clip_cp": 1500,
+  "license_note": "Stockfish is GPLv3; used only as an evaluation oracle to label positions. No Stockfish code is included."
+ },
+ "sources": [],
+ "splits": {
+  "train": {
+   "split": "train",
+   "source": "artifacts/phase6/union_v3/train.npz",
+   "source_sha256": "a0079c2be645220652792e1b18fa7d1a689fd1c62d5a066c29906947a04fb504",
+   "rows": 407451,
+   "output": "artifacts/phase12/datasets/nnue_sf10/train.npz",
+   "output_sha256": "d7340d175d30a4e18870b427acfc922e211c186ba1b192e276a0ea16fe06d33f",
+   "cp_mean": 18.65,
+   "cp_std": 285.47,
+   "cp_abs_mean": 166.92,
+   "phase_counts": {
+    "0": 95263,
+    "1": 196202,
+    "2": 115986
+   }
+  },
+  "val": {
+   "split": "val",
+   "source": "artifacts/phase6/union_v3/val.npz",
+   "source_sha256": "b01f82cf59e73686b33e9d8ec7211514f4ff88712517c4014da62981f4840649",
+   "rows": 18871,
+   "output": "artifacts/phase12/datasets/nnue_sf10/val.npz",
+   "output_sha256": "2ad5fb67ab3e4a7fd469651edfe98c0baf116561fbff383604a1ed56afd2af0f",
+   "cp_mean": 18.37,
+   "cp_std": 296.0,
+   "cp_abs_mean": 173.14,
+   "phase_counts": {
+    "0": 4340,
+    "1": 8551,
+    "2": 5980
+   }
+  },
+  "test_v4": {
+   "split": "test_v4",
+   "source": "artifacts/phase5/data_gm_v4/test.npz",
+   "source_sha256": "950ae4aff465ead401082dc992686349b5b6e31c717ab095319ea189f2cd32e3",
+   "rows": 7064,
+   "output": "artifacts/phase12/datasets/nnue_sf10/test_v4.npz",
+   "output_sha256": "1365623351db7de41e22fbf43f3c4c021e0eb17df3095f5c8c879b807442ecc3",
+   "cp_mean": 29.67,
+   "cp_std": 350.59,
+   "cp_abs_mean": 219.44,
+   "phase_counts": {
+    "0": 2588,
+    "1": 3713,
+    "2": 763
+   }
+  },
+  "test_b3": {
+   "split": "test_b3",
+   "source": "artifacts/phase6/gm_broadcast_v3/test.npz",
+   "source_sha256": "2623b060b51fdea934e0e4b019a472070cc41c300602be02f74fc96ee8c80c59",
+   "rows": 7774,
+   "output": "artifacts/phase12/datasets/nnue_sf10/test_b3.npz",
+   "output_sha256": "17dc2560138b738dabdb3a70affa3bbbba71de1d19044ea0a551481a8aeaa385",
+   "cp_mean": 11.41,
+   "cp_std": 221.3,
+   "cp_abs_mean": 130.1,
+   "phase_counts": {
+    "0": 1258,
+    "1": 3260,
+    "2": 3256
+   }
+  },
+  "test_b4": {
+   "split": "test_b4",
+   "source": "artifacts/phase7/gm_broadcast_v4/test.npz",
+   "source_sha256": "9e7a8d9125acd20cabb8e7507600ccc42e1a5e23ef0cc4001203834dfcbdcf33",
+   "rows": 9027,
+   "output": "artifacts/phase12/datasets/nnue_sf10/test_b4.npz",
+   "output_sha256": "e3f75dd4ab2d06ca397e505e49af75c21f856091f2c5b085eaf8f7f8f6f3fd05",
+   "cp_mean": 13.1,
+   "cp_std": 245.38,
+   "cp_abs_mean": 140.08,
+   "phase_counts": {
+    "0": 1422,
+    "1": 3877,
+    "2": 3728
+   }
+  }
+ },
+ "data_audit": {
+  "checks": {
+   "train": {
+    "rows": 407451,
+    "cp_min": -1500,
+    "cp_max": 1500,
+    "cp_zero_fraction": 0.0289,
+    "unique_fens": 407451,
+    "strictly_clipped_to_1500": true
+   },
+   "val": {
+    "rows": 18871,
+    "cp_min": -1500,
+    "cp_max": 1500,
+    "cp_zero_fraction": 0.0291,
+    "unique_fens": 18862,
+    "strictly_clipped_to_1500": true
+   },
+   "test_v4": {
+    "rows": 7064,
+    "cp_min": -1500,
+    "cp_max": 1500,
+    "cp_zero_fraction": 0.0129,
+    "unique_fens": 7064,
+    "strictly_clipped_to_1500": true
+   },
+   "test_b3": {
+    "rows": 7774,
+    "cp_min": -1500,
+    "cp_max": 1500,
+    "cp_zero_fraction": 0.0457,
+    "unique_fens": 7774,
+    "strictly_clipped_to_1500": true
+   },
+   "test_b4": {
+    "rows": 9027,
+    "cp_min": -1500,
+    "cp_max": 1500,
+    "cp_zero_fraction": 0.0484,
+    "unique_fens": 9027,
+    "strictly_clipped_to_1500": true
+   }
+  },
+  "leakage": {
+   "train\u2229val": 0,
+   "train\u2229test_v4": 0,
+   "train\u2229test_b3": 0,
+   "train\u2229test_b4": 517
+  }
+ }
+}

@@ -1,0 +1,29 @@
+# Phase 7 search-neural interaction probe + Phase 6 6k/12k discrepancy analysis.
+# Positions: the 60 real eval positions (distinct middlegame/endgame/opening mix).
+positions: evals/phase5_engine_eval.jsonl
+max_positions: 30
+node_budgets: [200, 1000, 3000, 6000, 12000]
+depths: [1, 2, 3, 4, 5, 6]
+max_depth: 64
+ablation_positions: 12
+ablation_budgets: [6000, 12000]
+benchmark_6k: artifacts/phase6/benchmarks/final_union_h64_nodes6000.json
+benchmark_12k: artifacts/phase6/benchmarks/final_union_h64_nodes12000.json
+phase6_ablation_summary:
+  nodes12k:
+    no_lmr: {elo: -137.0, ci95: 45.6, llr: -4.53, decision: accept_h0}
+    check_extension: {elo: -73.5, ci95: 51.3, llr: -2.13, decision: continue}
+    policy_ordering: {elo: -58.5, ci95: 51.3, llr: -1.84, decision: continue}
+    policy_topk8: {elo: -43.7, ci95: 51.3, llr: -1.28, decision: continue}
+  nodes6k:
+    verify_ensemble: {elo: 14.5, ci95: 37.5, llr: 0.79, decision: continue}
+    uncertainty_extension: {elo: -154.1, ci95: 53.8, llr: -3.95, decision: accept_h0}
+    check_extension: {elo: -29.0, ci95: 51.3, llr: -1.38, decision: continue}
+models:
+  - name: p5_release
+    export: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+    ablate: true
+  - name: union_h64_cal
+    export: artifacts/phase6/models_calibrated/union_h64/model_export.npz
+    ablate: true
+output: artifacts/phase7/search_neural.json

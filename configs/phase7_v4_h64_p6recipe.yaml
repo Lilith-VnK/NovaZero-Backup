@@ -1,0 +1,29 @@
+# Phase 7 E4: Phase 6 recipe (batch 4096, lr 0.0015, 6 epochs) on v4-only data, WDL selection.
+seed: 202606
+device: auto
+data:
+  out_dir: artifacts/phase5/data_gm_v4
+  prepared: true
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 4096
+  checkpoint_every: 50
+  epochs: 6
+  grad_clip: 1.0
+  log_every: 10
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase7/models/v4_h64_p6recipe
+  policy_weight: 1.0
+  select_metric: wdl
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_weight: 1.0
+  weight_decay: 0.0001

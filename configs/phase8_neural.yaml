@@ -1,0 +1,31 @@
+# Phase 8 neural-evaluation investigation: game-phase generalization, calibration,
+# and the WDL-accuracy vs playing-strength correlation. Read-only over frozen eval
+# sets and recorded benchmarks; temperatures come from validation splits only.
+out_dir: artifacts/phase8
+output_name: neural_investigation.json
+eval_sets:
+  - name: eval60
+    kind: jsonl
+    eval: evals/phase5_engine_eval.jsonl
+    val: artifacts/phase5/data_gm_v4/val.npz
+  - name: v4_test
+    kind: npz
+    eval: artifacts/phase5/data_gm_v4/test.npz
+    val: artifacts/phase5/data_gm_v4/val.npz
+  - name: gm_v3_test
+    kind: npz
+    eval: artifacts/phase6/gm_broadcast_v3/test.npz
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+models:
+  - {name: p5_h32_release, export: release/NovaZero2_GMStyle/weights/nnue_primary.npz}
+  - {name: union_h64_selwdl_draw05, export: artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz}
+benchmark_files:
+  - {model: union_h64_selwdl_draw05, path: artifacts/phase7/benchmarks/final_p7_union_h64_draw05_nodes6000.json, eval60_top1: 0.5, time_control: nodes6000}
+  - {model: union_h64_selwdl_draw05, path: artifacts/phase7/benchmarks/final_p7_union_h64_draw05_nodes12000.json, eval60_top1: 0.5, time_control: nodes12000}
+  - {model: union_h64_selwdl_draw05, path: artifacts/phase7/benchmarks/final_p7_union_h64_draw05_movetime50.json, eval60_top1: 0.5, time_control: movetime50}
+  - {model: union_h64_selwdl_draw05, path: artifacts/phase8/benchmarks/p8_movetime100_continuation.json, eval60_top1: 0.5, time_control: movetime100_p8_256g}
+  - {model: union_h64_cal_p6, path: artifacts/phase6/benchmarks/final_union_h64_nodes6000.json, eval60_top1: 0.433, time_control: nodes6000}
+  - {model: union_h64_cal_p6, path: artifacts/phase6/benchmarks/final_union_h64_nodes12000.json, eval60_top1: 0.433, time_control: nodes12000}
+  - {model: union_h64_cal_p6, path: artifacts/phase6/benchmarks/final_union_h64_movetime20.json, eval60_top1: 0.433, time_control: movetime20}
+  - {model: union_h64_cal_p6, path: artifacts/phase6/benchmarks/final_union_h64_movetime50.json, eval60_top1: 0.433, time_control: movetime50}
+  - {model: union_h64_cal_p6, path: artifacts/phase6/benchmarks/final_union_h64_movetime100.json, eval60_top1: 0.433, time_control: movetime100}

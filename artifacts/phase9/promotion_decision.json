@@ -1,0 +1,57 @@
+{
+ "phase": 9,
+ "date_utc": "2026-12-19",
+ "official_release": "release/NovaZero2_GMStyle",
+ "decision": "no_promotion",
+ "candidate_evaluated": "p9_gate_draw05",
+ "pre_registered_checks_all_pass": false,
+ "criteria": {
+  "6000_nodes_elo_positive_ci_excludes_zero": {
+   "pass": true,
+   "elo": 58.5,
+   "ci95_halfwidth": 33.7,
+   "path": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes6000.json"
+  },
+  "no_regression_12000_nodes": {
+   "pass": true,
+   "elo": 10.9,
+   "ci95_halfwidth": 42.0,
+   "path": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes12000.json"
+  },
+  "no_regression_100ms": {
+   "pass": false,
+   "elo": -62.2,
+   "ci95_halfwidth": 54.8,
+   "path": "artifacts/phase9/benchmarks/p9_gate_draw05_movetime100_clean.json"
+  },
+  "endgame_ce_improves_gm_v3_test": {
+   "pass": true,
+   "phase5_ce": 1.3649221823594537,
+   "candidate_ce": 1.2046412092293974,
+   "v4_test_phase5_ce": 1.0567038227101506,
+   "v4_test_candidate_ce": 1.2023910494512633,
+   "v4_test_note": "endgame bucket n=50 on v4_test; co-primary uses gm_v3_test"
+  },
+  "latency_penalty_under_10pct": {
+   "pass": true,
+   "phase5_us_per_eval": 0.17999999120850893,
+   "candidate_us_per_eval": 0.19333333511895034,
+   "note": "microbenchmark over 3 probe positions; resolution is coarse"
+  },
+  "confirmation_12000_nodes_non_negative": {
+   "pass": true,
+   "elo": 10.9,
+   "ci95_halfwidth": 42.0,
+   "path": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes12000.json",
+   "note": "point estimate must be non-negative at 12000 nodes/move to confirm the primary result"
+  },
+  "confirmation_100ms_non_negative": {
+   "pass": false,
+   "elo": -62.2,
+   "ci95_halfwidth": 54.8,
+   "path": "artifacts/phase9/benchmarks/p9_gate_draw05_movetime100_clean.json",
+   "note": "point estimate must be non-negative at 100 ms/move to confirm the primary result"
+  }
+ },
+ "note": "No candidate is promoted; Phase 5 remains the official release and all Phase 9 candidates remain experimental. Failing checks for p9_gate_draw05: no_regression_100ms (-62.2 \u00b154.8 Elo)."
+}

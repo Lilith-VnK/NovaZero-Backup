@@ -1,0 +1,51 @@
+# Phase 5 CC0 human-game dataset (immutable revision).
+# Source: Lichess/standard-chess-games, CC0-1.0.
+# Every local shard is checked against the dataset revision's LFS sha256.
+seed: 202501
+revision: nova-gm-cc0-v2
+out_dir: artifacts/phase5/data_gm_v2
+immutable: true
+workers: 8
+
+dataset:
+  id: Lichess/standard-chess-games
+  license: CC0-1.0
+  license_url: https://creativecommons.org/publicdomain/zero/1.0/
+  hf_revision: de4e636eddf568a9394cc01fb0b9e1da04a6babf
+  shards:
+    - path: /vercel/sandbox/data/lichess_2024_01_part0.parquet
+      source: data/year=2024/month=01/train-00000-of-00421.parquet
+      sha256: a631f3155f9a08b2b4046952c8b8e21ee7bf5eda38a581552991c4d5b115da0b
+    - path: /vercel/sandbox/data/lichess_2024_01_part1.parquet
+      source: data/year=2024/month=01/train-00001-of-00421.parquet
+      sha256: 6e57a127499df553e739217988ebc9db6290be567d54f93d28bcb32c642f1055
+    - path: /vercel/sandbox/data/lichess_2024_01_part2.parquet
+      source: data/year=2024/month=01/train-00002-of-00421.parquet
+      sha256: 6ce098f4dfc6a9c5db80f82c5336cbece706576eb4bd755e558b1953d788862e
+    - path: /vercel/sandbox/data/lichess_2024_02_part0.parquet
+      source: data/year=2024/month=02/train-00000-of-00388.parquet
+      sha256: 7b272ea248053d081cf981bf574ac1157c019f74dfeb72d53ec84497d64e21c3
+
+filters:
+  exclude_bots: true
+  allowed_terminations: [Normal]
+  excluded_events: ["Rated Correspondence game", "Rated UltraBullet game"]
+  allowed_speeds: [classical, rapid, blitz, bullet]
+  titles: [GM, IM, FM, WGM, WIM, WFM, CM, NM, WNM]
+  min_elo_both: 2400
+  fallback_min_elo_both: 2200
+  fallback_speeds: [classical]
+  max_games_per_speed:
+    classical: 500
+    rapid: 2000
+    blitz: 6000
+    bullet: 6000
+  max_games: 12000
+  min_plies: 8
+  max_plies: 60
+
+# Player-disjoint split. 15% of players are reserved for val and 15% for test;
+# a game is retained only when both players belong to the same partition.
+split:
+  val_frac: 0.15
+  test_frac: 0.15

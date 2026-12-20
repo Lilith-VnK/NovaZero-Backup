@@ -1,0 +1,16 @@
+# Phase 9 gate vs strongest experimental baseline (Phase 7 union_h64_draw05), 6000 nodes, 96 games.
+engine:
+  name: NovaZero-Phase9-gate
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase9-gate', '--model', 'artifacts/phase9/models/gate/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase7_draw05
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase7-draw05', '--model', 'artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase9/benchmarks/p9_h2h_gate_vs_phase7_nodes6000.json
+pgn: artifacts/phase9/benchmarks/p9_h2h_gate_vs_phase7_nodes6000.pgn

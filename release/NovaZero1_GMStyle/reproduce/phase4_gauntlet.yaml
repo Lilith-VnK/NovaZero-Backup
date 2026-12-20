@@ -1,0 +1,49 @@
+# Phase 4 external gauntlet: NovaZero1_GMStyle vs Stockfish 19 levels at fixed time.
+engine:
+  command: ["release/NovaZero1_GMStyle/NovaZero1_GMStyle"]
+
+time_control:
+  mode: movetime
+  movetime_ms: 50
+
+sprt:
+  elo0: -50.0
+  elo1: 50.0
+  alpha: 0.05
+  beta: 0.05
+
+games:
+  max_games_per_opponent: 24
+  max_plies: 120
+
+openings:
+  - "e2e4 e7e5 g1f3 b8c6 f1b5"
+  - "e2e4 e7e5 g1f3 b8c6 f1c4"
+  - "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6"
+  - "e2e4 e7e6 d2d4 d7d5"
+  - "e2e4 c7c6 d2d4 d7d5"
+  - "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6"
+  - "d2d4 d7d5 c2c4 d5c4"
+  - "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7"
+  - "c2c4 e7e5 b1c3 g8f6"
+  - "g1f3 d7d5 c2c4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5"
+
+opponents:
+  - name: stockfish_elo1320
+    command: ["tools/stockfish/stockfish/stockfish-linux-x86-64-universal"]
+    options:
+      UCI_LimitStrength: true
+      UCI_Elo: 1320
+      Threads: 1
+      Hash: 16
+  - name: stockfish_skill0
+    command: ["tools/stockfish/stockfish/stockfish-linux-x86-64-universal"]
+    options:
+      Skill Level: 0
+      Threads: 1
+      Hash: 16
+
+output: artifacts/phase4/gauntlet.json
+pgn: artifacts/phase4/gauntlet.pgn

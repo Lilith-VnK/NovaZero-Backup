@@ -1,0 +1,1101 @@
+{
+ "phase": 11,
+ "generated_utc": "2026-12-19T10:14:48Z",
+ "official_release": "release/NovaZero2_GMStyle",
+ "preservation": {
+  "baseline_path": "artifacts/phase11/preservation/baseline_hashes.json",
+  "present": true,
+  "files": 58,
+  "ok": true,
+  "mismatches": [],
+  "official_release": "release/NovaZero2_GMStyle"
+ },
+ "audit_summary": {
+  "phase10_baseline_ok": true,
+  "release_weights_ok": true,
+  "phase10_style_confound": {
+   "benchmark_configs": 11,
+   "all_use_style_head": true,
+   "style_flags": {
+    "phase10_bench_cal_gate_draw05_nodes6000.yaml": true,
+    "phase10_bench_cal_phase7_nodes6000.yaml": true,
+    "phase10_bench_cal_shared_nodes6000.yaml": true,
+    "phase10_bench_shared_draw05_nodes6000.yaml": true,
+    "phase10_confirm_T050_movetime100.yaml": true,
+    "phase10_confirm_T050_nodes12000.yaml": true,
+    "phase10_confirm_T075_movetime100.yaml": true,
+    "phase10_confirm_T075_nodes12000.yaml": true,
+    "phase10_sweep_T050_nodes6000.yaml": true,
+    "phase10_sweep_T075_nodes6000.yaml": true,
+    "phase10_sweep_T400_nodes6000.yaml": true
+   },
+   "default_objective_margin_cp_in_uci": 40
+  },
+  "hardware": {
+   "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+   "python": "3.11.2",
+   "cpu_count": 16,
+   "cuda_available": false,
+   "torch_version": "2.16.0+cpu"
+  },
+  "bottlenecks": [
+   "Phase 10 style-margin confound: every benchmark used the style head, whose fixed 40 cp objective margin is evaluated on WDL-derived centipawns that rescale with temperature and draw weighting.",
+   "Evaluation calibration and practical playing strength are separate objectives; validation CE/ECE improvements did not imply match gains at 12000 nodes or 100 ms.",
+   "Training data is position-dense (median 51 rows/game in union_v3 train) and contains repeated positions; game-level cap/stratification has not been tested.",
+   "Fixed-time behavior differs from fixed-node behavior; refinement time, depth, and candidate-set width must be measured separately from objective-only search.",
+   "GM-identity metrics need to be measured separately from objective Elo, with frozen splits and a fixed external verifier."
+  ]
+ },
+ "diagnostics_summary": {
+  "val_ce": {
+   "phase5_official": 1.189783486533738,
+   "p9_gate_draw05_raw": 1.1318539118437876,
+   "p10_shared_draw05_raw": 1.1317140546806197,
+   "p10_T050": 1.4504956792932298,
+   "p10_T075": 1.2184245519203294,
+   "p10_T400": 1.065710097194499
+  },
+  "margin_candidates_within_40cp": {
+   "phase5_official": 5.175,
+   "p9_gate_draw05_raw": 2.7083333333333335,
+   "p10_shared_draw05_raw": 2.7916666666666665,
+   "p10_T050": 1.6166666666666667,
+   "p10_T075": 2.1083333333333334,
+   "p10_T400": 20.383333333333333
+  },
+  "search_budgets": {
+   "phase5_official": {
+    "nodes6000": {
+     "mean_depth": 3.033333333333333,
+     "mean_nps": 1445065.4783645899
+    },
+    "nodes12000": {
+     "mean_depth": 3.466666666666667,
+     "mean_nps": 1467313.15336335
+    },
+    "movetime100ms": {
+     "mean_depth": 6.0,
+     "mean_nps": 1476561.1248461038
+    }
+   },
+   "p9_gate_draw05_raw": {
+    "nodes6000": {
+     "mean_depth": 2.6666666666666665,
+     "mean_nps": 1101872.288392018
+    },
+    "nodes12000": {
+     "mean_depth": 3.2666666666666666,
+     "mean_nps": 1136112.2075232165
+    },
+    "movetime100ms": {
+     "mean_depth": 6.066666666666666,
+     "mean_nps": 1054371.0636067751
+    }
+   },
+   "p10_T050": {
+    "nodes6000": {
+     "mean_depth": 2.7,
+     "mean_nps": 1126624.3255245727
+    },
+    "nodes12000": {
+     "mean_depth": 3.3,
+     "mean_nps": 1136420.9701672595
+    },
+    "movetime100ms": {
+     "mean_depth": 6.133333333333334,
+     "mean_nps": 1093745.1196120626
+    }
+   },
+   "p10_T400": {
+    "nodes6000": {
+     "mean_depth": 2.7,
+     "mean_nps": 1164849.8595917763
+    },
+    "nodes12000": {
+     "mean_depth": 3.3,
+     "mean_nps": 1086747.142728827
+    },
+    "movetime100ms": {
+     "mean_depth": 6.333333333333333,
+     "mean_nps": 1101541.3253266742
+    }
+   }
+  }
+ },
+ "benchmarks": [
+  {
+   "path": "artifacts/phase11/benchmarks/T050_margin160_nodes6000.json",
+   "engine": "NovaZero-Phase11-T050-m160",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+   "style_enabled": true,
+   "objective_margin_cp": 160,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release",
+   "games": 96,
+   "wins": 24,
+   "draws": 52,
+   "losses": 20,
+   "score": 0.5208,
+   "elo": 14.5,
+   "elo_ci95_halfwidth": 47.0,
+   "elo_ci95_lower": -32.5,
+   "elo_ci95_upper": 61.5,
+   "mean_move_ms": 20.79,
+   "max_move_ms": 61.91,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/T400_margin15_nodes6000.json",
+   "engine": "NovaZero-Phase11-T400-m15",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz",
+   "style_enabled": true,
+   "objective_margin_cp": 15,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release",
+   "games": 96,
+   "wins": 20,
+   "draws": 64,
+   "losses": 12,
+   "score": 0.5417,
+   "elo": 29.0,
+   "elo_ci95_halfwidth": 40.0,
+   "elo_ci95_lower": -11.0,
+   "elo_ci95_upper": 69.0,
+   "mean_move_ms": 22.16,
+   "max_move_ms": 62.07,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/cap32_obj_nodes6000.json",
+   "engine": "NovaZero-Phase11-cap32-draw05-nostyle",
+   "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 24,
+   "draws": 56,
+   "losses": 16,
+   "score": 0.5417,
+   "elo": 29.0,
+   "elo_ci95_halfwidth": 44.8,
+   "elo_ci95_lower": -15.799999999999997,
+   "elo_ci95_upper": 73.8,
+   "mean_move_ms": 17.7,
+   "max_move_ms": 60.61,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/cap32_style_nodes6000.json",
+   "engine": "NovaZero-Phase11-cap32-draw05",
+   "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+   "style_enabled": true,
+   "objective_margin_cp": 40,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release",
+   "games": 96,
+   "wins": 20,
+   "draws": 68,
+   "losses": 8,
+   "score": 0.5625,
+   "elo": 43.7,
+   "elo_ci95_halfwidth": 37.1,
+   "elo_ci95_lower": 6.600000000000001,
+   "elo_ci95_upper": 80.80000000000001,
+   "mean_move_ms": 20.61,
+   "max_move_ms": 61.4,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T050_movetime100.json",
+   "engine": "NovaZero-Phase11-T050-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "100ms/move",
+   "time_control": {
+    "mode": "movetime",
+    "movetime_ms": 100
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 27,
+   "draws": 32,
+   "losses": 37,
+   "score": 0.4479,
+   "elo": -36.3,
+   "elo_ci95_halfwidth": 56.9,
+   "elo_ci95_lower": -93.19999999999999,
+   "elo_ci95_upper": 20.6,
+   "mean_move_ms": 53.34,
+   "max_move_ms": 98.99,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T050_nodes12000.json",
+   "engine": "NovaZero-Phase11-T050-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "12000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 12000
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 8,
+   "draws": 60,
+   "losses": 28,
+   "score": 0.3958,
+   "elo": -73.5,
+   "elo_ci95_halfwidth": 41.8,
+   "elo_ci95_lower": -115.3,
+   "elo_ci95_upper": -31.700000000000003,
+   "mean_move_ms": 23.62,
+   "max_move_ms": 68.35,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T050_nodes6000.json",
+   "engine": "NovaZero-Phase11-T050-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 20,
+   "draws": 64,
+   "losses": 12,
+   "score": 0.5417,
+   "elo": 29.0,
+   "elo_ci95_halfwidth": 40.0,
+   "elo_ci95_lower": -11.0,
+   "elo_ci95_upper": 69.0,
+   "mean_move_ms": 18.43,
+   "max_move_ms": 65.15,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T075_movetime100.json",
+   "engine": "NovaZero-Phase11-T075-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "100ms/move",
+   "time_control": {
+    "mode": "movetime",
+    "movetime_ms": 100
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 22,
+   "draws": 44,
+   "losses": 30,
+   "score": 0.4583,
+   "elo": -29.0,
+   "elo_ci95_halfwidth": 51.2,
+   "elo_ci95_lower": -80.2,
+   "elo_ci95_upper": 22.200000000000003,
+   "mean_move_ms": 53.8,
+   "max_move_ms": 92.72,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T075_nodes12000.json",
+   "engine": "NovaZero-Phase11-T075-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "12000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 12000
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 20,
+   "draws": 56,
+   "losses": 20,
+   "score": 0.5,
+   "elo": -0.0,
+   "elo_ci95_halfwidth": 44.9,
+   "elo_ci95_lower": -44.9,
+   "elo_ci95_upper": 44.9,
+   "mean_move_ms": 23.71,
+   "max_move_ms": 68.07,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  },
+  {
+   "path": "artifacts/phase11/benchmarks/obj_T075_nodes6000.json",
+   "engine": "NovaZero-Phase11-T075-nostyle",
+   "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz",
+   "style_enabled": false,
+   "objective_margin_cp": 0,
+   "time_control_str": "6000 nodes/move",
+   "time_control": {
+    "mode": "nodes",
+    "nodes": 6000
+   },
+   "opponent": "phase5_release_nostyle",
+   "games": 96,
+   "wins": 28,
+   "draws": 56,
+   "losses": 12,
+   "score": 0.5833,
+   "elo": 58.5,
+   "elo_ci95_halfwidth": 44.6,
+   "elo_ci95_lower": 13.899999999999999,
+   "elo_ci95_upper": 103.1,
+   "mean_move_ms": 18.91,
+   "max_move_ms": 62.68,
+   "timing_overruns": 0,
+   "forfeits_or_illegal": 0
+  }
+ ],
+ "validation": {
+  "phase": 11,
+  "generated_utc": "2026-12-19T10:14:08Z",
+  "native_library": {
+   "path": "native/libnovazero.so",
+   "sha256": "bfa052712c626640d2654e1c123d5d5562cbde4d0249a054dbfc50b62e7a258c"
+  },
+  "python_native_parity": {
+   "models": [
+    {
+     "model": "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+     "max_abs_wdl_diff_vs_native": 3.939686860077174e-08
+    },
+    {
+     "model": "artifacts/phase9/models/gate_draw05/model_export.npz",
+     "max_abs_wdl_diff_vs_native": 1.2096450041632067e-07
+    },
+    {
+     "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+     "max_abs_wdl_diff_vs_native": 2.3129759607609657e-07
+    },
+    {
+     "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz",
+     "max_abs_wdl_diff_vs_native": 3.3494501588959835e-08
+    },
+    {
+     "model": "artifacts/phase10/models/shared_draw05/model_export.npz",
+     "max_abs_wdl_diff_vs_native": 8.760962405540695e-08
+    },
+    {
+     "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+     "max_abs_wdl_diff_vs_native": 5.017355353409414e-08
+    }
+   ],
+   "max_abs_diff": 2.3129759607609657e-07,
+   "ok": true
+  },
+  "search_determinism": {
+   "fen": "r1bqk2r/ppppbppp/2n2n2/4p1B1/2B1P3/3P1N2/PPP2PPP/RN1QK2R w KQkq - 3 6",
+   "node_limit": 2000,
+   "run1_best_move": 2138,
+   "run1_score": 26,
+   "run2_best_move": 2138,
+   "run2_score": 26,
+   "ok": true
+  },
+  "uci_smoke": {
+   "command": [
+    "/vercel/sandbox/.venv/bin/python3",
+    "-m",
+    "novazero.uci",
+    "--model",
+    "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+    "--second-model",
+    "release/NovaZero2_GMStyle/weights/nnue_secondary.npz",
+    "--style",
+    "release/NovaZero2_GMStyle/weights/style_head.npz"
+   ],
+   "exit_code": 0,
+   "readyok": true,
+   "bestmove_line": "bestmove g1f3",
+   "elapsed_s": 0.2542111873626709,
+   "ok": true,
+   "stderr_tail": ""
+  },
+  "runtime_profiling": {
+   "source": "artifacts/phase11/diagnostics.json",
+   "note": "search_diagnostics measures depth, nodes, elapsed and nps across 30 frozen positions at 6000 nodes, 12000 nodes and 100 ms."
+  }
+ },
+ "gm_eval": {
+  "datasets": [
+   "v4_test",
+   "gm_v3_test"
+  ],
+  "regret": {
+   "test_set": "gm_v3_test",
+   "available": true,
+   "oracle": "Stockfish",
+   "path": "/tmp/stockfish_src/stockfish/src/stockfish",
+   "fixed_depth": 10,
+   "sample_positions_requested": 32,
+   "sample_positions_used": 32,
+   "models": {
+    "phase5_official": {
+     "n": 32,
+     "mean_cp_loss": 414.75,
+     "median_cp_loss": 456.5,
+     "p90_cp_loss": 884.3000000000001,
+     "mistake_rate_gt100cp": 0.625,
+     "mistake_rate_gt200cp": 0.5625,
+     "capture_rate_chosen": 0.15625
+    },
+    "p9_gate_draw05_raw": {
+     "n": 32,
+     "mean_cp_loss": 684.03125,
+     "median_cp_loss": 373.5,
+     "p90_cp_loss": 822.7,
+     "mistake_rate_gt100cp": 0.65625,
+     "mistake_rate_gt200cp": 0.53125,
+     "capture_rate_chosen": 0.1875
+    },
+    "p10_T050": {
+     "n": 32,
+     "mean_cp_loss": 684.03125,
+     "median_cp_loss": 373.5,
+     "p90_cp_loss": 822.7,
+     "mistake_rate_gt100cp": 0.65625,
+     "mistake_rate_gt200cp": 0.53125,
+     "capture_rate_chosen": 0.1875
+    },
+    "p10_T400": {
+     "n": 32,
+     "mean_cp_loss": 684.03125,
+     "median_cp_loss": 373.5,
+     "p90_cp_loss": 822.7,
+     "mistake_rate_gt100cp": 0.65625,
+     "mistake_rate_gt200cp": 0.53125,
+     "capture_rate_chosen": 0.1875
+    },
+    "p11_cap32_draw05": {
+     "n": 32,
+     "mean_cp_loss": 782.4375,
+     "median_cp_loss": 588.5,
+     "p90_cp_loss": 1011.6,
+     "mistake_rate_gt100cp": 0.6875,
+     "mistake_rate_gt200cp": 0.59375,
+     "capture_rate_chosen": 0.09375
+    },
+    "human_top": {
+     "n": 32,
+     "mean_cp_loss": 9.28125,
+     "median_cp_loss": 0.5,
+     "p90_cp_loss": 37.60000000000001,
+     "mistake_rate_gt100cp": 0.0,
+     "mistake_rate_gt200cp": 0.0,
+     "capture_rate_chosen": 0.3125
+    }
+   }
+  },
+  "summary": {
+   "v4_test": {
+    "phase5_official": {
+     "top1": 0.22550962627406568,
+     "ce": 2.834403044233038,
+     "wdl_ce": 0.9116222622073908
+    },
+    "p9_gate_draw05_raw": {
+     "top1": 0.20611551528878821,
+     "ce": 2.9294516092310374,
+     "wdl_ce": 0.9163035635629555
+    },
+    "p10_T050": {
+     "top1": 0.20611551528878821,
+     "ce": 2.9294516092310374,
+     "wdl_ce": 1.0364943129137725
+    },
+    "p10_T400": {
+     "top1": 0.20611551528878821,
+     "ce": 2.9294516092310374,
+     "wdl_ce": 1.007005275644899
+    },
+    "p11_cap32_draw05": {
+     "top1": 0.17313137032842582,
+     "ce": 3.02568817685968,
+     "wdl_ce": 0.8815933150459943
+    }
+   },
+   "gm_v3_test": {
+    "phase5_official": {
+     "top1": 0.16478003601749422,
+     "ce": 2.9856267817349007,
+     "wdl_ce": 1.3444778755874502
+    },
+    "p9_gate_draw05_raw": {
+     "top1": 0.16375096475430923,
+     "ce": 2.9716820846855883,
+     "wdl_ce": 1.276908536427352
+    },
+    "p10_T050": {
+     "top1": 0.16375096475430923,
+     "ce": 2.9716820846855883,
+     "wdl_ce": 1.728574208099856
+    },
+    "p10_T400": {
+     "top1": 0.16375096475430923,
+     "ce": 2.9716820846855883,
+     "wdl_ce": 1.1051855057311162
+    },
+    "p11_cap32_draw05": {
+     "top1": 0.13738101363519423,
+     "ce": 3.044546506590201,
+     "wdl_ce": 1.3194164039515384
+    }
+   }
+  }
+ },
+ "data_audits": [
+  {
+   "source_dir": "artifacts/phase6/union_v3",
+   "out_dir": "artifacts/phase11/datasets/union_v3_cap32",
+   "max_per_game": 32,
+   "train_before": {
+    "rows": 407451,
+    "games": 7372,
+    "unique_fens": 407451,
+    "duplicate_fen_rows": 0,
+    "rows_per_game": {
+     "min": 1,
+     "median": 51.0,
+     "mean": 55.270075963103636,
+     "p90": 100.0,
+     "max": 136
+    },
+    "domain_id_counts": {
+     "0": 168737,
+     "1": 238714
+    }
+   },
+   "train_after": {
+    "rows": 215789,
+    "games": 7372,
+    "unique_fens": 215789,
+    "duplicate_fen_rows": 0,
+    "rows_per_game": {
+     "min": 1,
+     "median": 32.0,
+     "mean": 29.271432447097123,
+     "p90": 32.0,
+     "max": 32
+    },
+    "domain_id_counts": {
+     "0": 116455,
+     "1": 99334
+    }
+   },
+   "val": {
+    "rows": 18871,
+    "games": 328,
+    "unique_fens": 18862,
+    "duplicate_fen_rows": 9,
+    "rows_per_game": {
+     "min": 1,
+     "median": 52.0,
+     "mean": 57.53353658536585,
+     "p90": 105.0,
+     "max": 137
+    },
+    "domain_id_counts": {
+     "0": 7117,
+     "1": 11754
+    }
+   },
+   "train_val_game_hash_overlap": 0,
+   "train_rows_retained_fraction": 0.5296072411161097
+  }
+ ],
+ "train_metrics": {
+  "artifacts/phase11/models/cap32_shared_draw05": {
+   "steps": 318,
+   "final_val": {
+    "n": 18871,
+    "wdl_logloss": 1.1548417441941339,
+    "wdl_brier": 0.6876383705577817,
+    "wdl_accuracy": 0.410842032748662,
+    "policy_ce": 3.044600776582206,
+    "policy_top1": 0.15208521011075193,
+    "policy_top3": 0.3159874940384717
+   }
+  }
+ },
+ "promotion_decision": {
+  "phase": 11,
+  "decision": "no_promotion",
+  "promoted_candidates": [],
+  "official_release": "release/NovaZero2_GMStyle",
+  "criterion": "positive Elo CI95 lower bound at both 12000 nodes and 100 ms, at least 96 games per check, zero forfeits/overruns, and no material GM-identity regression",
+  "arms": {
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz|style=False|margin=0": {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+    "style_enabled": false,
+    "objective_margin_cp": 0,
+    "checks": {
+     "nodes12000": {
+      "available": true,
+      "pass": false,
+      "games": 96,
+      "elo": -73.5,
+      "ci95_lower": -115.3,
+      "ci95_upper": -31.700000000000003,
+      "forfeits_or_illegal": 0,
+      "timing_overruns": 0
+     },
+     "movetime100": {
+      "available": true,
+      "pass": false,
+      "games": 96,
+      "elo": -36.3,
+      "ci95_lower": -93.19999999999999,
+      "ci95_upper": 20.6,
+      "forfeits_or_illegal": 0,
+      "timing_overruns": 0
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   },
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz|style=True|margin=160": {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+    "style_enabled": true,
+    "objective_margin_cp": 160,
+    "checks": {
+     "nodes12000": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "movetime100": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   },
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz|style=False|margin=0": {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz",
+    "style_enabled": false,
+    "objective_margin_cp": 0,
+    "checks": {
+     "nodes12000": {
+      "available": true,
+      "pass": false,
+      "games": 96,
+      "elo": -0.0,
+      "ci95_lower": -44.9,
+      "ci95_upper": 44.9,
+      "forfeits_or_illegal": 0,
+      "timing_overruns": 0
+     },
+     "movetime100": {
+      "available": true,
+      "pass": false,
+      "games": 96,
+      "elo": -29.0,
+      "ci95_lower": -80.2,
+      "ci95_upper": 22.200000000000003,
+      "forfeits_or_illegal": 0,
+      "timing_overruns": 0
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   },
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz|style=True|margin=15": {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz",
+    "style_enabled": true,
+    "objective_margin_cp": 15,
+    "checks": {
+     "nodes12000": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "movetime100": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   },
+   "artifacts/phase11/models/cap32_shared_draw05/model_export.npz|style=False|margin=0": {
+    "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+    "style_enabled": false,
+    "objective_margin_cp": 0,
+    "checks": {
+     "nodes12000": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "movetime100": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   },
+   "artifacts/phase11/models/cap32_shared_draw05/model_export.npz|style=True|margin=40": {
+    "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+    "style_enabled": true,
+    "objective_margin_cp": 40,
+    "checks": {
+     "nodes12000": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "movetime100": {
+      "available": false,
+      "pass": false,
+      "reason": "missing_confirmation_budget"
+     },
+     "gm_identity": {
+      "pass": true,
+      "reason": null,
+      "official_gm_top1": 0.16478003601749422
+     }
+    },
+    "promotion_eligible": false
+   }
+  },
+  "failing_checks": [
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz|style=False|margin=0",
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz|style=True|margin=160",
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz|style=False|margin=0",
+   "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz|style=True|margin=15",
+   "artifacts/phase11/models/cap32_shared_draw05/model_export.npz|style=False|margin=0",
+   "artifacts/phase11/models/cap32_shared_draw05/model_export.npz|style=True|margin=40"
+  ]
+ },
+ "experiments": [
+  {
+   "experiment_id": "E11-0",
+   "title": "Phase 10 postmortem, preservation audit, calibration/search diagnostics",
+   "hypothesis": "Phase 10 temperature/draw effects may be confounded by style re-ranking on WDL-derived centipawns and by budget-dependent evaluation scale.",
+   "status": "completed",
+   "evidence": {
+    "audit": "artifacts/phase11/audit.json",
+    "diagnostics": "artifacts/phase11/diagnostics.json",
+    "mean_candidates_within_40cp": {
+     "phase5_official": 5.175,
+     "p9_gate_draw05_raw": 2.7083333333333335,
+     "p10_shared_draw05_raw": 2.7916666666666665,
+     "p10_T050": 1.6166666666666667,
+     "p10_T075": 2.1083333333333334,
+     "p10_T400": 20.383333333333333
+    }
+   },
+   "conclusion": "Confirmed large evaluation-scale confound: candidate width at 40 cp ranges from 1.62 (T=0.5) to 20.38 (T=4.0), while validation CE favors T=4.0."
+  },
+  {
+   "experiment_id": "E11-1",
+   "title": "Style-enabled vs objective-only temperature interaction across budgets",
+   "hypothesis": "If Phase 10 temperature gains came from style-margin rescaling, objective-only matches should remove or reduce them; if search compatibility also matters, budget decay remains objective-only.",
+   "status": "completed",
+   "evidence": {
+    "artifacts/phase11/benchmarks/obj_T050_movetime100.json": {
+     "elo": -36.3,
+     "ci95": 56.9,
+     "style": false,
+     "tc": "100ms/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T050_nodes12000.json": {
+     "elo": -73.5,
+     "ci95": 41.8,
+     "style": false,
+     "tc": "12000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T050_nodes6000.json": {
+     "elo": 29.0,
+     "ci95": 40.0,
+     "style": false,
+     "tc": "6000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_movetime100.json": {
+     "elo": -29.0,
+     "ci95": 51.2,
+     "style": false,
+     "tc": "100ms/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_nodes12000.json": {
+     "elo": -0.0,
+     "ci95": 44.9,
+     "style": false,
+     "tc": "12000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_nodes6000.json": {
+     "elo": 58.5,
+     "ci95": 44.6,
+     "style": false,
+     "tc": "6000 nodes/move"
+    }
+   },
+   "conclusion": "Supported in part: objective-only matches vs Phase 5 no-style give T=0.5 6000 nodes +29.0 +/- 40.0 Elo (W-D-L 20-64-12, 96 games), T=0.75 6000 nodes +58.5 +/- 44.6 Elo (W-D-L 28-56-12, 96 games); 12000 nodes T=0.5 -73.5 +/- 41.8 Elo (W-D-L 8-60-28, 96 games), T=0.75 -0.0 +/- 44.9 Elo (W-D-L 20-56-20, 96 games); 100 ms T=0.5 -36.3 +/- 56.9 Elo (W-D-L 27-32-37, 96 games), T=0.75 -29.0 +/- 51.2 Elo (W-D-L 22-44-30, 96 games). The Phase 10 6000-node gain shrinks or reverses outside the style-confounded configuration."
+  },
+  {
+   "experiment_id": "E11-2",
+   "title": "Game-capped training split (max 32 positions/game)",
+   "hypothesis": "Reducing consecutive-position density and repeated positions improves generalization and match strength relative to union_v3 at equal recipe.",
+   "status": "completed",
+   "evidence": {
+    "data_audits": [
+     "artifacts/phase11/datasets/union_v3_cap32"
+    ],
+    "train": {
+     "artifacts/phase11/models/cap32_shared_draw05": {
+      "config_path": "configs/phase11_train_cap32_draw05.yaml",
+      "config": {
+       "seed": 202606,
+       "device": "auto",
+       "data": {
+        "out_dir": "artifacts/phase11/datasets/union_v3_cap32",
+        "prepared": true
+       },
+       "model": {
+        "features": 41601,
+        "H": 64,
+        "H2": 64,
+        "bias_init": 0.25,
+        "init_scale": 0.05,
+        "sparse_grad": false
+       },
+       "train": {
+        "amp": true,
+        "batch_size": 4096,
+        "checkpoint_every": 100,
+        "epochs": 6,
+        "grad_clip": 1.0,
+        "log_every": 100,
+        "lr": 0.0015,
+        "max_steps": 0,
+        "out_dir": "artifacts/phase11/models/cap32_shared_draw05",
+        "policy_weight": 1.0,
+        "select_metric": "wdl",
+        "train_policy": true,
+        "warmup_frac": 0.03,
+        "wdl_class_weights": [
+         1.0,
+         0.5,
+         1.0
+        ],
+        "wdl_weight": 1.0,
+        "weight_decay": 0.0001
+       }
+      },
+      "seed": 202606,
+      "device": "cpu",
+      "resumed_from": null,
+      "amp_requested": true,
+      "amp_active": false,
+      "torch_version": "2.16.0+cpu",
+      "params": 2787717,
+      "steps": 318,
+      "epochs": 6,
+      "train_rows": 215789,
+      "val_rows": 18871,
+      "elapsed_sec": 39.02,
+      "best_val": {
+       "key": 1.1548417441941339,
+       "metrics": {
+        "n": 18871,
+        "wdl_logloss": 1.1548417441941339,
+        "wdl_brier": 0.6876383705577817,
+        "wdl_accuracy": 0.410842032748662,
+        "policy_ce": 3.044600776582206,
+        "policy_top1": 0.15208521011075193,
+        "policy_top3": 0.3159874940384717
+       },
+       "epoch": 1,
+       "step": 106
+      },
+      "final_val": {
+       "n": 18871,
+       "wdl_logloss": 1.1548417441941339,
+       "wdl_brier": 0.6876383705577817,
+       "wdl_accuracy": 0.410842032748662,
+       "policy_ce": 3.044600776582206,
+       "policy_top1": 0.15208521011075193,
+       "policy_top3": 0.3159874940384717
+      },
+      "data_manifest": {
+       "revision": "nova-union-v3",
+       "v4_dir": "artifacts/phase5/data_gm_v4",
+       "gm_dir": "artifacts/phase6/gm_broadcast_v3",
+       "v4_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+       "gm_manifest_sha256": "9149b4376bde17ee431f839da8e195688ef61c96296505031eb5d15dd73ad4f2",
+       "counts": {
+        "v4_train_source": 169057,
+        "v4_train_dropped_blocked_cluster": 320,
+        "v4_train_kept": 168737,
+        "gm_train_source": 242393,
+        "gm_train_dropped_blocked_cluster": 307,
+        "gm_train_dropped_duplicate_fen": 3372,
+        "gm_train_kept": 238714,
+        "union_train": 407451,
+        "v4_val": 7117,
+        "gm_val": 11754,
+        "union_val": 18871,
+        "domain_id_legend": {
+         "0": "phase5_v4",
+         "1": "gm_broadcast"
+        }
+       },
+       "leakage_check_vs_eval": {
+        "v4_val_fen": 0,
+        "v4_val_cluster": 0,
+        "v4_test_fen": 0,
+        "v4_test_cluster": 0,
+        "gm_val_fen": 0,
+        "gm_val_cluster": 0,
+        "gm_test_fen": 0,
+        "gm_test_cluster": 0
+       },
+       "clean": true,
+       "elapsed_sec": 12.134020805358887,
+       "outputs_sha256": {
+        "train.npz": "a0079c2be645220652792e1b18fa7d1a689fd1c62d5a066c29906947a04fb504",
+        "val.npz": "b01f82cf59e73686b33e9d8ec7211514f4ff88712517c4014da62981f4840649"
+       },
+       "phase11_sampling": {
+        "source_dir": "artifacts/phase6/union_v3",
+        "selection": "evenly spaced per game_hash",
+        "max_per_game": 32,
+        "rows_before": 407451,
+        "rows_after": 215789,
+        "created_utc": "2026-12-19T10:01:40Z"
+       }
+      },
+      "checkpoint_sha256": "44e18a4ef14f7833ae768b5a55092680d90f6c940022a635d47f46fe946fdfc9",
+      "export_sha256": "6ada30624a90344467033e27a6f04eb528c70196f5c79958e2a614c0d8b3d898",
+      "export_path": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+      "metrics_jsonl": "artifacts/phase11/models/cap32_shared_draw05/metrics.jsonl"
+     }
+    },
+    "benchmarks": {
+     "artifacts/phase11/benchmarks/cap32_obj_nodes6000.json": {
+      "elo": 29.0,
+      "ci95": 44.8
+     },
+     "artifacts/phase11/benchmarks/cap32_style_nodes6000.json": {
+      "elo": 43.7,
+      "ci95": 37.1
+     }
+    }
+   },
+   "conclusion": "Game-capped split retains all 7372 games at 215789 rows (median 32/game) with zero duplicate FEN rows and zero train/val game overlap, but validation logloss is worse than the full split (1.1548 vs 1.1317). Match screens at 6000 nodes: style-on +43.7 +/- 37.1 Elo (W-D-L 20-68-8, 96 games); objective-only +29.0 +/- 44.8 Elo (W-D-L 24-56-16, 96 games). It does not beat the full-data shared_draw05 result and is not a promotion candidate."
+  },
+  {
+   "experiment_id": "E11-3",
+   "title": "Bidirectional style-margin controls at matched candidate width",
+   "hypothesis": "If fixed 40 cp style margin is scale-confounded, narrowing T=4.0 to 15 cp and widening T=0.5 to 160 cp should shift their match results toward the matched-width baseline.",
+   "status": "completed",
+   "evidence": {
+    "artifacts/phase11/benchmarks/T050_margin160_nodes6000.json": {
+     "elo": 14.5,
+     "ci95": 47.0,
+     "margin": 160
+    },
+    "artifacts/phase11/benchmarks/T400_margin15_nodes6000.json": {
+     "elo": 29.0,
+     "ci95": 40.0,
+     "margin": 15
+    }
+   },
+   "conclusion": "Margin controls shift both arms in the predicted direction: T=4.0 narrowed to 15 cp gives +29.0 +/- 40.0 Elo (W-D-L 20-64-12, 96 games) (Phase 10 default 40 cp was -43.7 +/- 42.3), while T=0.5 widened to 160 cp gives +14.5 +/- 47.0 Elo (W-D-L 24-52-20, 96 games) (Phase 10 default 40 cp was +88.7 +/- 38.6). Candidate width, not raw WDL scale alone, drives the style-on match result. These are screening arms and lack two-budget confirmation."
+  },
+  {
+   "experiment_id": "E11-4",
+   "title": "GM-identity evaluation framework on frozen GM test sets",
+   "hypothesis": "Objective playing strength and human-GM policy similarity are distinct axes.",
+   "status": "completed",
+   "evidence": {
+    "gm_eval": "artifacts/phase11/gm_eval.json",
+    "datasets": [
+     "v4_test",
+     "gm_v3_test"
+    ],
+    "regret_available": true
+   },
+   "conclusion": "Implemented separate agreement/calibration/regret/risk metrics with a fixed Stockfish depth-10 evaluation oracle; policy head top-1 agreement is far below human-top move quality, so style evaluation and objective search must remain separate."
+  },
+  {
+   "experiment_id": "E11-5",
+   "title": "Preservation and release integrity",
+   "hypothesis": "Official Phase 5 release and historical Phase 5-10 artifacts remain unchanged.",
+   "status": "completed",
+   "evidence": {
+    "audit": "artifacts/phase11/audit.json",
+    "preservation_report": "artifacts/phase11/preservation_report.json"
+   },
+   "conclusion": "Baseline hashes and release manifest verified; no historical artifact was modified."
+  }
+ ],
+ "open_items": [
+  "No candidate has positive CI95 lower bound at both 12000 nodes and 100 ms.",
+  "Full GPU-scale training and broader GM dataset acquisition remain unrun on this CPU-only host.",
+  "Stockfish oracle path used for this run is recorded in gm_eval.json; the repository source tree is unmodified."
+ ]
+}

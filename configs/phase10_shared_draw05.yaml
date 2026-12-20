@@ -1,0 +1,32 @@
+# Phase 10 controlled candidate E10-3: shared architecture (no experts/gate) with the draw-weighted recipe [1.0, 0.5, 1.0], to isolate draw weighting from gating.
+# Same seed, data, steps and hyperparameters as phase9_shared.yaml.
+seed: 202606
+device: auto
+data:
+  out_dir: artifacts/phase6/union_v3
+  prepared: true
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+
+train:
+  amp: true
+  batch_size: 4096
+  checkpoint_every: 100
+  epochs: 6
+  grad_clip: 1.0
+  log_every: 100
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase10/models/shared_draw05
+  policy_weight: 1.0
+  select_metric: wdl
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_class_weights: [1.0, 0.5, 1.0]
+  wdl_weight: 1.0
+  weight_decay: 0.0001

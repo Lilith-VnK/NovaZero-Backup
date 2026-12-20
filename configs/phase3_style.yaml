@@ -1,0 +1,33 @@
+# Phase 3 style/condition heads trained on real human games (CC0 Lichess rated shards).
+seed: 1234
+device: auto
+
+human_data:
+  parquet:
+    - /vercel/sandbox/data/lichess_2024_01_part0.parquet
+    - /vercel/sandbox/data/lichess_2024_01_part1.parquet
+    - /vercel/sandbox/data/lichess_2024_01_part2.parquet
+  min_elo: 2400
+  require_title: true
+  exclude_bot: true
+  max_plies: 120
+  max_games: 3000
+  out: artifacts/phase3/human_dataset.npz
+  manifest: artifacts/phase3/human_dataset_manifest.json
+  index_path: artifacts/phase3/human_index.sqlite
+
+style_model:
+  H: 64
+  H2: 64
+  dropout: 0.0
+  lr: 0.003
+  weight_decay: 0.0001
+  batch_size: 512
+  epochs: 8
+  max_train_positions: 120000
+  max_eval_positions: 15000
+  policy_loss_weight: 1.0
+  type_loss_weight: 0.5
+  seed: 1234
+  out_dir: artifacts/phase3/style
+  model_name: style_net.pt

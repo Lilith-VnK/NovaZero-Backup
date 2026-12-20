@@ -1,0 +1,40 @@
+# Phase 6 controlled search ablation on the Phase 5 release weights (v4 41601 layout).
+# Identical openings/colours and node budgets per variant; only the toggled option differs.
+model: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+second_model: release/NovaZero2_GMStyle/weights/nnue_secondary.npz
+games_per_opening: 8
+max_plies: 120
+adjudicate_cp: 200
+sprt: {elo0: -10.0, elo1: 10.0, alpha: 0.05, beta: 0.05}
+openings:
+  - "e2e4 e7e5 g1f3 b8c6 f1b5"
+  - "e2e4 e7e5 g1f3 b8c6 f1c4"
+  - "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6"
+  - "e2e4 e7e6 d2d4 d7d5"
+  - "e2e4 c7c6 d2d4 d7d5"
+  - "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6"
+  - "d2d4 d7d5 c2c4 d5c4"
+  - "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7"
+  - "c2c4 e7e5 b1c3 g8f6"
+  - "g1f3 d7d5 c2c4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5"
+experiments:
+  - name: nodes12k
+    nodes: 12000
+    max_depth: 64
+    base: {}
+    variants:
+      no_lmr: {use_lmr: false}
+      check_extension: {check_extension: true}
+      policy_ordering: {policy_ordering: true}
+      policy_topk8: {policy_ordering: true, policy_topk: 8}
+  - name: nodes6k_depth4
+    nodes: 6000
+    max_depth: 4
+    base: {}
+    variants:
+      verify_ensemble: {verify_enabled: true}
+      uncertainty_extension: {uncertainty_ext: true}
+      check_extension: {check_extension: true}
+output: artifacts/phase6/search_ablation.json

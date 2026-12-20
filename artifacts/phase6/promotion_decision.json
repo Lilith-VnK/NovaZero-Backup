@@ -1,0 +1,47 @@
+{
+  "phase": 6,
+  "date_utc": "2026-12-18",
+  "official_release": "release/NovaZero2_GMStyle",
+  "baseline": {
+    "name": "Phase 5 release (NovaZero2_GMStyle, calibrated H32)",
+    "preserved_untouched": true,
+    "neural_v4_test": {"wdl_ce": 0.9117, "policy_top1": 0.2255},
+    "engine_eval": {"wdl_top1": 0.567, "policy_top3": 0.367, "legality_parity": 1.0}
+  },
+  "candidate": {
+    "name": "union_h64",
+    "weights": "artifacts/phase6/models_calibrated/union_h64/model_export.npz",
+    "data": "artifacts/phase6/union_v3",
+    "neural_gm_v3_test": {"wdl_ce": 1.0872, "wdl_acc": 0.3853, "policy_top1": 0.1636},
+    "neural_v4_test": {"wdl_ce": 0.9720, "policy_top1": 0.2051},
+    "engine_eval": {"wdl_top1": 0.433, "policy_top3": 0.383, "legality_parity": 1.0, "mean_ms": 42.0, "gate_pass": false, "reason": "WDL top1 0.433 < threshold 0.45 and below Phase 5 0.567"}
+  },
+  "selection_matches_nodes6000_48_games": [
+    {"candidate": "union_h64", "wins": 16, "draws": 28, "losses": 4, "score": 0.625, "elo": 88.7, "elo_ci95_halfwidth": 62.4, "posthoc_sprt": "accept_h1", "posthoc_llr": 8.58},
+    {"candidate": "union_h128", "wins": 13, "draws": 23, "losses": 12, "score": 0.5104, "elo": 7.2, "elo_ci95_halfwidth": 70.9, "posthoc_sprt": "continue", "posthoc_llr": 0.56},
+    {"candidate": "gm_v3_h128", "wins": 6, "draws": 26, "losses": 16, "score": 0.3958, "elo": -73.5, "elo_ci95_halfwidth": 66.2, "posthoc_sprt": "accept_h0", "posthoc_llr": -6.45}
+  ],
+  "final_benchmark_union_h64_vs_phase5": [
+    {"time_control": "6000 nodes/move", "games": 48, "wins": 15, "draws": 30, "losses": 3, "score": 0.625, "elo": 88.7, "elo_ci95_halfwidth": 58.6, "posthoc_sprt": "accept_h1", "posthoc_llr": 9.63, "forfeits": 0, "overruns": 0},
+    {"time_control": "12000 nodes/move", "games": 48, "wins": 6, "draws": 31, "losses": 11, "score": 0.4479, "elo": -36.3, "elo_ci95_halfwidth": 58.2, "posthoc_sprt": "accept_h0", "posthoc_llr": -4.28, "forfeits": 0, "overruns": 0},
+    {"time_control": "50 ms/move", "games": 48, "wins": 11, "draws": 23, "losses": 14, "score": 0.4688, "elo": -21.7, "elo_ci95_halfwidth": 70.9, "posthoc_sprt": "continue", "posthoc_llr": -1.69, "forfeits": 0, "overruns": 0},
+    {"time_control": "100 ms/move", "games": 48, "wins": 11, "draws": 21, "losses": 16, "score": 0.4479, "elo": -36.3, "elo_ci95_halfwidth": 73.8, "posthoc_sprt": "continue", "posthoc_llr": -2.60, "forfeits": 0, "overruns": 0}
+  ],
+  "pooled_fresh_vs_phase5": {"games": 192, "wins": 43, "draws": 105, "losses": 44, "score": 0.4974, "note": "descriptive pool, not an independent SPRT"},
+  "stockfish_anchor_50ms_24_games_each": [
+    {"opponent": "stockfish_elo1320", "wins": 0, "draws": 2, "losses": 22, "score": 0.0417, "elo": -544.7, "elo_ci95_halfwidth": 240.5, "posthoc_sprt": "accept_h0", "posthoc_llr": -6.92, "forfeits": 0, "overruns": 0},
+    {"opponent": "stockfish_skill0", "wins": 0, "draws": 4, "losses": 20, "score": 0.0833, "elo": -416.6, "elo_ci95_halfwidth": 169.5, "posthoc_sprt": "accept_h0", "posthoc_llr": -6.93, "forfeits": 0, "overruns": 0}
+  ],
+  "invalid_runs": [
+    {"file": "artifacts/phase6/benchmarks/final_union_h64_movetime20.json", "reason": "legacy style-evaluator IndexError crash killed one UCI process and 24 timing overruns at 20 ms; superseded by 50/100 ms runs after masking fix"}
+  ],
+  "decisions": {
+    "release_promotion": {"promoted": false, "reason": "Mixed/inconclusive-to-negative playing strength across time controls (6000 nodes positive accepted, 12000 nodes accept_h0, 50/100 ms continue negative), fails WDL top-1 engine-eval gate (0.433 < 0.45; Phase 5 0.567), and lower Stockfish anchor score than Phase 5 sample."},
+    "union_h64": {"status": "retained_experimental", "reason": "Reproducible GM-v3 neural WDL improvement (CE 1.0986 -> 1.0872) and policy top-3 engine-eval gain (0.367 -> 0.383), not sufficient for release promotion."},
+    "style_gm_v3": {"status": "retained_experimental_not_promoted", "reason": "Offline GM-v3 policy CE/top-1 and type accuracy improved, but human-set CE did not and 48-game style match vs Phase 3 style was accept_h0 (-29.0 +/- 56.5 Elo)."},
+    "search_options": {"status": "defaults_kept", "reason": "Ablation: no_lmr -137.0 +/- 45.6 accept_h0; uncertainty_extension -154.1 +/- 53.8 accept_h0; check_extension, policy_ordering, policy_topk8, verify_ensemble all continue; Phase 5 search defaults unchanged."},
+    "inconclusive_kept_as_inconclusive": ["verify_ensemble (+14.5 +/- 37.5, continue)", "check_extension (continue at both node budgets)", "policy_ordering / policy_topk8 (continue)", "50/100 ms benchmark difference (continue)"]
+  },
+  "full_gpu_training_command": "python3 -m novazero.train --config configs/phase5_train_gpu.yaml",
+  "gpu_not_run_here": "no GPU in workspace; config validated and run on CPU (device cpu)"
+}

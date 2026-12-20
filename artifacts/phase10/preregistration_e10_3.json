@@ -1,0 +1,31 @@
+{
+ "phase": 10,
+ "experiment_id": "E10-3",
+ "created_utc": "2026-12-19T05:29:00Z",
+ "registered_before_benchmark": true,
+ "factorial_design": {
+  "architecture": ["shared", "gate(2 experts)"],
+  "wdl_class_weights": ["[1.0, 1.0, 1.0]", "[1.0, 0.5, 1.0]"],
+  "cells": {
+   "shared/no_draw": {"model": "artifacts/phase9/models/p9_shared", "benchmark_6000": "artifacts/phase9/benchmarks/p9_shared_nodes6000.json"},
+   "shared/draw": {"model": "artifacts/phase10/models/shared_draw05", "benchmark_6000": "artifacts/phase10/benchmarks/shared_draw05_nodes6000.json", "status": "new"},
+   "gate/no_draw": {"model": "artifacts/phase9/models/p9_gate", "benchmark_6000": "artifacts/phase9/benchmarks/p9_gate_nodes6000.json"},
+   "gate/draw": {"model": "artifacts/phase9/models/p9_gate_draw05", "benchmark_6000": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes6000.json"}
+  }
+ },
+ "training": {
+  "config": "configs/phase10_shared_draw05.yaml",
+  "source_config": "configs/phase9_shared.yaml",
+  "difference": "only wdl_class_weights [1.0, 0.5, 1.0] and out_dir",
+  "seed": 202606,
+  "steps": 600,
+  "dataset": "artifacts/phase6/union_v3",
+  "export": "artifacts/phase10/models/shared_draw05/model_export.npz",
+  "weights_sha256": "c0bda7b5f90b63920b16745908070b33e654fd6794929bbeedaa83d775b51506",
+  "elapsed_sec": 68.5,
+  "best_val": {"step": 200, "wdl_logloss": 1.1317140434588167}
+ },
+ "hypothesis": "If the Phase 9 6000-node gain of p9_gate_draw05 (+58.5 Elo vs Phase 5) is caused by draw weighting rather than by the gated-expert architecture, then shared_draw05 will score near p9_gate_draw05 and above p9_shared (-58.5 Elo).",
+ "protocol": "Same 96-game, 6000-node matched protocol as Phase 9/10 configurations; identical openings, secondary model and style head; OMP_NUM_THREADS=1.",
+ "decision_rule": "Screening only. Positive 95% CI at 6000 nodes would justify a pre-registered 12000-node and 100 ms confirmation; no promotion from this single match."
+}

@@ -1,0 +1,35 @@
+# Full-scale GPU recipe (not runnable on this CPU-only workspace).
+# Hardware: 1x A100 80GB (or RTX 4090 24GB with batch_size 8192).
+# Data: download shards from huggingface.co/datasets/Maxlegrec/ChessFENS (64 shards, 1M rows each),
+# concatenate or point `parquet` at a local combined file; max_rows: 0 keeps all rows in the row_group.
+# Run: python -m novazero.train --config configs/full.yaml
+seed: 1234
+device: auto
+data:
+  parquet: data/chessfens-full.parquet
+  dataset_id: Maxlegrec/ChessFENS
+  revision: 0d8d4e6bbda49d42e84c3272be026701659a457c
+  row_group: 0
+  max_rows: 0
+  val_frac: 0.02
+  test_frac: 0.02
+  out_dir: artifacts/data_full
+model:
+  H: 1024
+  H2: 32
+  sparse_grad: true
+train:
+  batch_size: 16384
+  epochs: 10
+  lr: 0.001
+  weight_decay: 0.0
+  wdl_weight: 1.0
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.02
+  grad_clip: 1.0
+  amp: true
+  max_steps: 0
+  log_every: 100
+  checkpoint_every: 1000
+  out_dir: artifacts/full

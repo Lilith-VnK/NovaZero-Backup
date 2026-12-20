@@ -1,0 +1,231 @@
+{
+ "phase": 7,
+ "date_utc": "2026-12-18",
+ "official_release": "release/NovaZero2_GMStyle",
+ "baseline": {
+  "name": "Phase 5 release (NovaZero2_GMStyle, calibrated H32)",
+  "preserved_untouched": true,
+  "neural": {
+   "eval60": {
+    "wdl_top1": 0.5667,
+    "wdl_ce": 0.8696,
+    "ece15": 0.0852
+   },
+   "v4_test": {
+    "wdl_top1": 0.5344,
+    "wdl_ce": 0.9117,
+    "ece15": 0.0348
+   },
+   "gm_v3_test": {
+    "wdl_top1": 0.2938,
+    "wdl_ce": 1.0986,
+    "ece15": 0.0396
+   }
+  }
+ },
+ "candidate": {
+  "name": "union_h64_selwdl_draw05",
+  "weights": "artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz",
+  "data": "artifacts/phase6/union_v3",
+  "recipe": "select by WDL val loss, wdl draw class weight 0.5, seed 202606",
+  "neural": {
+   "eval60": {
+    "wdl_top1": 0.5,
+    "wdl_ce": 0.9422,
+    "ece15": 0.0883
+   },
+   "v4_test": {
+    "wdl_top1": 0.5467,
+    "wdl_ce": 0.9107,
+    "ece15": 0.0389
+   },
+   "gm_v3_test": {
+    "wdl_top1": 0.338,
+    "wdl_ce": 1.0985,
+    "ece15": 0.0337
+   }
+  },
+  "engine_eval_gate": {
+   "threshold": 0.45,
+   "eval60_wdl_top1": 0.5,
+   "pass": true,
+   "above_phase5": false
+  }
+ },
+ "benchmarks_vs_phase5": [
+  {
+   "time_control": "6000 nodes/move",
+   "config": "configs/phase7_benchmark_nodes6000.yaml",
+   "games": 96,
+   "wins": 28,
+   "draws": 56,
+   "losses": 12,
+   "score": 0.5833,
+   "elo": 58.5,
+   "elo_ci95_halfwidth": 44.6,
+   "posthoc_sprt": "accept_h1",
+   "posthoc_llr": 11.44,
+   "forfeits": 0,
+   "overruns": 0,
+   "nova_mean_move_ms": 21.02,
+   "nova_max_move_ms": 62.8,
+   "weaknesses": {
+    "tactical_losses": 0,
+    "positional_losses": 12,
+    "endgame_losses": 4,
+    "opening_losses": 0,
+    "middlegame_losses": 8,
+    "black_losses": 4,
+    "white_losses": 8,
+    "time_forfeits": 0
+   },
+   "same_openings_and_colours": true
+  },
+  {
+   "time_control": "12000 nodes/move",
+   "config": "configs/phase7_benchmark_nodes12000.yaml",
+   "games": 96,
+   "wins": 22,
+   "draws": 61,
+   "losses": 13,
+   "score": 0.5469,
+   "elo": 32.7,
+   "elo_ci95_halfwidth": 41.8,
+   "posthoc_sprt": "accept_h1",
+   "posthoc_llr": 7.455,
+   "forfeits": 0,
+   "overruns": 0,
+   "nova_mean_move_ms": 28.22,
+   "nova_max_move_ms": 82.9,
+   "weaknesses": {
+    "tactical_losses": 0,
+    "positional_losses": 13,
+    "endgame_losses": 1,
+    "opening_losses": 0,
+    "middlegame_losses": 12,
+    "black_losses": 12,
+    "white_losses": 1,
+    "time_forfeits": 0
+   },
+   "same_openings_and_colours": true
+  },
+  {
+   "time_control": "50 ms/move",
+   "config": "configs/phase7_benchmark_movetime50.yaml",
+   "games": 96,
+   "wins": 28,
+   "draws": 47,
+   "losses": 21,
+   "score": 0.5365,
+   "elo": 25.4,
+   "elo_ci95_halfwidth": 49.7,
+   "posthoc_sprt": "accept_h1",
+   "posthoc_llr": 4.028,
+   "forfeits": 0,
+   "overruns": 0,
+   "nova_mean_move_ms": 38.45,
+   "nova_max_move_ms": 81.85,
+   "weaknesses": {
+    "tactical_losses": 1,
+    "positional_losses": 20,
+    "endgame_losses": 6,
+    "opening_losses": 0,
+    "middlegame_losses": 15,
+    "black_losses": 15,
+    "white_losses": 6,
+    "time_forfeits": 0
+   },
+   "same_openings_and_colours": true
+  },
+  {
+   "time_control": "100 ms/move",
+   "config": "configs/phase7_benchmark_movetime100.yaml",
+   "games": 96,
+   "wins": 28,
+   "draws": 42,
+   "losses": 26,
+   "score": 0.5104,
+   "elo": 7.2,
+   "elo_ci95_halfwidth": 52.1,
+   "posthoc_sprt": "continue",
+   "posthoc_llr": 1.039,
+   "forfeits": 0,
+   "overruns": 0,
+   "nova_mean_move_ms": 65.97,
+   "nova_max_move_ms": 119.53,
+   "weaknesses": {
+    "tactical_losses": 2,
+    "positional_losses": 24,
+    "endgame_losses": 5,
+    "opening_losses": 0,
+    "middlegame_losses": 21,
+    "black_losses": 12,
+    "white_losses": 14,
+    "time_forfeits": 0
+   },
+   "same_openings_and_colours": true
+  }
+ ],
+ "pooled_fresh_vs_phase5": {
+  "games": 384,
+  "wins": 106,
+  "draws": 206,
+  "losses": 72,
+  "score": 0.5443,
+  "note": "descriptive pool across 4 time controls, not an independent SPRT"
+ },
+ "other_phase7_experiments": {
+  "union_h64_selwdl": {
+   "eval60_wdl_top1": 0.35,
+   "gate_pass": false
+  },
+  "union_h64_selwdl_domain": {
+   "eval60_wdl_top1": 0.4667,
+   "gate_pass": true
+  },
+  "union_h64_selwdl_pol025": {
+   "eval60_wdl_top1": 0.4,
+   "gate_pass": false
+  },
+  "v4_h64_p6recipe": {
+   "eval60_wdl_top1": 0.45,
+   "gate_pass": true
+  },
+  "union_h32_p5recipe": {
+   "eval60_wdl_top1": 0.4167,
+   "gate_pass": false
+  }
+ },
+ "decisions": {
+  "release_promotion": {
+   "promoted": false,
+   "reason": "Candidate passes the 0.45 WDL top-1 gate (0.500) but stays below Phase 5 (0.567) on eval60; playing-strength gains vs Phase 5 are small and inconsistent by budget (+58.5 +/- 44.6 at 6000 nodes accept_h1, +32.7 +/- 41.8 at 12000 nodes accept_h1, +25.4 +/- 49.7 at 50 ms accept_h1, +7.2 +/- 52.1 at 100 ms continue; pooled 0.5443 over 384 games). Not a clear improvement over the official release."
+  },
+  "union_h64_selwdl_draw05": {
+   "status": "retained_experimental",
+   "reason": "Best Phase 7 neural candidate: draw class weight 0.5 recovers eval60 top-1 from 0.350 (selwdl) and 0.433 (Phase 6) to 0.500 and v4 test CE improves 0.9117 -> 0.9107; not promoted."
+  },
+  "style_heads": {
+   "status": "retained_experimental_not_promoted",
+   "reason": "gm_style_v3 offline policy CE/top-1/type accuracy improve over phase3_style, but soundness blunder/inaccuracy/mean loss do not; released style head unchanged."
+  },
+  "search_options": {
+   "status": "defaults_kept",
+   "reason": "Phase 7 search-option ablations show small effects (move agreement 0.833-1.0 with defaults), defaults unchanged."
+  },
+  "gm_data": {
+   "status": "built_not_yet_trained",
+   "reason": "GM-v4 (3,719 games / 288,929 positions, zero leakage) audited and archived; model training on GM-v4 is a Phase 8 experiment."
+  },
+  "phase5_preserved": true
+ },
+ "artifacts": {
+  "report": "docs/novazero/research/PHASE7_REPORT.md",
+  "summary": "artifacts/phase7/results_summary.json",
+  "registry": "artifacts/phase7/experiment_registry.json",
+  "gm_audit_v4": "artifacts/phase7/gm_dataset_audit_v4.json",
+  "style_report": "artifacts/phase7/style_report.json",
+  "benchmark_analysis": "artifacts/phase7/benchmark_analysis/",
+  "benchmarks": "artifacts/phase7/benchmarks/"
+ }
+}

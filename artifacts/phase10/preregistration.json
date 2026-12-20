@@ -1,0 +1,41 @@
+{
+ "phase": 10,
+ "experiment_id": "E10-2",
+ "created_utc": "2026-12-19T05:20:00Z",
+ "registered_before_run": true,
+ "source_export": "artifacts/phase9/models/gate_draw05/model_export.npz",
+ "source_sha256": "6d587ea5bcbba0c2d91183accf7e019108df8d451de3611a730edb0156abd524",
+ "source_temperature": 1.0,
+ "hypothesis": "Evaluation-scale mismatch is the dominant cause of candidate-vs-Phase-5 gaps; if true, sharpening WDL logits (T<1) improves 6000-node match score and softening (T>1) degrades it monotonically.",
+ "protocol": "Same as Phase 9 p9_gate_draw05_nodes6000: 96 matched games vs release/NovaZero2_GMStyle, 6000 nodes/move, max_plies 120, identical secondary model/style head/openings, OMP_NUM_THREADS=1.",
+ "known_points": {
+  "T=1.0 raw": {
+   "elo": 58.5,
+   "ci95": 33.7,
+   "source": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes6000.json"
+  },
+  "T=2.5093 calibrated": {
+   "elo": -43.7,
+   "ci95": 37.1,
+   "source": "artifacts/phase10/benchmarks/cal_gate_draw05_nodes6000.json"
+  }
+ },
+ "sweep_points": {
+  "T050": {
+   "temperature": 0.5,
+   "path": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+   "sha256": "a6aca05d80109521cfbe33fe4c95014fc1a8001c0bf5b27739f099a8cf34cd0b"
+  },
+  "T075": {
+   "temperature": 0.75,
+   "path": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz",
+   "sha256": "765eae520018fd56d05c543a3dfbedb493766b6c0caeb69b28a3b338f3c386a8"
+  },
+  "T400": {
+   "temperature": 4.0,
+   "path": "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz",
+   "sha256": "2dd4c0d64fdb7ef3b7fbf789cb1b1dec1c04d97f45debaf6698e5bb6e76813c5"
+  }
+ },
+ "decision_rule": "Diagnostic only; no promotion from sweep. Report Elo +/- 95% CI vs Phase 5, WDL, timing overruns and forfeits. A point is only evidence of improvement if Elo-1.96*se > 0 over 96 games AND is confirmed at 12000 nodes and 100 ms/move in a fresh pre-registered run."
+}

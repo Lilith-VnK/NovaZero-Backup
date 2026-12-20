@@ -1,0 +1,18 @@
+{
+ "phase": 12,
+ "decision": "no_promotion",
+ "official_release": "release/NovaZero2_GMStyle/",
+ "candidate": "experimental/phase12/engine/nz12 + artifacts/phase12/models/main/nnue768_main.nz12",
+ "candidate_status": "experimental",
+ "rationale": [
+  "The experimental C++ engine beats the Phase 5 official engine head-to-head at equal 6000/12000 nodes and 100 ms, but is an isolated experimental build and was not packaged into a release.",
+  "Long-term targets are unmet: candidate scores 0.125 vs Maia 1500 and 0.458 vs Maia 1100 (24 games each, 100 ms vs Maia 1 node), eval MAE vs Stockfish depth-10 is 134-183 cp, and GM-identity top-1 agreement with human top moves is 0.29 on both frozen GM test sets.",
+  "Training was CPU-only on 407k Stockfish-depth-10 labelled rows; no GPU-scale training, self-play RL loop or policy head exists yet."
+ ],
+ "promotion_review_recommended": true,
+ "conditions_for_future_promotion": [
+  "Confirm head-to-head gain with >= 200 games at both nodes and time controls.",
+  "Beat Maia 1500 at the chosen match conditions.",
+  "Include a policy head and meet GM-identity agreement targets separately from objective strength."
+ ]
+}

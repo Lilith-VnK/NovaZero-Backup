@@ -1,0 +1,28 @@
+# Architecture control on the Phase 13 depth-10 dataset: KB8PS H128 vs exp_hyb_h128.
+model:
+  name: exp_hyb2_h128_sf10
+  arch: hyb2
+  hidden: 128
+  hidden2: 32
+  scale: 100.0
+data:
+  train: artifacts/phase13/datasets/expanded_sf10/train.npz
+  train_cp_key: cp
+  train_wdl_key: null
+  val: artifacts/phase12/datasets/nnue_sf10/val.npz
+  val_cp_key: cp
+  val_wdl_key: null
+  clip_cp: 1500
+  test:
+    - artifacts/phase12/datasets/nnue_sf10/test_v4.npz
+    - artifacts/phase12/datasets/nnue_sf10/test_b3.npz
+train:
+  epochs: 12
+  batch: 4096
+  lr: 0.002
+  weight_decay: 0.00001
+  huber_beta: 2.0
+  wdl_weight: 0.0
+  seed: 14
+  threads: 4
+out_dir: artifacts/phase14/models/exp_hyb2_h128_sf10

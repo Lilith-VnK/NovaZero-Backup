@@ -1,0 +1,19 @@
+# Phase 6 StyleNet trained on verified GM-vs-GM positions (artifacts/phase6/gm_broadcast_v2).
+# Same architecture/feature space as Phase 3 StyleNet, so metrics are directly comparable.
+device: auto
+human_data:
+  out: artifacts/phase6/style/gm_style_dataset.npz
+style_model:
+  seed: 202606
+  H: 64
+  H2: 64
+  dropout: 0.0
+  lr: 0.003
+  weight_decay: 0.0001
+  batch_size: 1024
+  epochs: 8
+  policy_loss_weight: 1.0
+  type_loss_weight: 0.5
+  max_train_positions: 60000
+  max_eval_positions: 15000
+  out_dir: artifacts/phase6/style_gm

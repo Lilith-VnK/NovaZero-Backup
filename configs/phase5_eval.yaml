@@ -1,0 +1,18 @@
+# Phase 5 evaluation: frozen v4 test split (player-disjoint) and Phase 4 sealed set.
+data_dir: artifacts/phase5/data_gm_v4
+sealed_npz: artifacts/phase4/sealed/sealed_test.npz
+output: artifacts/phase5/eval/model_eval.json
+models:
+  - name: phase4_primary
+    export: artifacts/rl_smoke/promoted/model_export.npz
+  - name: h32
+    export: artifacts/phase5/models/h32/model_export.npz
+  - name: h64
+    export: artifacts/phase5/models/h64/model_export.npz
+  - name: h64_wd
+    export: artifacts/phase5/models/h64_wd/model_export.npz
+  - name: h96
+    export: artifacts/phase5/models/h96/model_export.npz
+  - name: wdl_only_h64
+    export: artifacts/phase5/models/wdl_only_h64/model_export.npz
+policy_on: [phase4_primary, h32, h64, h64_wd, h96]

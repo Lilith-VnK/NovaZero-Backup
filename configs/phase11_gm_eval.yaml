@@ -1,0 +1,16 @@
+# Phase 11 GM-identity evaluation on frozen GM test sets; Stockfish is evaluation oracle only.
+seed: 202611
+test_sets:
+  v4_test: artifacts/phase5/data_gm_v4/test.npz
+  gm_v3_test: artifacts/phase6/gm_broadcast_v3/test.npz
+models:
+  phase5_official: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+  p9_gate_draw05_raw: artifacts/phase9/models/gate_draw05/model_export.npz
+  p10_T050: artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz
+  p10_T400: artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz
+  p11_cap32_draw05: artifacts/phase11/models/cap32_shared_draw05/model_export.npz
+regret_test_set: gm_v3_test
+regret_sample_positions: 32
+stockfish_depth: 10
+stockfish_path: tools/stockfish/stockfish/src/stockfish
+output: artifacts/phase11/gm_eval.json

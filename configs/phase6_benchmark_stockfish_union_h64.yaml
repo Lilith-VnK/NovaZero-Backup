@@ -1,0 +1,24 @@
+# External anchor: Phase 6 union_h64 vs Stockfish Elo 1320 and Skill 0 at 50 ms/move,
+# identical to configs/phase5_gauntlet.yaml with the Phase 6 candidate primary weights.
+engine:
+  name: NovaZero-Phase6-union_h64
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase6/models_calibrated/union_h64/model_export.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase6-union_h64"]
+time_control:
+  mode: movetime
+  movetime_ms: 50
+games:
+  max_games_per_opponent: 24
+  max_plies: 160
+sprt: null  # fixed 24 games per opponent; SPRT computed post-hoc
+opponents:
+  - name: stockfish_elo1320
+    command: ["tools/stockfish/stockfish/stockfish-linux-x86-64-universal"]
+    options:
+      UCI_LimitStrength: true
+      UCI_Elo: 1320
+  - name: stockfish_skill0
+    command: ["tools/stockfish/stockfish/stockfish-linux-x86-64-universal"]
+    options:
+      Skill Level: 0
+output: artifacts/phase6/benchmarks/final_union_h64_vs_stockfish.json
+pgn: artifacts/phase6/benchmarks/final_union_h64_vs_stockfish.pgn

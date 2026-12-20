@@ -1,0 +1,15 @@
+engine:
+  name: NovaZero-Phase6-gm_v2_h128
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase6/models_calibrated/gm_v2_h128/model_export.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase6-gm_v2_h128"]
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 48
+  max_plies: 120
+sprt: {elo0: -100.0, elo1: 100.0, alpha: 0.05, beta: 0.05}
+opponents:
+  - name: phase5_release
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase5"]
+output: artifacts/phase6/benchmarks/prelim_gm_v2_h128_nodes.json
+pgn: artifacts/phase6/benchmarks/prelim_gm_v2_h128_nodes.pgn

@@ -1,0 +1,16 @@
+# Phase 11 E11-2: game-capped shared_draw05 candidate vs Phase 5, objective-only, 6000 nodes.
+engine:
+  name: NovaZero-Phase11-cap32-draw05-nostyle
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase11/models/cap32_shared_draw05/model_export.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--no-style", "--name", "NovaZero-Phase11-cap32-draw05-nostyle"]
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release_nostyle
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--no-style", "--name", "NovaZero-Phase5-nostyle"]
+output: artifacts/phase11/benchmarks/cap32_obj_nodes6000.json
+pgn: artifacts/phase11/benchmarks/cap32_obj_nodes6000.pgn

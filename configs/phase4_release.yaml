@@ -1,0 +1,25 @@
+# Phase 4 release build configuration.
+name: NovaZero1_GMStyle
+model_card_version: "1.0.0"
+release_dir: release/NovaZero1_GMStyle
+verify_report: artifacts/phase4/release_verify.json
+
+weights:
+  primary: artifacts/rl_smoke/promoted/model_export.npz
+  secondary: artifacts/smoke/model_export.npz
+  style: artifacts/phase3/style/style_net.npz
+
+native_lib: native/libnovazero.so
+
+configs:
+  - configs/smoke.yaml
+  - configs/smoke_wdl_only.yaml
+  - configs/full.yaml
+  - configs/selfplay_smoke.yaml
+  - configs/rl_smoke.yaml
+  - configs/phase3_style.yaml
+  - configs/phase3_ablation.yaml
+  - configs/phase4_human_eval.yaml
+  - configs/phase4_gauntlet.yaml
+  - configs/phase4_sealed.yaml
+  - configs/phase4_prereg.yaml

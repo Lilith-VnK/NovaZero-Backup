@@ -1,0 +1,79 @@
+{
+ "name": "NovaZero NNUE-style evaluator (Phase 1)",
+ "architecture": {
+  "type": "half-king sparse EmbeddingBag + MLP",
+  "features": 40960,
+  "hidden": 128,
+  "hidden2": 64,
+  "heads": {
+   "wdl": 3,
+   "policy": 1858
+  }
+ },
+ "data": {
+  "dataset": "Maxlegrec/ChessFENS",
+  "revision": "0d8d4e6bbda49d42e84c3272be026701659a457c",
+  "parquet_sha256": "ddce67ab8a226e225351696ce71344b1616956e7c155f0c82c08624579f982d7",
+  "splits": {
+   "train": {
+    "rows": 13426,
+    "clusters": 13404,
+    "sha256": "df68153bdeda0fea52883dcf53c12b51664fe293bbaec03f47a303d1375aec15",
+    "mean_wdl": [
+     0.27035739034322825,
+     0.4296064632553509,
+     0.30003614661698963
+    ]
+   },
+   "val": {
+    "rows": 2881,
+    "clusters": 2875,
+    "sha256": "d4364cfa5b823c391e3d537f81f7bbe8294a4a025dad6baddee06f9547e85fbe",
+    "mean_wdl": [
+     0.2648224211404127,
+     0.42843493048471176,
+     0.3067426478807476
+    ]
+   },
+   "test": {
+    "rows": 2800,
+    "clusters": 2797,
+    "sha256": "536cab51cba088ec48507f3db859578bde8f0a77065f4355137afd6110ab1193",
+    "mean_wdl": [
+     0.2734304826204934,
+     0.42540141203137294,
+     0.3011681055869226
+    ]
+   }
+  }
+ },
+ "training": {
+  "seed": 1234,
+  "steps": 1272,
+  "best_val": {
+   "key": 1.0722267285935874,
+   "metrics": {
+    "n": 2881,
+    "wdl_logloss": 1.0722267285935874,
+    "wdl_brier": 0.24726341748063824,
+    "wdl_accuracy": 0.5282887886150642,
+    "policy_ce": 3.17420800052472,
+    "policy_top1": 0.06525511975008677,
+    "policy_top3": 0.18361679972231865
+   },
+   "epoch": 1,
+   "step": 106
+  },
+  "final_val": {
+   "n": 2881,
+   "wdl_logloss": 1.0722267285935874,
+   "wdl_brier": 0.24726341748063824,
+   "wdl_accuracy": 0.5282887886150642,
+   "policy_ce": 3.17420800052472,
+   "policy_top1": 0.06525511975008677,
+   "policy_top3": 0.18361679972231865
+  }
+ },
+ "weights_sha256": "e5aa7e925040c824741779e69d968df40d3264d07fc014a8f9d30b9403af00b8",
+ "usage": "numpy inference via novazero.model_eval.ModelEvaluator; not a human-move model"
+}

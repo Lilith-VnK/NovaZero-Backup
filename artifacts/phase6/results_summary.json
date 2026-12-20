@@ -1,0 +1,36 @@
+{
+  "phase": 6,
+  "date_utc": "2026-12-18",
+  "baseline": "release/NovaZero2_GMStyle (Phase 5, preserved untouched)",
+  "datasets": {
+    "gm_broadcast_v2": {"games": 2253, "positions": 93507, "leakage": 0},
+    "gm_broadcast_v3": {"selected_games": 6455, "split_games": 3451, "positions": 261921, "leakage": 0},
+    "union_v3": {"train_rows": 407451, "val_rows": 18871, "leakage": 0}
+  },
+  "neural_gm_v3_test": {
+    "phase5_release_h32": {"wdl_ce": 1.0986, "wdl_acc": 0.2938, "policy_top1": 0.1648},
+    "union_h64_candidate": {"wdl_ce": 1.0872, "wdl_acc": 0.3853, "policy_top1": 0.1636, "v4_wdl_ce": 0.9720, "v4_policy_top1": 0.2051}
+  },
+  "engine_eval_union_h64_vs_phase5": {"wdl_top1": 0.433, "phase5_wdl_top1": 0.567, "policy_top3": 0.383, "phase5_policy_top3": 0.367, "legality_parity": 1.0, "mean_ms": 42.0, "gate_pass": false},
+  "style_gm_v3_test": {"gm_v3_policy_ce": 3.036, "gm_v3_policy_top1": 0.1501, "phase3_policy_ce": 3.168, "phase3_policy_top1": 0.1405, "human_policy_ce": 2.842, "phase3_human_policy_ce": 2.821, "style_match_elo": -29.0, "style_match_ci95": 56.5},
+  "search_ablation": {
+    "no_lmr": {"elo": -137.0, "ci95": 45.6, "sprt": "accept_h0"},
+    "uncertainty_extension": {"elo": -154.1, "ci95": 53.8, "sprt": "accept_h0"},
+    "verify_ensemble": {"elo": 14.5, "ci95": 37.5, "sprt": "continue"},
+    "check_extension": {"sprt": "continue"},
+    "policy_ordering": {"sprt": "continue"},
+    "policy_topk8": {"sprt": "continue"}
+  },
+  "benchmark_union_h64_vs_phase5": [
+    {"time_control": "6000 nodes/move", "games": 48, "wins": 15, "draws": 30, "losses": 3, "score": 0.625, "elo": 88.7, "elo_ci95_halfwidth": 58.6, "sprt": "accept_h1", "llr": 9.63, "forfeits": 0, "overruns": 0},
+    {"time_control": "12000 nodes/move", "games": 48, "wins": 6, "draws": 31, "losses": 11, "score": 0.4479, "elo": -36.3, "elo_ci95_halfwidth": 58.2, "sprt": "accept_h0", "llr": -4.28, "forfeits": 0, "overruns": 0},
+    {"time_control": "50 ms/move", "games": 48, "wins": 11, "draws": 23, "losses": 14, "score": 0.4688, "elo": -21.7, "elo_ci95_halfwidth": 70.9, "sprt": "continue", "llr": -1.69, "forfeits": 0, "overruns": 0},
+    {"time_control": "100 ms/move", "games": 48, "wins": 11, "draws": 21, "losses": 16, "score": 0.4479, "elo": -36.3, "elo_ci95_halfwidth": 73.8, "sprt": "continue", "llr": -2.60, "forfeits": 0, "overruns": 0}
+  ],
+  "stockfish_anchor_50ms_24_games": [
+    {"opponent": "stockfish_elo1320", "wins": 0, "draws": 2, "losses": 22, "score": 0.0417, "elo": -544.7, "elo_ci95_halfwidth": 240.5, "sprt": "accept_h0"},
+    {"opponent": "stockfish_skill0", "wins": 0, "draws": 4, "losses": 20, "score": 0.0833, "elo": -416.6, "elo_ci95_halfwidth": 169.5, "sprt": "accept_h0"}
+  ],
+  "decision": {"release_promoted": false, "official_release": "release/NovaZero2_GMStyle", "experimental_retained": ["artifacts/phase6/models_calibrated/union_h64/model_export.npz", "artifacts/phase6/style_gm_v3/style_net.npz"], "details": "artifacts/phase6/promotion_decision.json"},
+  "source_files": ["artifacts/phase6/neural_eval.json", "artifacts/phase6/style_eval.json", "artifacts/phase6/search_ablation.json", "artifacts/phase6/eval/engine_eval_phase5_vs_union_h64.json", "artifacts/phase6/benchmark_analysis/"]
+}

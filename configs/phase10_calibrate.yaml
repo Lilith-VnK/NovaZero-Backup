@@ -1,0 +1,27 @@
+# Phase 10 E10-1: WDL temperature calibration fit on union_v3 val, frozen eval on v4_test and gm_v3_test.
+val_npz: artifacts/phase6/union_v3/val.npz
+test_npz:
+  v4_test: artifacts/phase5/data_gm_v4/test.npz
+  gm_v3_test: artifacts/phase6/gm_broadcast_v3/test.npz
+output: artifacts/phase10/calibration.json
+models:
+  - name: phase5_official
+    src: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+  - name: phase7_candidate
+    src: artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz
+    out: artifacts/phase10/models_calibrated/phase7_candidate/model_export.npz
+  - name: p9_shared
+    src: artifacts/phase9/models/shared/model_export.npz
+    out: artifacts/phase10/models_calibrated/p9_shared/model_export.npz
+  - name: p9_phase2
+    src: artifacts/phase9/models/phase2/model_export.npz
+    out: artifacts/phase10/models_calibrated/p9_phase2/model_export.npz
+  - name: p9_piece4
+    src: artifacts/phase9/models/piece4/model_export.npz
+    out: artifacts/phase10/models_calibrated/p9_piece4/model_export.npz
+  - name: p9_gate
+    src: artifacts/phase9/models/gate/model_export.npz
+    out: artifacts/phase10/models_calibrated/p9_gate/model_export.npz
+  - name: p9_gate_draw05
+    src: artifacts/phase9/models/gate_draw05/model_export.npz
+    out: artifacts/phase10/models_calibrated/p9_gate_draw05/model_export.npz

@@ -1,0 +1,171 @@
+{
+ "dataset": "evals/phase5_engine_eval.jsonl",
+ "depth": 4,
+ "baseline": {
+  "weights": "release/NovaZero1_GMStyle/weights/nnue_primary.npz",
+  "cases": 60,
+  "checks": [
+   "bestmove_legal",
+   "native_python_parity",
+   "wdl_top1_matches_target",
+   "policy_top3_contains_played"
+  ],
+  "overall": {
+   "bestmove_legal": 1.0,
+   "native_python_parity": 1.0,
+   "wdl_top1_matches_target": 0.05,
+   "policy_top3_contains_played": 0.3333333333333333
+  },
+  "overall_pass": {
+   "bestmove_legal": 60,
+   "native_python_parity": 60,
+   "wdl_top1_matches_target": 3,
+   "policy_top3_contains_played": 20
+  },
+  "per_tag": {
+   "endgame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.08,
+    "policy_top3_contains_played": 0.4
+   },
+   "middlegame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.0,
+    "policy_top3_contains_played": 0.24
+   },
+   "opening": {
+    "n": 10,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.1,
+    "policy_top3_contains_played": 0.4
+   },
+   "slice:main": {
+    "n": 48,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.041666666666666664,
+    "policy_top3_contains_played": 0.3125
+   },
+   "slice:regression": {
+    "n": 12,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.08333333333333333,
+    "policy_top3_contains_played": 0.4166666666666667
+   }
+  },
+  "latency_ms": {
+   "mean": 143.38903466668853,
+   "p95": 808.8962652500185,
+   "total": 8603.342080001312
+  },
+  "cost_usd": 0.0,
+  "cost_note": "local CPU inference only; no API or model-grading spend"
+ },
+ "candidate": {
+  "weights": "artifacts/phase6/models_calibrated/union_h128/model_export.npz",
+  "cases": 60,
+  "checks": [
+   "bestmove_legal",
+   "native_python_parity",
+   "wdl_top1_matches_target",
+   "policy_top3_contains_played"
+  ],
+  "overall": {
+   "bestmove_legal": 1.0,
+   "native_python_parity": 1.0,
+   "wdl_top1_matches_target": 0.38333333333333336,
+   "policy_top3_contains_played": 0.43333333333333335
+  },
+  "overall_pass": {
+   "bestmove_legal": 60,
+   "native_python_parity": 60,
+   "wdl_top1_matches_target": 23,
+   "policy_top3_contains_played": 26
+  },
+  "per_tag": {
+   "endgame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.4,
+    "policy_top3_contains_played": 0.56
+   },
+   "middlegame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.36,
+    "policy_top3_contains_played": 0.28
+   },
+   "opening": {
+    "n": 10,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.4,
+    "policy_top3_contains_played": 0.5
+   },
+   "slice:main": {
+    "n": 48,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.3958333333333333,
+    "policy_top3_contains_played": 0.4166666666666667
+   },
+   "slice:regression": {
+    "n": 12,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.3333333333333333,
+    "policy_top3_contains_played": 0.5
+   }
+  },
+  "latency_ms": {
+   "mean": 62.78898963332722,
+   "p95": 264.32143354993514,
+   "total": 3767.339377999633
+  },
+  "cost_usd": 0.0,
+  "cost_note": "local CPU inference only; no API or model-grading spend"
+ },
+ "gate": {
+  "ok": false,
+  "violations": [
+   {
+    "check": "wdl_top1_matches_target",
+    "scope": "overall",
+    "value": 0.38333333333333336,
+    "threshold": 0.45
+   },
+   {
+    "check": "wdl_top1_matches_target",
+    "scope": "slice:regression",
+    "value": 0.3333333333333333,
+    "threshold": 0.4
+   }
+  ],
+  "thresholds": {
+   "bestmove_legal": {
+    "overall": 1.0,
+    "slice:regression": 1.0
+   },
+   "native_python_parity": {
+    "overall": 1.0,
+    "slice:regression": 1.0
+   },
+   "wdl_top1_matches_target": {
+    "overall": 0.45,
+    "slice:regression": 0.4
+   },
+   "policy_top3_contains_played": {
+    "overall": 0.3,
+    "slice:regression": 0.3
+   }
+  }
+ }
+}

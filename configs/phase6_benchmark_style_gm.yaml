@@ -1,0 +1,16 @@
+# Isolated style-head integration check: identical Phase 5 weights, Phase 3 style vs GM-v3 StyleNet.
+engine:
+  name: NovaZero-Phase5-gm_style_v3
+  command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "artifacts/phase6/style_gm_v3/style_net.npz", "--name", "NovaZero-Phase5-gm_style_v3"]
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 48
+  max_plies: 120
+sprt: null  # fixed 48-game sample
+opponents:
+  - name: phase5_style_phase3
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase5"]
+output: artifacts/phase6/benchmarks/style_gm_v3_nodes.json
+pgn: artifacts/phase6/benchmarks/style_gm_v3_nodes.pgn

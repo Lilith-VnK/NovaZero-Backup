@@ -1,0 +1,16 @@
+# Phase 9 gate vs Phase 9 shared (phase-conditioned head off), 6000 nodes, 96 games.
+engine:
+  name: NovaZero-Phase9-gate
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase9-gate', '--model', 'artifacts/phase9/models/gate/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: p9_shared
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase9-shared', '--model', 'artifacts/phase9/models/shared/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase9/benchmarks/p9_h2h_gate_vs_shared_nodes6000.json
+pgn: artifacts/phase9/benchmarks/p9_h2h_gate_vs_shared_nodes6000.pgn

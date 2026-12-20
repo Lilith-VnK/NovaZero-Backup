@@ -1,0 +1,349 @@
+{
+ "phase": 11,
+ "generated_utc": "2026-12-19T10:02:37Z",
+ "hardware": {
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "cpu_count": 16,
+  "cuda_available": false,
+  "torch_version": "2.16.0+cpu"
+ },
+ "preservation": {
+  "phase10_baseline_check": {
+   "path": "artifacts/phase10/preservation/baseline_hashes.json",
+   "present": true,
+   "checked": 16,
+   "ok": true,
+   "mismatches": []
+  },
+  "release_manifest_check": {
+   "manifest": "release/NovaZero2_GMStyle/manifest.json",
+   "weights_ok": true,
+   "weights": [
+    {
+     "role": "primary",
+     "path": "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+     "ok": true
+    },
+    {
+     "role": "secondary",
+     "path": "release/NovaZero2_GMStyle/weights/nnue_secondary.npz",
+     "ok": true
+    },
+    {
+     "role": "style",
+     "path": "release/NovaZero2_GMStyle/weights/style_head.npz",
+     "ok": true
+    }
+   ]
+  },
+  "phase11_baseline_path": "artifacts/phase11/preservation/baseline_hashes.json",
+  "phase11_baseline_files": 58,
+  "phase11_baseline_sha256": "56d83716e6335456da84791590df7dff9769faf962fa5a39c26b90b761953d48"
+ },
+ "phase10_style_confound": {
+  "benchmark_configs": 11,
+  "all_use_style_head": true,
+  "style_flags": {
+   "phase10_bench_cal_gate_draw05_nodes6000.yaml": true,
+   "phase10_bench_cal_phase7_nodes6000.yaml": true,
+   "phase10_bench_cal_shared_nodes6000.yaml": true,
+   "phase10_bench_shared_draw05_nodes6000.yaml": true,
+   "phase10_confirm_T050_movetime100.yaml": true,
+   "phase10_confirm_T050_nodes12000.yaml": true,
+   "phase10_confirm_T075_movetime100.yaml": true,
+   "phase10_confirm_T075_nodes12000.yaml": true,
+   "phase10_sweep_T050_nodes6000.yaml": true,
+   "phase10_sweep_T075_nodes6000.yaml": true,
+   "phase10_sweep_T400_nodes6000.yaml": true
+  },
+  "default_objective_margin_cp_in_uci": 40
+ },
+ "phase10_findings": {
+  "decision": "no_promotion",
+  "official_release": "release/NovaZero2_GMStyle",
+  "failing_checks": [
+   "T050:nodes12000",
+   "T050:movetime100",
+   "T075:nodes12000",
+   "T075:movetime100"
+  ],
+  "preservation_ok": true,
+  "summary_preservation": {
+   "files_hashed": 16,
+   "all_match": true,
+   "missing": [],
+   "mismatches": [],
+   "phase9_baseline_files": 15,
+   "phase9_baselines_all_match": true,
+   "phase5_release_present": true
+  },
+  "factorial_e10_3": {
+   "hypothesis": "If the Phase 9 6000-node gain of p9_gate_draw05 (+58.5 Elo vs Phase 5) is caused by draw weighting rather than by the gated-expert architecture, then shared_draw05 will score near p9_gate_draw05 and above p9_shared (-58.5 Elo).",
+   "decision_rule": "Screening only. Positive 95% CI at 6000 nodes would justify a pre-registered 12000-node and 100 ms confirmation; no promotion from this single match.",
+   "training": {
+    "config": "configs/phase10_shared_draw05.yaml",
+    "source_config": "configs/phase9_shared.yaml",
+    "difference": "only wdl_class_weights [1.0, 0.5, 1.0] and out_dir",
+    "seed": 202606,
+    "steps": 600,
+    "dataset": "artifacts/phase6/union_v3",
+    "export": "artifacts/phase10/models/shared_draw05/model_export.npz",
+    "weights_sha256": "c0bda7b5f90b63920b16745908070b33e654fd6794929bbeedaa83d775b51506",
+    "elapsed_sec": 68.5,
+    "best_val": {
+     "step": 200,
+     "wdl_logloss": 1.1317140434588167
+    }
+   },
+   "cells": {
+    "shared/no_draw": {
+     "model": "artifacts/phase9/models/p9_shared",
+     "benchmark": {
+      "path": "artifacts/phase9/benchmarks/p9_shared_nodes6000.json",
+      "engine": "NovaZero-Phase9-shared",
+      "opponent": "phase5_release",
+      "time_control": "6000 nodes/move",
+      "games": 96,
+      "wins": 8,
+      "draws": 64,
+      "losses": 24,
+      "score": 0.4167,
+      "elo": -58.5,
+      "elo_ci95_halfwidth": 39.5,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 20.93,
+      "nova_max_move_ms": 68.02
+     }
+    },
+    "shared/draw": {
+     "model": "artifacts/phase10/models/shared_draw05",
+     "benchmark": {
+      "path": "artifacts/phase10/benchmarks/shared_draw05_nodes6000.json",
+      "engine": "NovaZero-Phase10-shared-draw05",
+      "opponent": "phase5_release",
+      "time_control": "6000 nodes/move",
+      "games": 96,
+      "wins": 28,
+      "draws": 56,
+      "losses": 12,
+      "score": 0.5833,
+      "elo": 58.5,
+      "elo_ci95_halfwidth": 44.6,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 22.17,
+      "nova_max_move_ms": 68.47
+     }
+    },
+    "gate/no_draw": {
+     "model": "artifacts/phase9/models/p9_gate",
+     "benchmark": {
+      "path": "artifacts/phase9/benchmarks/p9_gate_nodes6000.json",
+      "engine": "NovaZero-Phase9-gate",
+      "opponent": "phase5_release",
+      "time_control": "6000 nodes/move",
+      "games": 96,
+      "wins": 12,
+      "draws": 64,
+      "losses": 20,
+      "score": 0.4583,
+      "elo": -29.0,
+      "elo_ci95_halfwidth": 40.0,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 22.02,
+      "nova_max_move_ms": 61.49
+     }
+    },
+    "gate/draw": {
+     "model": "artifacts/phase9/models/p9_gate_draw05",
+     "benchmark": {
+      "path": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes6000.json",
+      "engine": "NovaZero-Phase9-gate-draw05",
+      "opponent": "phase5_release",
+      "time_control": "6000 nodes/move",
+      "games": 96,
+      "wins": 20,
+      "draws": 72,
+      "losses": 4,
+      "score": 0.5833,
+      "elo": 58.5,
+      "elo_ci95_halfwidth": 33.7,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 22.04,
+      "nova_max_move_ms": 66.0
+     }
+    }
+   }
+  },
+  "confirmation_e10_4": {
+   "preregistration": {
+    "experiment_id": "E10-4",
+    "hypothesis": "If the evaluation-scale mismatch explains the candidate's budget decay, then WDL-sharpened p9_gate_draw05 (T=0.5 or 0.75) will remain positive vs Phase 5 at 12000 nodes and 100 ms/move, unlike raw T=1.0 which decays to +10.9 and -62.2 Elo.",
+    "decision_rule": "A candidate is confirmed at a budget only if its 95% Elo CI lower bound vs Phase 5 is > 0. Promotion additionally requires positive/consistent confirmation at both budgets and review of all Phase 9/10 checks; no promotion from a single cell.",
+    "registered_before_run": true
+   },
+   "cells": {
+    "T050": {
+     "nodes12000": {
+      "path": "artifacts/phase10/benchmarks/confirm_T050_nodes12000.json",
+      "engine": "NovaZero-Phase10-T050",
+      "opponent": "phase5_release",
+      "time_control": "12000 nodes/move",
+      "games": 96,
+      "wins": 13,
+      "draws": 73,
+      "losses": 10,
+      "score": 0.5156,
+      "elo": 10.9,
+      "elo_ci95_halfwidth": 34.0,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 30.62,
+      "nova_max_move_ms": 88.68
+     },
+     "movetime100": {
+      "path": "artifacts/phase10/benchmarks/confirm_T050_movetime100.json",
+      "engine": "NovaZero-Phase10-T050",
+      "opponent": "phase5_release",
+      "time_control": "100 ms/move",
+      "games": 96,
+      "wins": 20,
+      "draws": 40,
+      "losses": 36,
+      "score": 0.4167,
+      "elo": -58.5,
+      "elo_ci95_halfwidth": 53.3,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 67.49,
+      "nova_max_move_ms": 118.37
+     }
+    },
+    "T075": {
+     "nodes12000": {
+      "path": "artifacts/phase10/benchmarks/confirm_T075_nodes12000.json",
+      "engine": "NovaZero-Phase10-T075",
+      "opponent": "phase5_release",
+      "time_control": "12000 nodes/move",
+      "games": 96,
+      "wins": 20,
+      "draws": 64,
+      "losses": 12,
+      "score": 0.5417,
+      "elo": 29.0,
+      "elo_ci95_halfwidth": 40.0,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 30.29,
+      "nova_max_move_ms": 85.66
+     },
+     "movetime100": {
+      "path": "artifacts/phase10/benchmarks/confirm_T075_movetime100.json",
+      "engine": "NovaZero-Phase10-T075",
+      "opponent": "phase5_release",
+      "time_control": "100 ms/move",
+      "games": 96,
+      "wins": 27,
+      "draws": 39,
+      "losses": 30,
+      "score": 0.4844,
+      "elo": -10.9,
+      "elo_ci95_halfwidth": 53.6,
+      "sprt": {
+       "llr": 0.0,
+       "decision": "disabled"
+      },
+      "nova_timing_overruns": 0,
+      "forfeits_or_illegal": 0,
+      "nova_mean_move_ms": 67.6,
+      "nova_max_move_ms": 135.23
+     }
+    }
+   },
+   "pending": []
+  }
+ },
+ "dataset_structure": {
+  "train": {
+   "path": "artifacts/phase6/union_v3/train.npz",
+   "rows": 407451,
+   "games": 7372,
+   "unique_fens": 407451,
+   "duplicate_fen_rows": 0,
+   "rows_per_game": {
+    "min": 1,
+    "median": 51.0,
+    "p90": 100.0,
+    "max": 136
+   },
+   "domain_id_counts": {
+    "0": 168737,
+    "1": 238714
+   },
+   "side_counts": {
+    "0": 203227,
+    "1": 204224
+   }
+  },
+  "val": {
+   "path": "artifacts/phase6/union_v3/val.npz",
+   "rows": 18871,
+   "games": 328,
+   "unique_fens": 18862,
+   "duplicate_fen_rows": 9,
+   "rows_per_game": {
+    "min": 1,
+    "median": 52.0,
+    "p90": 105.0,
+    "max": 137
+   },
+   "domain_id_counts": {
+    "0": 7117,
+    "1": 11754
+   },
+   "side_counts": {
+    "0": 9415,
+    "1": 9456
+   }
+  }
+ },
+ "bottlenecks": [
+  "Phase 10 style-margin confound: every benchmark used the style head, whose fixed 40 cp objective margin is evaluated on WDL-derived centipawns that rescale with temperature and draw weighting.",
+  "Evaluation calibration and practical playing strength are separate objectives; validation CE/ECE improvements did not imply match gains at 12000 nodes or 100 ms.",
+  "Training data is position-dense (median 51 rows/game in union_v3 train) and contains repeated positions; game-level cap/stratification has not been tested.",
+  "Fixed-time behavior differs from fixed-node behavior; refinement time, depth, and candidate-set width must be measured separately from objective-only search.",
+  "GM-identity metrics need to be measured separately from objective Elo, with frozen splits and a fixed external verifier."
+ ]
+}

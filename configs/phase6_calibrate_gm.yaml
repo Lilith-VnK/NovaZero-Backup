@@ -1,0 +1,18 @@
+# Phase 6 calibration for GM-only candidates: temperature fitted on each candidate's own GM val split.
+output: artifacts/phase6/eval/calibration_gm.json
+models:
+  - name: gm_v2_h128
+    val_npz: artifacts/phase6/gm_broadcast_v2/val.npz
+    test_npz: artifacts/phase6/gm_broadcast_v2/test.npz
+    src: artifacts/phase6/models/gm_h128/model_export.npz
+    out: artifacts/phase6/models_calibrated/gm_v2_h128/model_export.npz
+  - name: gm_v3_h128
+    val_npz: artifacts/phase6/gm_broadcast_v3/val.npz
+    test_npz: artifacts/phase6/gm_broadcast_v3/test.npz
+    src: artifacts/phase6/models/gmv3_h128/model_export.npz
+    out: artifacts/phase6/models_calibrated/gm_v3_h128/model_export.npz
+  - name: gm_v3_h64
+    val_npz: artifacts/phase6/gm_broadcast_v3/val.npz
+    test_npz: artifacts/phase6/gm_broadcast_v3/test.npz
+    src: artifacts/phase6/models/gmv3_h64/model_export.npz
+    out: artifacts/phase6/models_calibrated/gm_v3_h64/model_export.npz

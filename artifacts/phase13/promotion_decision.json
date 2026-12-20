@@ -1,0 +1,49 @@
+{
+  "phase": 13,
+  "decision": "promote_recommended",
+  "official_release": "release/NovaZero2_GMStyle/",
+  "official_release_modified": false,
+  "final_production_promotion_requires_user_authorization": true,
+  "candidate": {
+    "model": "artifacts/phase13/models/exp_hyb_h128/nnue_hkp.nz13",
+    "sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+    "engine": "experimental/phase13/engine/nz13",
+    "engine_sha256": "ce755171c5975c6474b8f26017f23e04a854fe4e2397df3b6941bad70bc4be51",
+    "architecture": "hybrid king-relative NNUE: piece-square + king-region(8) x piece-type features, 1728 inputs, hidden [128, 32, 1], 225601 parameters, two perspective accumulators",
+    "training_data": "artifacts/phase13/datasets/expanded_sf10/train.npz (734709 rows, zero FEN overlap with all 11 eval sets)"
+  },
+  "criteria": [
+    {"gate": "implementation_reproducible", "met": true,
+     "evidence": "scripts, YAML configs and docs under experimental/phase13/tools, configs/phase13_*.yaml, docs/novazero/research/PHASE13_REPORT.md; deterministic fixed-node search; numpy/torch/native export agreement 1.22e-4 cp"},
+    {"gate": "model_and_engine_pass_tests", "met": true,
+     "evidence": "tests/test_phase13.py: perft, kb1 and hybrid numpy/native parity, incremental refresh incl. castling, determinism, invalid FEN survival, dataset manifest/leakage, baseline hash preservation"},
+    {"gate": "no_unresolved_critical_correctness_issues", "met": true,
+     "evidence": "illegal FENs rejected; search fixes negative-shift UB in search.hpp; all benchmark PGNs replay legally; no overruns or forfeits; one benign unused-variable warning in inherited board.hpp:365"},
+    {"gate": "dataset_leakage_addressed", "met": true,
+     "evidence": "Phase 12 train had 517 overlap with test_b4 and 470 with gm_broadcast_v4 val; clean test_b4 split and expanded training pool with 0 overlap against all 11 eval files"},
+    {"gate": "benchmark_configurations_controlled", "met": true,
+     "evidence": "matched games, colour-swapped pairs over 12 fixed openings, identical time controls per pair, frozen Phase 12 nz12 model and Phase 5 objective (--no-style); Maia 1100/1300/1500 official weights at official 1-node policy config"},
+    {"gate": "results_statistically_credible", "met": true,
+     "evidence": "vs nz12: 48 games 44-4-0 at 6000 nodes (+544.7 +/- 171.9 Elo), 44-4-0 at 12000 nodes, 48-0-0 at 100 ms; vs Phase 5 objective: 44-4-0 at 6000 nodes, 47-1-0 at 100 ms; vs Maia 1100/1300/1500: 24-0-0, 22-2-0, 22-2-0 over 24 games each"},
+    {"gate": "improvements_across_relevant_conditions", "met": true,
+     "evidence": "improvements at node-limited and time-limited budgets, against Phase 5 and Phase 12, internally vs Phase 12 across test_v4/test_b3/test_b4 eval MAE and all tactical/endgame/GM-identity metrics except endgame b3 mean cp loss"},
+    {"gate": "tactical_performance_not_regressed", "met": true,
+     "evidence": "tactical (n=90): mean cp loss 64.9 vs 394.9 (Phase 12), loss<=50cp rate 68.9% vs 42.2%, blunder rate 12.2% vs 27.8%, mate found 2/2 in both"},
+    {"gate": "endgame_performance_not_regressed", "met": true,
+     "evidence": "b4 (n=150) mean cp loss 60.1 vs 119.5, blunder 8.0% vs 18.0%; b3 (n=150) hit rate 70.0% vs 58.0%, blunder 14.7% vs 23.3%, but b3 mean cp loss 136.3 vs 123.5 (recorded residual regression, tail-driven p90 289.3 vs 429.5)"},
+    {"gate": "runtime_stability_verified", "met": true,
+     "evidence": "0 overruns and 0 candidate forfeits across all Phase 13 matches; terminate cleanly on quit; deterministic"},
+    {"gate": "clear_practical_advantage_over_official_release", "met": true,
+     "evidence": "candidate beats the active Phase 5 release objective 44-4-0 at 6000 nodes and 47-1-0 at 100 ms, and beats Phase 12 44-4-0 / 44-4-0 / 48-0-0; against Maia 1100-1500 score 1.0/0.958/0.958 vs Phase 12 0.458/0.354/0.125"},
+    {"gate": "grandmaster_strength_claim", "met": false,
+     "evidence": "win rate over Phase 5/Maia levels is not evidence of GM-level strength; no external rating calibration against strong anchors; GM-identity top-1 agreement only ~0.37"}
+  ],
+  "known_limitations": [
+    "Endgame b3 mean cp loss regressed slightly (+12.8 cp) although hit rate and blunder rate improved.",
+    "Ablation shows expanded Stockfish-depth-10 data is the dominant driver of the strength gain; hybrid king-relative features tie the dense 1536-feature model in play (-14.5 +/- 83.6 Elo) while leading on eval metrics.",
+    "Maia matches use 100 ms vs Maia policy-only 1 node; Maia is only an opponent/reference and was never used for training, data or distillation.",
+    "No GPU, no policy head, no broader human GM dataset; GM-level strength target not met.",
+    "Final production promotion is pending explicit user authorization and was not performed."
+  ],
+  "rationale": "All measurable engineering gates for recommending promotion are met with controlled, reproducible matches and eval suites. The Phase 5 release directory was left untouched; the decision recommends the user authorize promotion of exp_hyb_h128 into a new release after review."
+}

@@ -1,0 +1,31 @@
+# Smoke-scale CPU run: proves the pipeline end-to-end, not strength.
+seed: 1234
+device: auto
+data:
+  parquet: /vercel/sandbox/data/chessfens-00000.parquet
+  dataset_id: Maxlegrec/ChessFENS
+  revision: 0d8d4e6bbda49d42e84c3272be026701659a457c
+  row_group: 0
+  max_rows: 20000
+  val_frac: 0.15
+  test_frac: 0.15
+  out_dir: artifacts/data_smoke
+model:
+  H: 128
+  H2: 64
+  sparse_grad: false
+train:
+  batch_size: 256
+  epochs: 24
+  lr: 0.003
+  weight_decay: 0.0001
+  wdl_weight: 1.0
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.1
+  grad_clip: 1.0
+  amp: true
+  max_steps: 0
+  log_every: 5
+  checkpoint_every: 40
+  out_dir: artifacts/smoke

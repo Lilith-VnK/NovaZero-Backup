@@ -1,0 +1,20 @@
+{
+  "phase": 14,
+  "protocol": "phase14_experiment_registry_v1",
+  "official_release": "release/NovaZero2_GMStyle/",
+  "experiments": [
+    {"id": "P14-DATA-RELABLE", "type": "data", "status": "completed", "result": "368/368 chunks; 6 corrupted chunks reprocessed; train.npz n=734709 sha256=5e63e8e7f3142bb01ed10faac6ac3e7e986b8a463b69248215cb89115926389b; val.npz n=18871 sha256=c9dae1cc1e7ddc69225905738fd6bd9c173bd3792263524309aafc04afbdb897", "artifacts": ["artifacts/phase14/datasets/sf12_wdl/train_manifest.json", "artifacts/phase14/datasets/frozen_deep/val_manifest.json", "artifacts/phase14/logs/relabel_fix.log"]},
+    {"id": "P14-PRESERVATION", "type": "audit", "status": "completed", "result": "baseline hashes recorded; leakage overlap 0", "artifacts": ["artifacts/phase14/preservation/baseline_hashes.json", "artifacts/phase14/preservation/leakage_audit.json"]},
+    {"id": "P14-BENCH-FROZEN", "type": "benchmark", "status": "completed", "result": "1131 rows (683 tactical, 448 endgame) sha256=1a9d1fbb92f233096f2cda53f522f7414034f015eb99034ad5f99c981d2e7a0c", "artifacts": ["artifacts/phase14/benchmarks/manifest.json", "artifacts/phase14/benchmarks/tactical_endgame_v1.json"]},
+    {"id": "P14-E1-CLEAN-HYBRID", "type": "training", "status": "completed", "result": "12 epochs; best val MAE 153.21; sha256 nnue in model_card", "artifacts": ["artifacts/phase14/models_clean/exp_hyb_h128_sf12/model_card.json", "configs/phase14_clean_e1_hybrid_h128_sf12.yaml"]},
+    {"id": "P14-E2-CLEAN-HYBRID-WDL", "type": "training", "status": "completed", "result": "12 epochs; best val MAE 153.50", "artifacts": ["artifacts/phase14/models_clean/exp_hyb_h128_sf12_wdl/model_card.json", "configs/phase14_clean_e2_hybrid_h128_sf12_wdl.yaml"]},
+    {"id": "P14-E3-CLEAN-HYB2", "type": "training", "status": "completed", "result": "12 epochs; best val MAE 159.85", "artifacts": ["artifacts/phase14/models_clean/exp_hyb2_h128_sf12/model_card.json", "configs/phase14_clean_e3_hyb2_h128_sf12.yaml"]},
+    {"id": "P14-BENCH-EVAL", "type": "benchmark", "status": "completed", "result": "H128 50.04/73.83/176.84; E1 49.34/71.97/206.50; E2 49.16/72.77/191.84; E3 48.10/71.35/154.05 (exact%/top3%/cp loss)", "artifacts": ["artifacts/phase14/benchmarks/baseline_h128_phase13_nodes6000.json", "artifacts/phase14/benchmarks/clean_exp_hyb_h128_sf12_nodes6000.json", "artifacts/phase14/benchmarks/clean_exp_hyb_h128_sf12_wdl_nodes6000.json", "artifacts/phase14/benchmarks/clean_exp_hyb2_h128_sf12_nodes6000.json"]},
+    {"id": "P14-SCREEN", "type": "match", "status": "completed", "result": "E1 +30.3 [-14.7,75.6]; E2 +14.4 [-29.4,58.3]; E3 -105.7 [-153.7,-58.9] Elo vs H128, 200 games each at 6000 nodes", "artifacts": ["artifacts/phase14/matches/screen_e1_vs_h128_200_nodes6000.json", "artifacts/phase14/matches/screen_e2_vs_h128_200_nodes6000.json", "artifacts/phase14/matches/screen_e3_vs_h128_200_nodes6000.json"]},
+    {"id": "P14-CONFIRM-E1-6000", "type": "match", "status": "completed", "result": "1000 games: 419-188-393, score 0.513, +7.6 Elo, 95% CI [-12.2,27.4], 0 anomalies", "artifacts": ["artifacts/phase14/matches/confirm_clean_e1_vs_h128_1000_nodes6000.json"]},
+    {"id": "P14-CONFIRM-E1-12000", "type": "match", "status": "completed", "result": "1000 games: 422-200-378, score 0.522, +12.7 Elo, 95% CI [-6.9,32.4], 0 anomalies", "artifacts": ["artifacts/phase14/matches/confirm_clean_e1_vs_h128_1000_nodes12000.json"]},
+    {"id": "P14-SEARCH-ABLATION", "type": "benchmark", "status": "completed", "result": "8 variants; HistMalus=1 > legacy; RFPMargin=110 best tactical exact 63.98% but slightly worse endgame; no default changed", "artifacts": ["artifacts/phase14/search_ablation/summary.json", "configs/phase14_search_ablation.yaml"]},
+    {"id": "P14-SEARCH-RFP110-MATCH", "type": "match", "status": "completed", "result": "400 games RFP110 vs default: 167-94-139, +19.7 Elo, 95% CI [-10.9,50.5], not significant", "artifacts": ["artifacts/phase14/search_ablation/match_rfp_margin110_vs_default_400_nodes6000.json"]}
+  ],
+  "decision": "artifacts/phase14/promotion_decision.json"
+}
