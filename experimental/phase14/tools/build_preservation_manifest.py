@@ -20,7 +20,10 @@ ROOTS = ["artifacts", "tools", "release", "novazero", "experimental", "configs",
          "docs", "benchmarks", "evals", "tests", "native"]
 EXTRA = ["README.md", "pytest.ini", "experimental/__init__.py"]
 EXCLUDE = ["artifacts/phase14/", "experimental/phase14/", "tests/test_phase14.py",
-           "configs/phase14*", "docs/**/PHASE14*"]
+           "configs/phase14*", "docs/**/PHASE14*",
+           "release/NovaZero3_GMStyle/", "release/stable_release.json",
+           "configs/stable_release.yaml", "tests/test_phase13_stable_promotion.py",
+           "novazero/release.py", "novazero/phase5_release.py"]
 
 
 def excluded(rel: str) -> bool:

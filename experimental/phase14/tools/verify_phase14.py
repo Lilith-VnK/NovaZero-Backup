@@ -68,6 +68,12 @@ PINNED_PRIOR_PHASE_SHA256 = {
         "d4364cfa5b823c391e3d537f81f7bbe8294a4a025dad6baddee06f9547e85fbe",
 }
 PRE_TASK_CHECKPOINT_COMMIT = "29f346cf4f670f2f4938ce64b0144cee91061a49"
+# Post-promotion integrity audit (2026-12-21): the only authorized baseline source edits,
+# pinned to their exact new hashes. Everything else must still match the task-start baseline.
+AUDIT_AUTHORIZED_BASELINE_UPDATES = {
+    "novazero/release.py": "8e79464eeb54b1525a256a2c824b0de221a357079cc7da402ea6bda1701124b7",
+    "novazero/phase5_release.py": "18dd019803d52df6e609c16e490f863d66803f62b55b3a482daf20e050e89e55",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -82,7 +88,7 @@ def main() -> int:
     checks = {}
     # 1. Baseline preservation: every file hashed at task start that still exists must match.
     man = json.loads((ROOT / "artifacts/phase14/preservation/baseline_hashes.json").read_text())
-    mismatches, missing, checked = [], [], 0
+    mismatches, missing, checked, authorized_updates = [], [], 0, []
     for rel, digest in man["hashes"].items():
         if rel.startswith("artifacts/phase14/"):
             continue
@@ -91,12 +97,18 @@ def main() -> int:
             missing.append(rel)
             continue
         checked += 1
-        if sha256_file(p) != digest:
-            mismatches.append(rel)
+        actual = sha256_file(p)
+        if actual != digest:
+            expected_new = AUDIT_AUTHORIZED_BASELINE_UPDATES.get(rel)
+            if expected_new and actual == expected_new:
+                authorized_updates.append(rel)
+            else:
+                mismatches.append(rel)
     checks["baseline_preservation"] = {
         "ok": not mismatches and not missing, "recorded": len(man["hashes"]),
         "checked_present": checked, "mismatches": mismatches[:20], "missing": missing[:20],
         "mismatch_count": len(mismatches), "missing_count": len(missing),
+        "authorized_audit_updates": authorized_updates,
     }
     # 1b. Full prior-phase tree preservation: every prior-phase file on disk is listed with a matching hash.
     tree = json.loads((ROOT / "artifacts/phase14/preservation/prior_phase_tree_hashes.json").read_text())

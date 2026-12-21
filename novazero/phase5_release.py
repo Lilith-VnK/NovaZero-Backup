@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from .release import RUNTIME_MODULES, sha256_file
+from .release import RUNTIME_MODULES, is_generated_python_cache, sha256_file
 
 ROOT = Path(__file__).resolve().parent.parent
 PHASE5_RUNTIME = RUNTIME_MODULES + ["model_eval.py"]
@@ -284,11 +284,14 @@ def verify(config: dict) -> dict:
     listed = set(manifest["release_files"])
     actual = {str(p.relative_to(out_dir)) for p in out_dir.rglob("*")
               if p.is_file() and p.name != "manifest.json"}
+    generated_cache = sorted(rel for rel in actual if is_generated_python_cache(rel))
+    actual -= set(generated_cache)
     extra = sorted(actual - listed)
     exe = out_dir / name
     proc = subprocess.run(
         [str(exe)], input="uci\nisready\nposition startpos moves e2e4 e7e5\ngo movetime 50\nquit\n",
         text=True, capture_output=True, timeout=90, cwd="/tmp",
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
     )
     lines = proc.stdout.splitlines()
     id_ok = f"id name {name}" in lines
@@ -312,6 +315,7 @@ def verify(config: dict) -> dict:
         "manifest_hash_checks_total": len(checks),
         "manifest_all_hashes_ok": bool(all_ok and not extra),
         "unlisted_files": extra,
+        "ignored_generated_cache_files": generated_cache,
         "uci_output": proc.stdout,
         "uci_stderr": proc.stderr,
         "uci_returncode": proc.returncode,

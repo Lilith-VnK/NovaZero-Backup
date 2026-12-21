@@ -1,0 +1,234 @@
+{
+ "schema": "novazero_release_manifest_v3",
+ "manifest_self_hash_excluded": true,
+ "manifest_self_hash_note": "manifest.json is excluded from release_files to avoid a circular self-hash. Its SHA-256 is recorded in release/stable_release.json (manifest_sha256) and in each verification report under files_and_manifest.manifest_sha256.",
+ "name": "NovaZero3_GMStyle",
+ "release_version": "3.0.0",
+ "status": "stable",
+ "phase": "Phase 13",
+ "source_phase": 13,
+ "source_candidate": "exp_hyb_h128",
+ "promoted_utc": "2026-12-20T18:51:25Z",
+ "model": {
+  "path": "weights/nnue_hkp_h128.nz13",
+  "sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+  "format": "nz13",
+  "bytes": 901920,
+  "source": "artifacts/phase13/models/exp_hyb_h128/nnue_hkp.nz13",
+  "source_model_card": "artifacts/phase13/models/exp_hyb_h128/model_card.json",
+  "architecture": {
+   "magic": "NZ13HKP1",
+   "format_version": 1,
+   "variant": "exp_hyb_h128",
+   "hybrid": true,
+   "king_buckets": -1,
+   "features": "HalfKP-style (king bucket x 12 piece slots x 64 squares, 2 perspectives)",
+   "in_size": 1728,
+   "hidden": 128,
+   "hidden2": 32,
+   "out_scale": 100.0,
+   "params": 225601,
+   "best_epoch": 10,
+   "best_val_mae_cp": 139.94
+  }
+ },
+ "engine": {
+  "path": "engine/nz13",
+  "sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
+  "bytes": 141552,
+  "protocol": "uci",
+  "source_phase": 13,
+  "underlying_uci_id_name": "NovaZero13-Experimental"
+ },
+ "runtime_config": "config/runtime.json",
+ "launcher": "NovaZero3_GMStyle",
+ "uci_id_name": "NovaZero3_GMStyle",
+ "default_model": "weights/nnue_hkp_h128.nz13",
+ "phase14_experimental_default": false,
+ "previous_release": {
+  "name": "NovaZero2_GMStyle",
+  "path": "release/NovaZero2_GMStyle",
+  "phase": "Phase 5",
+  "status": "historical_preserved",
+  "manifest_sha256": "eed7006b4f3cedb77646428a4975dec7f3b894168adc8d6830f458cd147fb905",
+  "file_count_recorded": 32,
+  "hashes_file": "reports/phase13_stable_promotion/previous_release_hashes.sha256",
+  "snapshot": "reports/phase13_stable_promotion/previous_release_snapshot/NovaZero2_GMStyle_phase5_snapshot.tar.gz",
+  "snapshot_sha256": "b7b7f3f43b089c6a7d779cff9585ad17c02498d03d4d9e7a8e9d53d69e6ef22b"
+ },
+ "verification": {
+  "status": "PROMOTION_SUCCESS",
+  "all_ok": true,
+  "protocol": "novazero_stable_release_verification_v1",
+  "report": "reports/phase13_stable_promotion/runtime_verification.json",
+  "command": "python3 release/NovaZero3_GMStyle/tools/verify_release.py --report reports/phase13_stable_promotion/runtime_verification.json",
+  "exit_code": 0,
+  "summary": {
+   "files_and_manifest": true,
+   "model_and_runtime_config": true,
+   "stable_registry": true,
+   "previous_release_preserved": true,
+   "uci_handshake_wrapper": true,
+   "direct_engine_model_loading": true,
+   "perft": true,
+   "eval_search_legal_moves": true,
+   "complete_games": true
+  },
+  "model_sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+  "engine_sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
+  "files_verified": 8,
+  "unlisted_files": [],
+  "uci_identity_lines": [
+   "id name NovaZero3_GMStyle",
+   "id author NovaZero Phase 13",
+   "option name Hash type spin default 64 min 1 max 4096",
+   "option name Threads type spin default 1 min 1 max 1",
+   "option name EvalFile type string default /vercel/sandbox/repo/release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+   "info string StableRelease NovaZero3_GMStyle",
+   "info string StablePhase 13",
+   "info string StableModel exp_hyb_h128",
+   "info string ModelSHA256 bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+   "uciok"
+  ],
+  "model_loading": {
+   "wrapper_eval_startpos_cp": 35,
+   "wrapper_exit_code": 0,
+   "direct_eval_startpos_cp": 35,
+   "direct_bestmove_nodes500": "e2e4",
+   "direct_exit_code": 0
+  },
+  "perft": {
+   "startpos": {
+    "1": 20,
+    "2": 400,
+    "3": 8902
+   },
+   "kiwipete": {
+    "1": 48,
+    "2": 2039,
+    "3": 97862
+   },
+   "expected": {
+    "startpos": {
+     "1": 20,
+     "2": 400,
+     "3": 8902
+    },
+    "kiwipete": {
+     "1": 48,
+     "2": 2039,
+     "3": 97862
+    }
+   },
+   "exit_code": 0
+  },
+  "eval_search_legal_moves": [
+   {
+    "name": "startpos",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "go": "nodes 500",
+    "eval_cp": 35,
+    "bestmove": "e2e4",
+    "legal": true,
+    "search_infos": 2,
+    "last_info": "info depth 2 seldepth 3 score cp 60 nodes 113 nps 113000 time 0 pv e2e4 c7c6",
+    "exit_code": 0
+   },
+   {
+    "name": "italian_opening",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "go": "nodes 800",
+    "eval_cp": -15,
+    "bestmove": "g7g5",
+    "legal": true,
+    "search_infos": 2,
+    "last_info": "info depth 2 seldepth 4 score cp 1 nodes 245 nps 245000 time 0 pv g7g5 f3e5",
+    "exit_code": 0
+   },
+   {
+    "name": "mate_in_one",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+    "go": "nodes 1500",
+    "eval_cp": 581,
+    "bestmove": "e1e8",
+    "legal": true,
+    "search_infos": 1,
+    "last_info": "info depth 1 seldepth 1 score mate 1 nodes 42 nps 42000 time 0 pv e1e8",
+    "exit_code": 0
+   }
+  ],
+  "complete_games": [
+   {
+    "label": "selfplay_startpos",
+    "opening": [],
+    "plies": 118,
+    "termination": "game_over",
+    "result": "0-1",
+    "illegal_moves": 0,
+    "exit_code": 0
+   },
+   {
+    "label": "selfplay_italian",
+    "opening": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "b8c6",
+     "f1c4",
+     "f8c5"
+    ],
+    "plies": 49,
+    "termination": "game_over",
+    "result": "1-0",
+    "illegal_moves": 0,
+    "exit_code": 0
+   }
+  ],
+  "previous_release_preserved": {
+   "previous_release": "release/NovaZero2_GMStyle",
+   "previous_release_name": "NovaZero2_GMStyle",
+   "previous_release_phase": "Phase 5",
+   "manifest_sha256": "eed7006b4f3cedb77646428a4975dec7f3b894168adc8d6830f458cd147fb905",
+   "manifest_listed_files_verified": 23,
+   "snapshot": "reports/phase13_stable_promotion/previous_release_snapshot/NovaZero2_GMStyle_phase5_snapshot.tar.gz",
+   "snapshot_sha256": "b7b7f3f43b089c6a7d779cff9585ad17c02498d03d4d9e7a8e9d53d69e6ef22b",
+   "snapshot_files_verified": 32,
+   "byte_for_byte_preserved": true
+  }
+ },
+ "release_files": {
+  "LICENSE_AUDIT.md": {
+   "sha256": "7607da1446f71f735dd2cd39c04b16a3a334a81f2e23033162a9f6baf6046782",
+   "bytes": 1640
+  },
+  "MODEL_CARD.md": {
+   "sha256": "6c97c67c87eb0e5cfd21071482c438eaba56ba92befe47e3cb933a07f64361d7",
+   "bytes": 3392
+  },
+  "NovaZero3_GMStyle": {
+   "sha256": "63216e03474f7eeca5a3f3b590c9ee7592d7d096d23787347322d03acf8ad4be",
+   "bytes": 3342
+  },
+  "README.md": {
+   "sha256": "b0cc56e644b7759e8ccf356a0931b448401ea9e15187d70ffd7d13eafd22faec",
+   "bytes": 2358
+  },
+  "config/runtime.json": {
+   "sha256": "9f91a78c6308b89ce7462ffff169fffea83d22a3e6b98a384608f16cdd2b26f2",
+   "bytes": 1861
+  },
+  "engine/nz13": {
+   "sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
+   "bytes": 141552
+  },
+  "tools/verify_release.py": {
+   "sha256": "cb44c44886cf9cda7327157ad8228e94888ec378de21e57185bcc25995f03dd9",
+   "bytes": 24880
+  },
+  "weights/nnue_hkp_h128.nz13": {
+   "sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+   "bytes": 901920
+  }
+ },
+ "verified_utc": "2026-12-20T18:56:42Z"
+}
