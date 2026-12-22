@@ -99,10 +99,10 @@ differences and outcomes (from `docs/novazero/phase15/PHASE15_RESULTS.md`):
 | E6 | shared_mirror / SCReLU, endgame weight 2× | H128 | 134.44 | fail (NPS 708,661) | not selected |
 | E7 | shared_mirror / CReLU | H128 | 135.05 | fail (NPS 769,230) | not selected |
 
-E1 was trained separately via `configs/phase15_h128_legacy_e40.yaml` and the campaign
-runner; configs for E2–E5 are under `configs/phase15_*`; E6/E7 configs are recorded in
-their model cards (`config_path` fields). The selected E3 model was promoted to the
-stable release after the gate in `release/NovaZero4_GMStyle/tools/verify_release.py`
+All seven configs are committed under `configs/`: `phase15_h128_legacy_e40.yaml` (E1)
+and `phase15_e2_h128_shared_relu_e40.yaml` through
+`phase15_e7_h128_shared_mirror_crelu_e40.yaml`. The selected E3 model was promoted to
+the stable release after the gate in `release/NovaZero4_GMStyle/tools/verify_release.py`
 passed; the historical pre-promotion decision text is in
 `docs/novazero/phase15/PHASE15_FINAL_REPORT.md`.
 
