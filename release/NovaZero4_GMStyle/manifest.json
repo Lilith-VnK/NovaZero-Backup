@@ -1,0 +1,109 @@
+{
+ "schema": "novazero_release_manifest_v3",
+ "manifest_self_hash_excluded": true,
+ "name": "NovaZero4_GMStyle",
+ "release_version": "4.0.0",
+ "phase": "Phase 15",
+ "status": "stable",
+ "source_phase": 15,
+ "source_candidate": "phase15_e3",
+ "created_utc": "2026-12-22T12:19:34Z",
+ "launcher": "NovaZero4_GMStyle",
+ "runtime_config": "config/runtime.json",
+ "model": {
+  "path": "weights/nnue_phase15_e3_shared_mirror_h128.nz15",
+  "sha256": "95c13d08ecd8cf96c18e31261edbcbf0d781cb98bc991d5d9589a74dd3242da3",
+  "format": "NZ15NNU1",
+  "bytes": 459560,
+  "source": "artifacts/phase15/models/phase15_e3_h128_shared_mirror_relu_e40/nnue.nz15",
+  "architecture": {
+   "name": "phase15_e3_h128_shared_mirror_relu_e40",
+   "layout": "shared_mirror",
+   "activation": "relu",
+   "in_size": 864,
+   "hidden": 128,
+   "hidden2": 32,
+   "params": 114881,
+   "out_scale": 100.0
+  }
+ },
+ "engine": {
+  "path": "engine/nz15",
+  "sha256": "1b8a5594ccbd582c1ab7942474b6d1962e36837fb5600159a614416686b08623",
+  "bytes": 154896,
+  "source": "experimental/phase15/engine/uci.cpp",
+  "build": "g++ 12.2.0 -O3 -std=c++17 -march=x86-64-v3 -fno-math-errno -Wall -Wextra -pthread",
+  "simd": "x86-64-v3 (AVX2 + FMA; no AVX-512)"
+ },
+ "previous_release": {
+  "name": "NovaZero3_GMStyle",
+  "phase": "Phase 13",
+  "release_version": "3.0.0",
+  "path": "release/NovaZero3_GMStyle",
+  "manifest_sha256": "9ca31e9c9f5ede0a0ea129926e849e27a325af03aa2560241dfb81ad87e8380b",
+  "snapshot": "reports/phase15_stable_promotion/previous_release_snapshot/NovaZero3_GMStyle_phase13_snapshot.tar.gz",
+  "snapshot_sha256": "2c3fbea9e3684e7a2bf2525ed21b59a1037f9df7ed5dae43f2a57e9cf10f514d",
+  "hashes_file": "reports/phase15_stable_promotion/previous_release_hashes.sha256",
+  "preserved": true
+ },
+ "release_files": {
+  "BUILD_INFO.md": {
+   "sha256": "1c77c8046e398aff1d8fc641795689a58925d045d6193b22956cf61bf3dee3a3",
+   "bytes": 2439
+  },
+  "LICENSE_AUDIT.md": {
+   "sha256": "e7642df6ba6f36c1558202ea252b639244c0d6f0cee2a15736a3c7b229e71187",
+   "bytes": 2034
+  },
+  "MODEL_CARD.md": {
+   "sha256": "d2789c94399b22f15b9c1fb99ff9dddcf936959a95ca7d4d1547a22f17f3bdb1",
+   "bytes": 4095
+  },
+  "NovaZero4_GMStyle": {
+   "sha256": "cd499d06997bf241a58cce2d4f307dd9c01d3bda515a5551455d97804f4e0737",
+   "bytes": 3340
+  },
+  "README.md": {
+   "sha256": "8f7fd68de21f77fb293bd773026e6348b48a0760356daeee4526013216de2ea0",
+   "bytes": 3387
+  },
+  "checksums.sha256": {
+   "sha256": "ac476d70dfd97402bba536a6020802aa770cc74c45b6a70207267fc76bf21f29",
+   "bytes": 771
+  },
+  "config/runtime.json": {
+   "sha256": "3f5c4de5a372f05fa2cdfc23c5be0e1b1630a5a2daf6105b4ccf58d644642d33",
+   "bytes": 1551
+  },
+  "engine/nz15": {
+   "sha256": "1b8a5594ccbd582c1ab7942474b6d1962e36837fb5600159a614416686b08623",
+   "bytes": 154896
+  },
+  "tools/verify_release.py": {
+   "sha256": "f15c5f7b405e75ff80809a6180457fef7707edcd09e553a0017a5acb2092059d",
+   "bytes": 28224
+  },
+  "weights/nnue_phase15_e3_shared_mirror_h128.nz15": {
+   "sha256": "95c13d08ecd8cf96c18e31261edbcbf0d781cb98bc991d5d9589a74dd3242da3",
+   "bytes": 459560
+  }
+ },
+ "verification": {
+  "status": "PROMOTION_SUCCESS",
+  "command": "python3 release/NovaZero4_GMStyle/tools/verify_release.py --report reports/phase15_stable_promotion/runtime_verification.json",
+  "report": "reports/phase15_stable_promotion/runtime_verification.json",
+  "all_ok": true,
+  "exit_code": 0,
+  "summary": {
+   "files_and_manifest": true,
+   "model_and_runtime_config": true,
+   "stable_registry": true,
+   "previous_release_preserved": true,
+   "uci_handshake_wrapper": true,
+   "direct_engine_model_loading": true,
+   "perft": true,
+   "eval_search_legal_moves": true,
+   "complete_games": true
+  }
+ }
+}

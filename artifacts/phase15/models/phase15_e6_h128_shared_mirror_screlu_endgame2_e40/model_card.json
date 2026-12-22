@@ -1,0 +1,192 @@
+{
+ "name": "phase15_e6_h128_shared_mirror_screlu_endgame2_e40",
+ "arch": "phase15_shared_mirror_screlu",
+ "layout": "shared_mirror",
+ "act": "screlu",
+ "in_size": 864,
+ "hidden": 128,
+ "hidden2": 32,
+ "scale": 100.0,
+ "params_full": 114881,
+ "config": {
+  "model": {
+   "name": "phase15_e6_h128_shared_mirror_screlu_endgame2_e40",
+   "layout": "shared_mirror",
+   "act": "screlu",
+   "hidden": 128,
+   "hidden2": 32,
+   "scale": 100.0
+  },
+  "data": {
+   "train": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+   "val": "artifacts/phase14/datasets/frozen_deep/val.npz",
+   "train_cp_key": "cp",
+   "val_cp_key": "cp",
+   "train_wdl_key": "wdl",
+   "val_wdl_key": "wdl",
+   "clip_cp": 2000,
+   "test": [
+    "artifacts/phase14/datasets/frozen_deep/test_v4.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b3.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz"
+   ]
+  },
+  "train": {
+   "epochs": 40,
+   "batch": 4096,
+   "lr": 0.002,
+   "lr_min": 5e-05,
+   "weight_decay": 1e-05,
+   "huber_beta": 2.0,
+   "wdl_weight": 0.0,
+   "seed": 15,
+   "threads": 2,
+   "phase_weights": [
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  "out_dir": "artifacts/phase15/models/phase15_e6_h128_shared_mirror_screlu_endgame2_e40"
+ },
+ "config_path": "configs/phase15_e6_h128_shared_mirror_screlu_endgame2_e40.yaml",
+ "best_epoch": 5,
+ "best_val": {
+  "n": 18871,
+  "mae_cp": 142.27,
+  "rmse_cp": 247.8,
+  "bias_cp": -17.36,
+  "pearson": 0.6742,
+  "sign_accuracy": 0.7321,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 63.62,
+    "pearson": 0.603
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 157.73,
+    "pearson": 0.6685
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 177.24,
+    "pearson": 0.6919
+   }
+  }
+ },
+ "val_metrics": {
+  "n": 18871,
+  "mae_cp": 142.27,
+  "rmse_cp": 247.8,
+  "bias_cp": -17.36,
+  "pearson": 0.6742,
+  "sign_accuracy": 0.7321,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 63.62,
+    "pearson": 0.603
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 157.73,
+    "pearson": 0.6685
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 177.24,
+    "pearson": 0.6919
+   }
+  }
+ },
+ "test_metrics": {
+  "test_v4": {
+   "n": 7064,
+   "mae_cp": 165.68,
+   "rmse_cp": 300.86,
+   "bias_cp": -17.43,
+   "pearson": 0.6572,
+   "sign_accuracy": 0.7452,
+   "phases": {
+    "opening": {
+     "n": 2588,
+     "mae_cp": 67.97,
+     "pearson": 0.6331
+    },
+    "middlegame": {
+     "n": 3713,
+     "mae_cp": 219.07,
+     "pearson": 0.6249
+    },
+    "endgame": {
+     "n": 763,
+     "mae_cp": 237.31,
+     "pearson": 0.7513
+    }
+   }
+  },
+  "test_b3": {
+   "n": 7774,
+   "mae_cp": 128.0,
+   "rmse_cp": 209.68,
+   "bias_cp": -14.35,
+   "pearson": 0.616,
+   "sign_accuracy": 0.7038,
+   "phases": {
+    "opening": {
+     "n": 1258,
+     "mae_cp": 31.21,
+     "pearson": 0.448
+    },
+    "middlegame": {
+     "n": 3260,
+     "mae_cp": 122.47,
+     "pearson": 0.5522
+    },
+    "endgame": {
+     "n": 3256,
+     "mae_cp": 170.93,
+     "pearson": 0.6467
+    }
+   }
+  },
+  "test_b4_clean": {
+   "n": 8510,
+   "mae_cp": 134.44,
+   "rmse_cp": 224.69,
+   "bias_cp": -16.59,
+   "pearson": 0.639,
+   "sign_accuracy": 0.7001,
+   "phases": {
+    "opening": {
+     "n": 1159,
+     "mae_cp": 33.87,
+     "pearson": 0.3071
+    },
+    "middlegame": {
+     "n": 3665,
+     "mae_cp": 126.57,
+     "pearson": 0.5543
+    },
+    "endgame": {
+     "n": 3686,
+     "mae_cp": 173.88,
+     "pearson": 0.679
+    }
+   }
+  }
+ },
+ "train_rows": 734709,
+ "train_source": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+ "train_source_sha256": "5e63e8e7f3142bb01ed10faac6ac3e7e986b8a463b69248215cb89115926389b",
+ "val_source": "artifacts/phase14/datasets/frozen_deep/val.npz",
+ "val_source_sha256": "c9dae1cc1e7ddc69225905738fd6bd9c173bd3792263524309aafc04afbdb897",
+ "nnue_sha256": "70f62dfd67a69c6eca4feefdb2a091924cd5ffd40583b1fd2dfa66cc7773adb0",
+ "model_pt_sha256": "a24fb18336475eeb86499c6b0d94cd7cf3026ea6549680ec950fde60796a28c3",
+ "seed": 15,
+ "epochs": 40,
+ "elapsed_s": 142.6,
+ "created_utc": "2026-12-22T02:31:09Z"
+}

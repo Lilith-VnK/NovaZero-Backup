@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Stable UCI launcher for NovaZero4_GMStyle (Phase 15 phase15_e3)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONFIG_PATH = ROOT / "config" / "runtime.json"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def fail(message: str) -> int:
+    print(f"NovaZero4_GMStyle: {message}", file=sys.stderr, flush=True)
+    return 2
+
+
+def main() -> int:
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text())
+    except Exception as exc:
+        return fail(f"cannot read runtime config {CONFIG_PATH}: {exc}")
+
+    engine = ROOT / cfg["engine"]
+    model = ROOT / cfg["model"]
+    if not engine.is_file():
+        return fail(f"engine binary missing: {engine}")
+    if not model.is_file():
+        return fail(f"model file missing: {model}")
+
+    engine_sha = sha256_file(engine)
+    if engine_sha != cfg["engine_sha256"]:
+        return fail(f"engine sha256 mismatch: {engine_sha} != {cfg['engine_sha256']}")
+    model_sha = sha256_file(model)
+    if model_sha != cfg["model_sha256"]:
+        return fail(f"model sha256 mismatch: {model_sha} != {cfg['model_sha256']}")
+
+    env = dict(os.environ)
+    for key, value in cfg.get("env", {}).items():
+        path = Path(value)
+        env[key] = str(path if path.is_absolute() else (ROOT / path).resolve())
+    env["NZ15_EVALFILE"] = str(model.resolve())
+
+    try:
+        proc = subprocess.Popen(
+            [str(engine)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=None,
+            text=True,
+            bufsize=1,
+            env=env,
+        )
+    except OSError as exc:
+        return fail(f"cannot start engine {engine}: {exc}")
+
+    def pump_stdin() -> None:
+        try:
+            for line in sys.stdin:
+                if proc.stdin is not None and not proc.stdin.closed:
+                    proc.stdin.write(line)
+                    proc.stdin.flush()
+        except (BrokenPipeError, ValueError):
+            pass
+        finally:
+            if proc.stdin is not None:
+                try:
+                    proc.stdin.close()
+                except OSError:
+                    pass
+
+    writer = threading.Thread(target=pump_stdin, daemon=True)
+    writer.start()
+
+    identity_lines = cfg.get("uci_identity_lines", [])
+    try:
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            if line.startswith("id name "):
+                sys.stdout.write(f"id name {cfg['uci_id_name']}\n")
+                sys.stdout.flush()
+                continue
+            if line.startswith("option name EvalFile"):
+                sys.stdout.write(line)
+                for info in identity_lines:
+                    sys.stdout.write(info + "\n")
+                sys.stdout.flush()
+                continue
+            sys.stdout.write(line)
+            sys.stdout.flush()
+    except KeyboardInterrupt:
+        try:
+            proc.send_signal(signal.SIGINT)
+        except OSError:
+            pass
+
+    return proc.wait()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

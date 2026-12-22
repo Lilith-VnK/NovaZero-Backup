@@ -1,0 +1,187 @@
+{
+ "name": "p15_speedtest",
+ "arch": "phase15_legacy_relu",
+ "layout": "legacy",
+ "act": "relu",
+ "in_size": 1728,
+ "hidden": 128,
+ "hidden2": 32,
+ "scale": 100.0,
+ "params_full": 225473,
+ "config": {
+  "model": {
+   "name": "p15_e1_h128_legacy_relu_e40",
+   "layout": "legacy",
+   "act": "relu",
+   "hidden": 128,
+   "hidden2": 32,
+   "scale": 100.0
+  },
+  "data": {
+   "train": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+   "val": "artifacts/phase14/datasets/frozen_deep/val.npz",
+   "train_cp_key": "cp",
+   "val_cp_key": "cp",
+   "train_wdl_key": "wdl",
+   "val_wdl_key": "wdl",
+   "clip_cp": 2000,
+   "test": [
+    "artifacts/phase14/datasets/frozen_deep/test_v4.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b3.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz"
+   ]
+  },
+  "train": {
+   "epochs": 40,
+   "batch": 4096,
+   "lr": 0.002,
+   "lr_min": 5e-05,
+   "weight_decay": 1e-05,
+   "huber_beta": 2.0,
+   "wdl_weight": 0.0,
+   "seed": 15,
+   "threads": 2
+  },
+  "out_dir": "artifacts/phase15/models/p15_e1_h128_legacy_relu_e40"
+ },
+ "config_path": "configs/phase15_h128_legacy_e40.yaml",
+ "best_epoch": 1,
+ "best_val": {
+  "n": 18871,
+  "mae_cp": 165.56,
+  "rmse_cp": 271.48,
+  "bias_cp": -19.13,
+  "pearson": 0.5898,
+  "sign_accuracy": 0.7179,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 74.1,
+    "pearson": 0.4511
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 180.85,
+    "pearson": 0.5962
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 210.08,
+    "pearson": 0.6001
+   }
+  }
+ },
+ "val_metrics": {
+  "n": 18871,
+  "mae_cp": 165.56,
+  "rmse_cp": 271.48,
+  "bias_cp": -19.13,
+  "pearson": 0.5898,
+  "sign_accuracy": 0.7179,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 74.1,
+    "pearson": 0.4511
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 180.85,
+    "pearson": 0.5962
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 210.08,
+    "pearson": 0.6001
+   }
+  }
+ },
+ "test_metrics": {
+  "test_v4": {
+   "n": 7064,
+   "mae_cp": 195.72,
+   "rmse_cp": 329.95,
+   "bias_cp": -34.9,
+   "pearson": 0.5809,
+   "sign_accuracy": 0.7101,
+   "phases": {
+    "opening": {
+     "n": 2588,
+     "mae_cp": 78.28,
+     "pearson": 0.4978
+    },
+    "middlegame": {
+     "n": 3713,
+     "mae_cp": 254.43,
+     "pearson": 0.552
+    },
+    "endgame": {
+     "n": 763,
+     "mae_cp": 308.36,
+     "pearson": 0.6699
+    }
+   }
+  },
+  "test_b3": {
+   "n": 7774,
+   "mae_cp": 144.24,
+   "rmse_cp": 223.41,
+   "bias_cp": -15.96,
+   "pearson": 0.5264,
+   "sign_accuracy": 0.6828,
+   "phases": {
+    "opening": {
+     "n": 1258,
+     "mae_cp": 39.93,
+     "pearson": 0.539
+    },
+    "middlegame": {
+     "n": 3260,
+     "mae_cp": 133.97,
+     "pearson": 0.4705
+    },
+    "endgame": {
+     "n": 3256,
+     "mae_cp": 194.83,
+     "pearson": 0.5551
+    }
+   }
+  },
+  "test_b4_clean": {
+   "n": 8510,
+   "mae_cp": 155.82,
+   "rmse_cp": 248.4,
+   "bias_cp": -13.94,
+   "pearson": 0.5205,
+   "sign_accuracy": 0.6863,
+   "phases": {
+    "opening": {
+     "n": 1159,
+     "mae_cp": 42.52,
+     "pearson": 0.4583
+    },
+    "middlegame": {
+     "n": 3665,
+     "mae_cp": 144.31,
+     "pearson": 0.3945
+    },
+    "endgame": {
+     "n": 3686,
+     "mae_cp": 202.89,
+     "pearson": 0.5763
+    }
+   }
+  }
+ },
+ "train_rows": 734709,
+ "train_source": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+ "train_source_sha256": "5e63e8e7f3142bb01ed10faac6ac3e7e986b8a463b69248215cb89115926389b",
+ "val_source": "artifacts/phase14/datasets/frozen_deep/val.npz",
+ "val_source_sha256": "c9dae1cc1e7ddc69225905738fd6bd9c173bd3792263524309aafc04afbdb897",
+ "nnue_sha256": "34bdb99e6473f40207c0186bf0007b17b99328707aac099445da5fa36c26906a",
+ "model_pt_sha256": "c26fb1c5d3ae01a7550dc2fb5085d217c7cf0b4a3a1487b714790a7f7389338c",
+ "seed": 15,
+ "epochs": 1,
+ "elapsed_s": 12.6,
+ "created_utc": "2026-12-22T02:01:58Z"
+}

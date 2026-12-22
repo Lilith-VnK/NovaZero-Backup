@@ -1,51 +1,73 @@
 {
  "schema": "novazero_stable_release_registry_v1",
- "updated_utc": "2026-12-21T01:01:52Z",
+ "updated_utc": "2026-12-22T12:20:07Z",
  "status": "stable",
- "official_release": "release/NovaZero3_GMStyle",
- "release_name": "NovaZero3_GMStyle",
- "release_version": "3.0.0",
- "source_phase": 13,
- "source_candidate": "exp_hyb_h128",
+ "official_release": "release/NovaZero4_GMStyle",
+ "release_name": "NovaZero4_GMStyle",
+ "release_version": "4.0.0",
+ "source_phase": 15,
+ "source_candidate": "phase15_e3",
  "model": {
-  "path": "release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
-  "sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
-  "format": "nz13",
+  "path": "release/NovaZero4_GMStyle/weights/nnue_phase15_e3_shared_mirror_h128.nz15",
+  "sha256": "95c13d08ecd8cf96c18e31261edbcbf0d781cb98bc991d5d9589a74dd3242da3",
+  "format": "NZ15NNU1",
   "architecture": {
-   "magic": "NZ13HKP1",
-   "format_version": 1,
-   "variant": "exp_hyb_h128",
-   "hybrid": true,
-   "king_buckets": -1,
-   "features": "HalfKP-style (king bucket x 12 piece slots x 64 squares, 2 perspectives)",
-   "in_size": 1728,
+   "name": "phase15_e3_h128_shared_mirror_relu_e40",
+   "layout": "shared_mirror",
+   "activation": "relu",
+   "in_size": 864,
    "hidden": 128,
    "hidden2": 32,
    "out_scale": 100.0,
-   "params": 225601,
-   "best_epoch": 10,
-   "best_val_mae_cp": 139.94
+   "params": 114881,
+   "best_epoch": 18,
+   "best_val_mae_cp": 142.47
   },
-  "source": "artifacts/phase13/models/exp_hyb_h128/nnue_hkp.nz13"
+  "source": "artifacts/phase15/models/phase15_e3_h128_shared_mirror_relu_e40/nnue.nz15"
  },
  "engine": {
-  "path": "release/NovaZero3_GMStyle/engine/nz13",
-  "sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
-  "launcher": "release/NovaZero3_GMStyle/NovaZero3_GMStyle"
+  "path": "release/NovaZero4_GMStyle/engine/nz15",
+  "sha256": "1b8a5594ccbd582c1ab7942474b6d1962e36837fb5600159a614416686b08623",
+  "launcher": "release/NovaZero4_GMStyle/NovaZero4_GMStyle",
+  "build": "g++ 12.2.0 -O3 -std=c++17 -march=x86-64-v3 -fno-math-errno -Wall -Wextra -pthread",
+  "simd": "x86-64-v3 (AVX2 + FMA; no AVX-512)"
  },
- "runtime_config": "release/NovaZero3_GMStyle/config/runtime.json",
+ "runtime_config": "release/NovaZero4_GMStyle/config/runtime.json",
  "release_config": "configs/stable_release.yaml",
- "manifest": "release/NovaZero3_GMStyle/manifest.json",
- "manifest_sha256": "9ca31e9c9f5ede0a0ea129926e849e27a325af03aa2560241dfb81ad87e8380b",
+ "manifest": "release/NovaZero4_GMStyle/manifest.json",
+ "manifest_sha256": "21436e81f52588b4f9d22c95d19ab728bafa5bc596f05cba7dfe2c1d9f2caae6",
  "phase14_experimental_default": false,
+ "phase15_experimental_default": false,
  "previous_release": {
-  "name": "NovaZero2_GMStyle",
-  "path": "release/NovaZero2_GMStyle",
+  "name": "NovaZero3_GMStyle",
+  "path": "release/NovaZero3_GMStyle",
+  "version": "3.0.0",
+  "source_phase": 13,
   "status": "historical_preserved",
-  "manifest_sha256": "eed7006b4f3cedb77646428a4975dec7f3b894168adc8d6830f458cd147fb905",
-  "snapshot": "reports/phase13_stable_promotion/previous_release_snapshot/NovaZero2_GMStyle_phase5_snapshot.tar.gz",
-  "snapshot_sha256": "b7b7f3f43b089c6a7d779cff9585ad17c02498d03d4d9e7a8e9d53d69e6ef22b"
+  "manifest_sha256": "9ca31e9c9f5ede0a0ea129926e849e27a325af03aa2560241dfb81ad87e8380b",
+  "snapshot": "reports/phase15_stable_promotion/previous_release_snapshot/NovaZero3_GMStyle_phase13_snapshot.tar.gz",
+  "snapshot_sha256": "2c3fbea9e3684e7a2bf2525ed21b59a1037f9df7ed5dae43f2a57e9cf10f514d",
+  "hashes_file": "reports/phase15_stable_promotion/previous_release_hashes.sha256"
  },
+ "release_history": [
+  {
+   "name": "NovaZero3_GMStyle",
+   "version": "3.0.0",
+   "source_phase": 13,
+   "source_candidate": "exp_hyb_h128",
+   "status": "historical_preserved",
+   "path": "release/NovaZero3_GMStyle",
+   "manifest_sha256": "9ca31e9c9f5ede0a0ea129926e849e27a325af03aa2560241dfb81ad87e8380b"
+  },
+  {
+   "name": "NovaZero4_GMStyle",
+   "version": "4.0.0",
+   "source_phase": 15,
+   "source_candidate": "phase15_e3",
+   "status": "stable",
+   "path": "release/NovaZero4_GMStyle"
+  }
+ ],
  "verification_status": "PROMOTION_SUCCESS",
- "verification_report": "reports/phase13_stable_promotion/runtime_verification.json"
+ "verification_report": "reports/phase15_stable_promotion/runtime_verification.json"
 }

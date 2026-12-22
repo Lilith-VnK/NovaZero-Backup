@@ -1,0 +1,30 @@
+model:
+  name: phase15_e7_h128_shared_mirror_crelu_e40
+  layout: shared_mirror
+  act: crelu
+  hidden: 128
+  hidden2: 32
+  scale: 100.0
+data:
+  train: artifacts/phase14/datasets/sf12_wdl/train.npz
+  val: artifacts/phase14/datasets/frozen_deep/val.npz
+  train_cp_key: cp
+  val_cp_key: cp
+  train_wdl_key: wdl
+  val_wdl_key: wdl
+  clip_cp: 2000
+  test:
+  - artifacts/phase14/datasets/frozen_deep/test_v4.npz
+  - artifacts/phase14/datasets/frozen_deep/test_b3.npz
+  - artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz
+train:
+  epochs: 40
+  batch: 4096
+  lr: 0.002
+  lr_min: 5.0e-05
+  weight_decay: 1.0e-05
+  huber_beta: 2.0
+  wdl_weight: 0.0
+  seed: 15
+  threads: 2
+out_dir: artifacts/phase15/models/phase15_e7_h128_shared_mirror_crelu_e40

@@ -28,23 +28,30 @@ def test_stable_release_registry_and_configuration():
     runtime = json.loads((RELEASE / "config/runtime.json").read_text())
     manifest = json.loads((RELEASE / "manifest.json").read_text())
 
-    assert cfg["release_name"] == reg["release_name"] == manifest["name"] == "NovaZero3_GMStyle"
-    assert cfg["status"] == reg["status"] == manifest["status"] == "stable"
-    assert cfg["source_candidate"] == reg["source_candidate"] == manifest["source_candidate"] == "exp_hyb_h128"
-    assert cfg["source_phase"] == reg["source_phase"] == manifest["source_phase"] == 13
-    assert cfg["release_dir"] == reg["official_release"] == "release/NovaZero3_GMStyle"
-    assert cfg["runtime_config"] == reg["runtime_config"] == "release/NovaZero3_GMStyle/config/runtime.json"
-    assert cfg["stable_registry"] == "release/stable_release.json"
-    assert cfg["model"] == reg["model"]["path"] == "release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13"
-    assert cfg["model_sha256"] == reg["model"]["sha256"] == runtime["model_sha256"] == manifest["model"]["sha256"] == MODEL_SHA
-    assert cfg["engine_sha256"] == reg["engine"]["sha256"] == runtime["engine_sha256"] == manifest["engine"]["sha256"] == ENGINE_SHA
-    assert reg["manifest_sha256"] == sha256_file(RELEASE / "manifest.json")
+    # After the authorized Phase 15 promotion the live registry points at NovaZero4_GMStyle,
+    # while NovaZero3_GMStyle remains unchanged and is recorded as the preserved previous release.
+    assert cfg["release_name"] == reg["release_name"] == "NovaZero4_GMStyle"
+    assert cfg["status"] == reg["status"] == "stable"
+    assert cfg["previous_release"] == reg["previous_release"]["path"] == "release/NovaZero3_GMStyle"
+    assert cfg["previous_release_manifest_sha256"] == reg["previous_release"]["manifest_sha256"] == sha256_file(RELEASE / "manifest.json")
+    assert reg["previous_release"]["name"] == "NovaZero3_GMStyle"
+    assert reg["previous_release"]["status"] == "historical_preserved"
     assert cfg["phase14_experimental_default"] is False
     assert reg["phase14_experimental_default"] is False
+
+    # The NovaZero3 package itself is preserved with its Phase 13 identity and hashes.
+    assert runtime["release"] == manifest["name"] == "NovaZero3_GMStyle"
+    assert runtime["release_version"] == manifest["release_version"] == "3.0.0"
+    assert runtime["status"] == manifest["status"] == "stable"
+    assert runtime["source_candidate"] == manifest["source_candidate"] == "exp_hyb_h128"
+    assert runtime["phase"] == manifest["source_phase"] == 13
+    assert runtime["model_sha256"] == manifest["model"]["sha256"] == MODEL_SHA
+    assert runtime["engine_sha256"] == manifest["engine"]["sha256"] == ENGINE_SHA
+    assert runtime["default_model"] == runtime["model"] == "weights/nnue_hkp_h128.nz13"
     assert runtime["phase14_experimental_default"] is False
     assert manifest["phase14_experimental_default"] is False
-    assert cfg["previous_release"] == reg["previous_release"]["path"] == manifest["previous_release"]["path"] == "release/NovaZero2_GMStyle"
-    assert cfg["previous_release_manifest_sha256"] == reg["previous_release"]["manifest_sha256"] == manifest["previous_release"]["manifest_sha256"] == PREVIOUS_MANIFEST_SHA
+    assert manifest["previous_release"]["path"] == "release/NovaZero2_GMStyle"
+    assert manifest["previous_release"]["manifest_sha256"] == PREVIOUS_MANIFEST_SHA
     assert sha256_file(PREVIOUS / "manifest.json") == PREVIOUS_MANIFEST_SHA
 
     assert sha256_file(RELEASE / "weights/nnue_hkp_h128.nz13") == MODEL_SHA
@@ -56,18 +63,54 @@ def test_stable_release_registry_and_configuration():
     assert sha256_file(ROOT / "experimental/phase13/engine/nz13") == ENGINE_SHA
     assert "artifacts/phase14" not in json.dumps(manifest["model"])
     assert "artifacts/phase14" not in json.dumps(reg["model"])
-    assert runtime["default_model"] == runtime["model"] == "weights/nnue_hkp_h128.nz13"
+
+
+def _historical_phase13_repo(tmp_path):
+    import shutil
+
+    trelease = tmp_path / "release"
+    trelease.mkdir(parents=True)
+    shutil.copytree(RELEASE, trelease / "NovaZero3_GMStyle")
+    (trelease / "NovaZero2_GMStyle").symlink_to(PREVIOUS, target_is_directory=True)
+    for name in ("reports", "artifacts", "experimental", "configs", "docs"):
+        src = ROOT / name
+        if src.exists():
+            (tmp_path / name).symlink_to(src, target_is_directory=True)
+    manifest = json.loads((RELEASE / "manifest.json").read_text())
+    historical_registry = {
+        "schema": "novazero_stable_release_registry_v1",
+        "status": "stable",
+        "official_release": "release/NovaZero3_GMStyle",
+        "release_name": "NovaZero3_GMStyle",
+        "release_version": "3.0.0",
+        "source_phase": 13,
+        "source_candidate": "exp_hyb_h128",
+        "model": {
+            "path": "release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+            "sha256": MODEL_SHA,
+        },
+        "runtime_config": "release/NovaZero3_GMStyle/config/runtime.json",
+        "manifest": "release/NovaZero3_GMStyle/manifest.json",
+        "manifest_sha256": sha256_file(RELEASE / "manifest.json"),
+        "phase14_experimental_default": False,
+        "previous_release": manifest["previous_release"],
+    }
+    (trelease / "stable_release.json").write_text(json.dumps(historical_registry, indent=1))
+    return tmp_path
 
 
 def test_stable_release_runtime_verification(tmp_path):
+    # The historical NovaZero3 verifier expects the historical registry that named NovaZero3
+    # as official, so it runs in an isolated repository layout that preserves that context.
+    repo = _historical_phase13_repo(tmp_path)
     report = tmp_path / "runtime_verify.json"
     cmd = [
         sys.executable,
-        str(RELEASE / "tools/verify_release.py"),
+        str(repo / "release/NovaZero3_GMStyle/tools/verify_release.py"),
         "--report",
         str(report),
     ]
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=120)
+    proc = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     data = json.loads(report.read_text())
     assert data["all_ok"] is True

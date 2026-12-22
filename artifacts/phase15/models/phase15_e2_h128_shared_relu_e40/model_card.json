@@ -1,0 +1,187 @@
+{
+ "name": "phase15_e2_h128_shared_relu_e40",
+ "arch": "phase15_shared_relu",
+ "layout": "shared",
+ "act": "relu",
+ "in_size": 864,
+ "hidden": 128,
+ "hidden2": 32,
+ "scale": 100.0,
+ "params_full": 114881,
+ "config": {
+  "model": {
+   "name": "phase15_e2_h128_shared_relu_e40",
+   "layout": "shared",
+   "act": "relu",
+   "hidden": 128,
+   "hidden2": 32,
+   "scale": 100.0
+  },
+  "data": {
+   "train": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+   "val": "artifacts/phase14/datasets/frozen_deep/val.npz",
+   "train_cp_key": "cp",
+   "val_cp_key": "cp",
+   "train_wdl_key": "wdl",
+   "val_wdl_key": "wdl",
+   "clip_cp": 2000,
+   "test": [
+    "artifacts/phase14/datasets/frozen_deep/test_v4.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b3.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz"
+   ]
+  },
+  "train": {
+   "epochs": 40,
+   "batch": 4096,
+   "lr": 0.002,
+   "lr_min": 5e-05,
+   "weight_decay": 1e-05,
+   "huber_beta": 2.0,
+   "wdl_weight": 0.0,
+   "seed": 15,
+   "threads": 2
+  },
+  "out_dir": "artifacts/phase15/models/phase15_e2_h128_shared_relu_e40"
+ },
+ "config_path": "configs/phase15_e2_h128_shared_relu_e40.yaml",
+ "best_epoch": 33,
+ "best_val": {
+  "n": 18871,
+  "mae_cp": 144.08,
+  "rmse_cp": 247.79,
+  "bias_cp": -5.95,
+  "pearson": 0.6727,
+  "sign_accuracy": 0.7279,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 61.25,
+    "pearson": 0.6318
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 159.03,
+    "pearson": 0.6749
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 182.82,
+    "pearson": 0.6762
+   }
+  }
+ },
+ "val_metrics": {
+  "n": 18871,
+  "mae_cp": 144.08,
+  "rmse_cp": 247.79,
+  "bias_cp": -5.95,
+  "pearson": 0.6727,
+  "sign_accuracy": 0.7279,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 61.25,
+    "pearson": 0.6318
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 159.03,
+    "pearson": 0.6749
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 182.82,
+    "pearson": 0.6762
+   }
+  }
+ },
+ "test_metrics": {
+  "test_v4": {
+   "n": 7064,
+   "mae_cp": 162.16,
+   "rmse_cp": 293.45,
+   "bias_cp": -12.45,
+   "pearson": 0.6793,
+   "sign_accuracy": 0.7661,
+   "phases": {
+    "opening": {
+     "n": 2588,
+     "mae_cp": 65.72,
+     "pearson": 0.6467
+    },
+    "middlegame": {
+     "n": 3713,
+     "mae_cp": 214.75,
+     "pearson": 0.6458
+    },
+    "endgame": {
+     "n": 763,
+     "mae_cp": 233.35,
+     "pearson": 0.7718
+    }
+   }
+  },
+  "test_b3": {
+   "n": 7774,
+   "mae_cp": 134.06,
+   "rmse_cp": 214.15,
+   "bias_cp": 0.28,
+   "pearson": 0.5928,
+   "sign_accuracy": 0.6873,
+   "phases": {
+    "opening": {
+     "n": 1258,
+     "mae_cp": 33.58,
+     "pearson": 0.4437
+    },
+    "middlegame": {
+     "n": 3260,
+     "mae_cp": 126.22,
+     "pearson": 0.5277
+    },
+    "endgame": {
+     "n": 3256,
+     "mae_cp": 180.74,
+     "pearson": 0.6216
+    }
+   }
+  },
+  "test_b4_clean": {
+   "n": 8510,
+   "mae_cp": 137.84,
+   "rmse_cp": 225.74,
+   "bias_cp": -4.08,
+   "pearson": 0.632,
+   "sign_accuracy": 0.6951,
+   "phases": {
+    "opening": {
+     "n": 1159,
+     "mae_cp": 35.93,
+     "pearson": 0.4297
+    },
+    "middlegame": {
+     "n": 3665,
+     "mae_cp": 129.27,
+     "pearson": 0.5388
+    },
+    "endgame": {
+     "n": 3686,
+     "mae_cp": 178.41,
+     "pearson": 0.6714
+    }
+   }
+  }
+ },
+ "train_rows": 734709,
+ "train_source": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+ "train_source_sha256": "5e63e8e7f3142bb01ed10faac6ac3e7e986b8a463b69248215cb89115926389b",
+ "val_source": "artifacts/phase14/datasets/frozen_deep/val.npz",
+ "val_source_sha256": "c9dae1cc1e7ddc69225905738fd6bd9c173bd3792263524309aafc04afbdb897",
+ "nnue_sha256": "5524cd3b60fb6150eaad43518673094cdab350317ef64b2bfbfeff77f1a0859a",
+ "model_pt_sha256": "91aff0223ad96b77c2c121233cb4c802acbb9b1aabd2c122eac49507f228a748",
+ "seed": 15,
+ "epochs": 40,
+ "elapsed_s": 599.1,
+ "created_utc": "2026-12-22T02:12:27Z"
+}
