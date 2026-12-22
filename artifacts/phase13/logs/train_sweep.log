@@ -1,0 +1,61 @@
+features ready 24.0 s {'train': (407451, 32), 'val': (18871, 32), 'test_v4': (7064, 32), 'test_b3': (7774, 32), 'test_b4': (9027, 32), 'test_b4_clean': (8510, 32)}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/vercel/sandbox/repo/experimental/phase13/tools/train_hkp.py", line 289, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/vercel/sandbox/repo/experimental/phase13/tools/train_hkp.py", line 267, in main
+    card = train_variant(spec, hidden, args.epochs, args.batch, args.lr, args.seed, tr, va, tests,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/repo/experimental/phase13/tools/train_hkp.py", line 192, in train_variant
+    pred = model(xb)
+           ^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/repo/experimental/phase13/tools/train_hkp.py", line 92, in forward
+    z = self.emb(x) + self.b0
+        ^^^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/modules/sparse.py", line 461, in forward
+    return F.embedding_bag(
+           ^^^^^^^^^^^^^^^^
+  File "/vercel/sandbox/.venv/lib/python3.11/site-packages/torch/nn/functional.py", line 2875, in embedding_bag
+    ret, _, _, _ = torch.embedding_bag(
+                   ^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected i < index_size to be true, but got false.  (Could this error message be improved?  If so, please report an enhancement request to PyTorch.)
+features ready 0.4 s {'train': (407451, 32), 'val': (18871, 32), 'test_v4': (7064, 32), 'test_b3': (7774, 32), 'test_b4': (9027, 32), 'test_b4_clean': (8510, 32)}
+kb8_h64_wd {"epoch": 1, "train_huber": 1.06702, "val_mae_cp": 166.29, "val_rmse_cp": 273.81, "val_pearson": 0.4029, "val_sign_acc": 0.6625, "lr": 0.000985, "elapsed_s": 1.1}
+kb8_h64_wd {"epoch": 2, "train_huber": 0.93515, "val_mae_cp": 163.44, "val_rmse_cp": 263.57, "val_pearson": 0.4588, "val_sign_acc": 0.6772, "lr": 0.00094, "elapsed_s": 2.1}
+kb8_h64_wd {"epoch": 3, "train_huber": 0.84847, "val_mae_cp": 160.35, "val_rmse_cp": 259.03, "val_pearson": 0.4842, "val_sign_acc": 0.695, "lr": 0.000868, "elapsed_s": 3.3}
+kb8_h64_wd {"epoch": 4, "train_huber": 0.77293, "val_mae_cp": 160.32, "val_rmse_cp": 257.23, "val_pearson": 0.4967, "val_sign_acc": 0.6978, "lr": 0.000775, "elapsed_s": 4.3}
+kb8_h64_wd {"epoch": 5, "train_huber": 0.70014, "val_mae_cp": 161.63, "val_rmse_cp": 256.77, "val_pearson": 0.5004, "val_sign_acc": 0.6887, "lr": 0.000666, "elapsed_s": 5.3}
+kb8_h64_wd {"epoch": 6, "train_huber": 0.63823, "val_mae_cp": 163.55, "val_rmse_cp": 257.24, "val_pearson": 0.5016, "val_sign_acc": 0.6949, "lr": 0.00055, "elapsed_s": 6.4}
+kb8_h64_wd {"epoch": 7, "train_huber": 0.58747, "val_mae_cp": 164.56, "val_rmse_cp": 256.54, "val_pearson": 0.5063, "val_sign_acc": 0.681, "lr": 0.000434, "elapsed_s": 7.3}
+kb8_h64_wd {"epoch": 8, "train_huber": 0.54975, "val_mae_cp": 165.29, "val_rmse_cp": 257.01, "val_pearson": 0.5045, "val_sign_acc": 0.6837, "lr": 0.000325, "elapsed_s": 8.4}
+kb8_h64_wd {"epoch": 9, "train_huber": 0.52194, "val_mae_cp": 165.12, "val_rmse_cp": 256.82, "val_pearson": 0.5086, "val_sign_acc": 0.6863, "lr": 0.000232, "elapsed_s": 9.3}
+kb8_h64_wd {"epoch": 10, "train_huber": 0.50155, "val_mae_cp": 165.75, "val_rmse_cp": 256.62, "val_pearson": 0.5088, "val_sign_acc": 0.6882, "lr": 0.00016, "elapsed_s": 10.3}
+kb8_h64_wd {"epoch": 11, "train_huber": 0.48808, "val_mae_cp": 165.76, "val_rmse_cp": 256.43, "val_pearson": 0.5106, "val_sign_acc": 0.6853, "lr": 0.000115, "elapsed_s": 11.4}
+kb8_h64_wd {"epoch": 12, "train_huber": 0.47897, "val_mae_cp": 166.0, "val_rmse_cp": 256.74, "val_pearson": 0.5106, "val_sign_acc": 0.6879, "lr": 0.0001, "elapsed_s": 12.5}
+features ready 0.4 s {'train': (407451, 32), 'val': (18871, 32), 'test_v4': (7064, 32), 'test_b3': (7774, 32), 'test_b4': (9027, 32), 'test_b4_clean': (8510, 32)}
+kb8_h128_wd {"epoch": 1, "train_huber": 1.05658, "val_mae_cp": 165.65, "val_rmse_cp": 271.2, "val_pearson": 0.4177, "val_sign_acc": 0.6685, "lr": 0.000985, "elapsed_s": 1.6}
+kb8_h128_wd {"epoch": 2, "train_huber": 0.9075, "val_mae_cp": 163.36, "val_rmse_cp": 262.06, "val_pearson": 0.4664, "val_sign_acc": 0.6757, "lr": 0.00094, "elapsed_s": 3.3}
+kb8_h128_wd {"epoch": 3, "train_huber": 0.79051, "val_mae_cp": 160.38, "val_rmse_cp": 258.27, "val_pearson": 0.4894, "val_sign_acc": 0.6904, "lr": 0.000868, "elapsed_s": 4.4}
+kb8_h128_wd {"epoch": 4, "train_huber": 0.67988, "val_mae_cp": 161.54, "val_rmse_cp": 257.11, "val_pearson": 0.4989, "val_sign_acc": 0.6866, "lr": 0.000775, "elapsed_s": 5.4}
+kb8_h128_wd {"epoch": 5, "train_huber": 0.58307, "val_mae_cp": 164.26, "val_rmse_cp": 257.17, "val_pearson": 0.501, "val_sign_acc": 0.6791, "lr": 0.000666, "elapsed_s": 6.4}
+kb8_h128_wd {"epoch": 6, "train_huber": 0.51048, "val_mae_cp": 165.3, "val_rmse_cp": 257.23, "val_pearson": 0.5037, "val_sign_acc": 0.685, "lr": 0.00055, "elapsed_s": 7.6}
+kb8_h128_wd {"epoch": 7, "train_huber": 0.45669, "val_mae_cp": 166.23, "val_rmse_cp": 256.67, "val_pearson": 0.5078, "val_sign_acc": 0.6721, "lr": 0.000434, "elapsed_s": 8.7}
+kb8_h128_wd {"epoch": 8, "train_huber": 0.4172, "val_mae_cp": 166.7, "val_rmse_cp": 257.24, "val_pearson": 0.5079, "val_sign_acc": 0.6806, "lr": 0.000325, "elapsed_s": 9.7}
+kb8_h128_wd {"epoch": 9, "train_huber": 0.38936, "val_mae_cp": 166.99, "val_rmse_cp": 257.01, "val_pearson": 0.5105, "val_sign_acc": 0.68, "lr": 0.000232, "elapsed_s": 10.7}
+kb8_h128_wd {"epoch": 10, "train_huber": 0.36833, "val_mae_cp": 167.41, "val_rmse_cp": 257.08, "val_pearson": 0.5096, "val_sign_acc": 0.6775, "lr": 0.00016, "elapsed_s": 11.8}
+kb8_h128_wd {"epoch": 11, "train_huber": 0.35456, "val_mae_cp": 167.42, "val_rmse_cp": 256.97, "val_pearson": 0.511, "val_sign_acc": 0.678, "lr": 0.000115, "elapsed_s": 12.8}
+kb8_h128_wd {"epoch": 12, "train_huber": 0.34538, "val_mae_cp": 167.67, "val_rmse_cp": 257.35, "val_pearson": 0.5108, "val_sign_acc": 0.682, "lr": 0.0001, "elapsed_s": 13.8}

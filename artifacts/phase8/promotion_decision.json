@@ -1,0 +1,180 @@
+{
+ "phase": 8,
+ "date_utc": "2026-12-18",
+ "official_release": "release/NovaZero2_GMStyle",
+ "phase7_candidate_status": "retained_experimental",
+ "benchmark_100ms_resolution": {
+  "question": "Does the Phase 7 playing-strength edge generalize to 100 ms/move?",
+  "phase7_only": {
+   "games": 96,
+   "score": 0.5104,
+   "elo": 7.2,
+   "sprt": "continue"
+  },
+  "phase8_continuation": {
+   "games": 160,
+   "score": 0.4969,
+   "elo": -2.2,
+   "ci95": 41.0,
+   "overruns": 0,
+   "forfeits": 0
+  },
+  "combined": {
+   "games": 256,
+   "wins": 74,
+   "draws": 109,
+   "losses": 73,
+   "score": 0.502,
+   "elo": 1.4,
+   "elo_ci95_note": "+1.4 Elo, 95% CI roughly [-41, +44] (binomial, logistic map)",
+   "note": "Phase 7 (96 games) + Phase 8 continuation (160 games), same opening pool"
+  },
+  "answer": "No. With 256 matched games the score is 0.502 (+1.4 Elo, CI spans zero) and the trinomial SPRT stays in 'continue' even at the generous \u00b150 Elo bounds. The small Phase 7 gains at 6000/12000 nodes do not extend to longer (movetime) budgets."
+ },
+ "component_ablations_movetime100_64g": {
+  "no_style": {
+   "games": 64,
+   "W/D/L": [
+    14,
+    31,
+    19
+   ],
+   "score": 0.4609,
+   "elo": -27.2,
+   "ci95": 61.1
+  },
+  "no_policy": {
+   "games": 64,
+   "W/D/L": [
+    23,
+    23,
+    18
+   ],
+   "score": 0.5391,
+   "elo": 27.2,
+   "ci95": 68.2
+  },
+  "no_neural": {
+   "games": 64,
+   "W/D/L": [
+    0,
+    17,
+    47
+   ],
+   "score": 0.1328,
+   "elo": -325.9,
+   "ci95": 81.6
+  },
+  "no_second": {
+   "games": 64,
+   "W/D/L": [
+    14,
+    32,
+    18
+   ],
+   "score": 0.4688,
+   "elo": -21.7,
+   "ci95": 60.2
+  },
+  "no_lmr": {
+   "games": 64,
+   "W/D/L": [
+    14,
+    29,
+    21
+   ],
+   "score": 0.4453,
+   "elo": -38.2,
+   "ci95": 63.0
+  },
+  "with_check_ext": {
+   "games": 64,
+   "W/D/L": [
+    21,
+    21,
+    22
+   ],
+   "score": 0.4922,
+   "elo": -5.4,
+   "ci95": 69.8
+  }
+ },
+ "neural_investigation_summary": {
+  "wdl_top1_by_model": {
+   "p5_h32_release": {
+    "eval60": 0.5666666626930237,
+    "v4_test": 0.5343997478485107,
+    "gm_v3_test": 0.29379984736442566
+   },
+   "union_h64_selwdl_draw05": {
+    "eval60": 0.5,
+    "v4_test": 0.5467157363891602,
+    "gm_v3_test": 0.33804991841316223
+   }
+  },
+  "spearman_top1_vs_elo": {
+   "n": 9,
+   "rho": 0.5
+  },
+  "finding": "Phase 7 candidate is better than Phase 5 on v4_test (0.547 vs 0.534) and gm_v3_test (0.338 vs 0.294) but worse on eval60 (0.500 vs 0.567); with only 2 candidate models the top1-vs-Elo rank correlation (rho=0.095, n=8 points) is descriptive, not causal evidence."
+ },
+ "gm_v4_style_summary": {
+  "models": {
+   "phase3_style": {
+    "policy_top1": 0.1393596986817326,
+    "type_accuracy": 0.6441785753849563,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.12,
+     "blunder_rate_200cp": 0.02666666666666667,
+     "inaccuracy_rate_50cp": 0.4666666666666667,
+     "mean_loss_cp": 723.76,
+     "median_loss_cp": 45.0
+    }
+   },
+   "gm_style_v3": {
+    "policy_top1": 0.1446770798714966,
+    "type_accuracy": 0.6977955023817437,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.13333333333333333,
+     "blunder_rate_200cp": 0.02,
+     "inaccuracy_rate_50cp": 0.52,
+     "mean_loss_cp": 727.3866666666667,
+     "median_loss_cp": 51.5
+    }
+   },
+   "gm_style_v4": {
+    "policy_top1": 0.14545253129500388,
+    "type_accuracy": 0.6964661570843026,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.12666666666666668,
+     "blunder_rate_200cp": 0.02666666666666667,
+     "inaccuracy_rate_50cp": 0.4666666666666667,
+     "mean_loss_cp": 722.7333333333333,
+     "median_loss_cp": 45.5
+    }
+   }
+  },
+  "finding": "GM-v4 StyleNet matches GM-v3 on policy top-1 (0.145 vs 0.145) and does not beat it on soundness; style learning stays separate from strength and neither style head is promoted."
+ },
+ "decisions": {
+  "release_promotion": {
+   "promoted": false,
+   "reason": "No candidate produced consistent strength improvement: the 100 ms edge did not replicate (combined 0.502, SPRT continue), ablations are pending or within noise, and the neural eval still trails Phase 5 on eval60 (0.500 vs 0.567). Phase 5 stays official; nothing is silently promoted."
+  },
+  "phase5_preserved": true,
+  "phase6_7_artifacts_preserved": true
+ },
+ "artifacts": {
+  "report": "docs/novazero/research/PHASE8_REPORT.md",
+  "summary": "artifacts/phase8/results_summary.json",
+  "neural_investigation": "artifacts/phase8/neural_investigation.json",
+  "style_report": "artifacts/phase8/style_report.json",
+  "technology_update": "docs/novazero/research/PHASE8_TECHNOLOGY_UPDATE.md"
+ }
+}

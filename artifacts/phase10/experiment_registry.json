@@ -1,0 +1,208 @@
+{
+ "phase": 10,
+ "generated_utc": "2026-12-19T05:35:34Z",
+ "experiments": [
+  {
+   "experiment_id": "E10-1",
+   "title": "Temperature calibration and playing-strength effect",
+   "hypothesis": "Phase 9 candidate exports were uncalibrated while Phase 5 release weights were calibrated; fitting WDL temperature on union_v3 val should change validation CE/ECE and, if scale mismatch drove the Phase 9 regression, improve matched play.",
+   "artifacts": [
+    "artifacts/phase10/calibration.json",
+    "artifacts/phase10/benchmarks/cal_gate_draw05_nodes6000.json",
+    "artifacts/phase10/benchmarks/cal_phase7_nodes6000.json",
+    "artifacts/phase10/benchmarks/cal_shared_nodes6000.json"
+   ],
+   "result": {
+    "temperatures": {
+     "phase5_official": 4.773109586023478,
+     "phase7_candidate": 2.4992720271567928,
+     "p9_shared": 1.2718847748965654,
+     "p9_phase2": 1.170577093814331,
+     "p9_piece4": 1.015620621148027,
+     "p9_gate": 1.1894593472874395,
+     "p9_gate_draw05": 2.5092903899362975
+    },
+    "benchmarks": {
+     "cal_gate_draw05_nodes6000": {
+      "elo": -43.7,
+      "ci": 37.1
+     },
+     "cal_phase7_nodes6000": {
+      "elo": -0.0,
+      "ci": 40.1
+     },
+     "cal_shared_nodes6000": {
+      "elo": -73.5,
+      "ci": 41.8
+     }
+    }
+   },
+   "verdict": "refuted_strength_gain"
+  },
+  {
+   "experiment_id": "E10-2",
+   "title": "WDL temperature dose-response sweep at 6000 nodes",
+   "hypothesis": "If WDL scale is coupled to search strength, intermediate temperatures between raw (1.0) and validation-fit (~2.5) improve matched-game Elo monotonically in the softening direction, or sharper (T<1) improves it; endpoint T=4.0 checks the opposite direction.",
+   "artifacts": [
+    "artifacts/phase10/preregistration.json",
+    "artifacts/phase10/benchmarks/sweep_T050_nodes6000.json",
+    "artifacts/phase10/benchmarks/sweep_T075_nodes6000.json",
+    "artifacts/phase10/benchmarks/sweep_T400_nodes6000.json"
+   ],
+   "result": {
+    "cells": {
+     "T050": {
+      "elo": 88.7,
+      "ci": 38.6,
+      "wdl": [
+       28,
+       64,
+       4
+      ]
+     },
+     "T075": {
+      "elo": 88.7,
+      "ci": 49.0,
+      "wdl": [
+       36,
+       48,
+       12
+      ]
+     },
+     "T100_raw": {
+      "elo": 58.5,
+      "ci": 33.7,
+      "wdl": [
+       20,
+       72,
+       4
+      ]
+     },
+     "T25093_calibrated": {
+      "elo": -43.7,
+      "ci": 37.1,
+      "wdl": [
+       8,
+       68,
+       20
+      ]
+     },
+     "T400": {
+      "elo": -43.7,
+      "ci": 42.3,
+      "wdl": [
+       12,
+       60,
+       24
+      ]
+     }
+    }
+   },
+   "verdict": "screen_only"
+  },
+  {
+   "experiment_id": "E10-3",
+   "title": "Shared vs gate x draw-weight factorial (6000 nodes)",
+   "hypothesis": "If the Phase 9 6000-node gain of p9_gate_draw05 (+58.5 Elo vs Phase 5) is caused by draw weighting rather than by the gated-expert architecture, then shared_draw05 will score near p9_gate_draw05 and above p9_shared (-58.5 Elo).",
+   "artifacts": [
+    "artifacts/phase10/preregistration_e10_3.json",
+    "artifacts/phase10/models/shared_draw05/model_export.npz",
+    "artifacts/phase10/benchmarks/shared_draw05_nodes6000.json"
+   ],
+   "result": {
+    "shared/no_draw": {
+     "elo": -58.5,
+     "ci": 39.5,
+     "wdl": [
+      8,
+      64,
+      24
+     ]
+    },
+    "shared/draw": {
+     "elo": 58.5,
+     "ci": 44.6,
+     "wdl": [
+      28,
+      56,
+      12
+     ]
+    },
+    "gate/no_draw": {
+     "elo": -29.0,
+     "ci": 40.0,
+     "wdl": [
+      12,
+      64,
+      20
+     ]
+    },
+    "gate/draw": {
+     "elo": 58.5,
+     "ci": 33.7,
+     "wdl": [
+      20,
+      72,
+      4
+     ]
+    }
+   },
+   "verdict": "screen_only"
+  },
+  {
+   "experiment_id": "E10-4",
+   "title": "T=0.5 / T=0.75 confirmation at 12000 nodes and 100 ms/move",
+   "hypothesis": "If the evaluation-scale mismatch explains the candidate's budget decay, then WDL-sharpened p9_gate_draw05 (T=0.5 or 0.75) will remain positive vs Phase 5 at 12000 nodes and 100 ms/move, unlike raw T=1.0 which decays to +10.9 and -62.2 Elo.",
+   "artifacts": [
+    "configs/phase10_confirm_T050_nodes12000.yaml",
+    "configs/phase10_confirm_T075_nodes12000.yaml",
+    "configs/phase10_confirm_T050_movetime100.yaml",
+    "configs/phase10_confirm_T075_movetime100.yaml",
+    "artifacts/phase10/preregistration_e10_4.json"
+   ],
+   "result": {
+    "T050": {
+     "nodes12000": {
+      "elo": 10.9,
+      "ci": 34.0,
+      "wdl": [
+       13,
+       73,
+       10
+      ]
+     },
+     "movetime100": {
+      "elo": -58.5,
+      "ci": 53.3,
+      "wdl": [
+       20,
+       40,
+       36
+      ]
+     }
+    },
+    "T075": {
+     "nodes12000": {
+      "elo": 29.0,
+      "ci": 40.0,
+      "wdl": [
+       20,
+       64,
+       12
+      ]
+     },
+     "movetime100": {
+      "elo": -10.9,
+      "ci": 53.6,
+      "wdl": [
+       27,
+       39,
+       30
+      ]
+     }
+    }
+   },
+   "verdict": "complete"
+  }
+ ]
+}

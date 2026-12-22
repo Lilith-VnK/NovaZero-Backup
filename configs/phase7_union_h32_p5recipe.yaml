@@ -1,0 +1,30 @@
+# Phase 7 E3: patient Phase 5 recipe (batch 512, lr 0.002, 8 epochs) on the union dataset, WDL selection.
+seed: 202502
+device: auto
+data:
+  out_dir: artifacts/phase6/union_v3
+  prepared: true
+model:
+  features: 41601
+  H: 32
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+num_threads: 4
+train:
+  amp: true
+  batch_size: 512
+  checkpoint_every: 0
+  epochs: 8
+  grad_clip: 1.0
+  log_every: 200
+  lr: 0.002
+  max_steps: 0
+  out_dir: artifacts/phase7/models/union_h32_p5recipe
+  policy_weight: 1.0
+  select_metric: wdl
+  train_policy: true
+  warmup_frac: 0.05
+  wdl_weight: 1.0
+  weight_decay: 0.0001

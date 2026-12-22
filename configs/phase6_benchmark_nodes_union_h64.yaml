@@ -1,0 +1,15 @@
+engine:
+  name: NovaZero-Phase6-union_h64
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase6/models_calibrated/union_h64/model_export.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase6-union_h64"]
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 48
+  max_plies: 120
+sprt: null  # fixed 48-game sample
+opponents:
+  - name: phase5_release
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase5"]
+output: artifacts/phase6/benchmarks/prelim_union_h64_nodes.json
+pgn: artifacts/phase6/benchmarks/prelim_union_h64_nodes.pgn

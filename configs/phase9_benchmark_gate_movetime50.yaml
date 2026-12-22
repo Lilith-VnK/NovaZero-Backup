@@ -1,0 +1,16 @@
+# Phase 9 candidate gate vs Phase 5 release at movetime50, 96 matched games.
+engine:
+  name: NovaZero-Phase9-gate
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase9-gate', '--model', 'artifacts/phase9/models/gate/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: movetime_ms
+  movetime_ms: 50
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase5', '--model', 'release/NovaZero2_GMStyle/weights/nnue_primary.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase9/benchmarks/p9_gate_movetime50.json
+pgn: artifacts/phase9/benchmarks/p9_gate_movetime50.pgn

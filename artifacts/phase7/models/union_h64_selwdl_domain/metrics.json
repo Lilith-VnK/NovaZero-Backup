@@ -1,0 +1,119 @@
+{
+ "config_path": "configs/phase7_union_h64_selwdl_domain.yaml",
+ "config": {
+  "seed": 202606,
+  "device": "auto",
+  "data": {
+   "out_dir": "artifacts/phase6/union_v3",
+   "prepared": true
+  },
+  "model": {
+   "features": 41601,
+   "H": 64,
+   "H2": 64,
+   "bias_init": 0.25,
+   "init_scale": 0.05,
+   "sparse_grad": false
+  },
+  "train": {
+   "amp": true,
+   "batch_size": 4096,
+   "checkpoint_every": 100,
+   "epochs": 6,
+   "grad_clip": 1.0,
+   "log_every": 20,
+   "lr": 0.0015,
+   "max_steps": 0,
+   "out_dir": "artifacts/phase7/models/union_h64_selwdl_domain",
+   "domain_weights": {
+    "0": 2.0,
+    "1": 1.0
+   },
+   "policy_weight": 1.0,
+   "select_metric": "wdl",
+   "train_policy": true,
+   "warmup_frac": 0.03,
+   "wdl_weight": 1.0,
+   "weight_decay": 0.0001
+  }
+ },
+ "seed": 202606,
+ "device": "cpu",
+ "resumed_from": null,
+ "amp_requested": true,
+ "amp_active": false,
+ "torch_version": "2.16.0+cpu",
+ "params": 2787717,
+ "steps": 600,
+ "epochs": 6,
+ "train_rows": 407451,
+ "val_rows": 18871,
+ "elapsed_sec": 54.73,
+ "best_val": {
+  "key": 1.0600263781454307,
+  "metrics": {
+   "n": 18871,
+   "wdl_logloss": 1.0600263781454307,
+   "wdl_brier": 0.6406464856946091,
+   "wdl_accuracy": 0.4302368713899634,
+   "policy_ce": 3.03615601562707,
+   "policy_top1": 0.15579460547930687,
+   "policy_top3": 0.32314132796354195
+  },
+  "epoch": 0,
+  "step": 100
+ },
+ "final_val": {
+  "n": 18871,
+  "wdl_logloss": 1.0600263781454307,
+  "wdl_brier": 0.6406464856946091,
+  "wdl_accuracy": 0.4302368713899634,
+  "policy_ce": 3.03615601562707,
+  "policy_top1": 0.15579460547930687,
+  "policy_top3": 0.32314132796354195
+ },
+ "data_manifest": {
+  "revision": "nova-union-v3",
+  "v4_dir": "artifacts/phase5/data_gm_v4",
+  "gm_dir": "artifacts/phase6/gm_broadcast_v3",
+  "v4_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+  "gm_manifest_sha256": "9149b4376bde17ee431f839da8e195688ef61c96296505031eb5d15dd73ad4f2",
+  "counts": {
+   "v4_train_source": 169057,
+   "v4_train_dropped_blocked_cluster": 320,
+   "v4_train_kept": 168737,
+   "gm_train_source": 242393,
+   "gm_train_dropped_blocked_cluster": 307,
+   "gm_train_dropped_duplicate_fen": 3372,
+   "gm_train_kept": 238714,
+   "union_train": 407451,
+   "v4_val": 7117,
+   "gm_val": 11754,
+   "union_val": 18871,
+   "domain_id_legend": {
+    "0": "phase5_v4",
+    "1": "gm_broadcast"
+   }
+  },
+  "leakage_check_vs_eval": {
+   "v4_val_fen": 0,
+   "v4_val_cluster": 0,
+   "v4_test_fen": 0,
+   "v4_test_cluster": 0,
+   "gm_val_fen": 0,
+   "gm_val_cluster": 0,
+   "gm_test_fen": 0,
+   "gm_test_cluster": 0
+  },
+  "clean": true,
+  "elapsed_sec": 12.134020805358887,
+  "outputs_sha256": {
+   "train.npz": "a0079c2be645220652792e1b18fa7d1a689fd1c62d5a066c29906947a04fb504",
+   "val.npz": "b01f82cf59e73686b33e9d8ec7211514f4ff88712517c4014da62981f4840649"
+  }
+ },
+ "checkpoint_sha256": "6b2c8040027bd9d40b8ee8608fd8d5d27ff83beb2137f8cd2bcdccfd360ae0ca",
+ "export_sha256": "1dec8c18a63f888168b0cf74bb0701d6a15978cefbaf92f79d1bbdc4cf34da45",
+ "export_path": "artifacts/phase7/models/union_h64_selwdl_domain/model_export.npz",
+ "metrics_jsonl": "artifacts/phase7/models/union_h64_selwdl_domain/metrics.jsonl"
+}

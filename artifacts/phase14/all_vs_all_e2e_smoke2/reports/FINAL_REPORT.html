@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaZero Phase 14 — All-vs-All Tournament Report</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px;
+  background: #0f1115; color: #e6e8ec; }
+h1, h2 { margin: 0.6em 0 0.3em; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.1rem; color: #9ecbff; }
+p, li { line-height: 1.5; }
+code { color: #ffd479; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.card { background: #1a1e26; border: 1px solid #2b323d; border-radius: 8px; padding: 10px 14px;
+  min-width: 180px; }
+.card .k { font-size: 0.75rem; color: #9aa4b2; text-transform: uppercase; letter-spacing: .04em; }
+.card .v { font-size: 1.05rem; margin-top: 2px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 8px 0 16px; }
+th, td { border: 1px solid #2b323d; padding: 4px 6px; text-align: right; white-space: nowrap; }
+th { background: #1a1e26; }
+td:first-child, th:first-child { text-align: left; }
+.ok { color: #6ee7a8; } .bad { color: #ff8080; }
+.note { color: #9aa4b2; font-size: 0.85rem; }
+</style>
+</head>
+<body><div class="wrap">
+<h1>NovaZero Phase 14 — All-vs-All Tournament</h1>
+<p>Status: <strong>TOURNAMENT_COMPLETE_WITH_LIMITATIONS</strong> · generated 2026-12-21T03:29:07Z ·
+games 4 · models 2 ·
+pairings 1 (extended 0)</p>
+<div class="cards">
+<div class="card"><div class="k">Observed strongest</div><div class="v"><code>clean_exp_hyb_h128_sf12</code></div></div>
+<div class="card"><div class="k">Statistically established best</div><div class="v">no</div></div>
+<div class="card"><div class="k">Strongest CLEAN</div><div class="v"><code>clean_exp_hyb_h128_sf12</code></div></div>
+<div class="card"><div class="k">Weakest valid</div><div class="v"><code>exp_hyb_h128_sf12</code></div></div>
+</div>
+<p class="note">Not significantly beaten by the leader: clean_exp_hyb_h128_sf12.
+Observed rank is ordered by Bradley-Terry Elo and is not a claim of statistical superiority
+without a significant paired-opening test after Holm-Bonferroni correction (alpha 0.05).</p>
+<h2>Final ranking</h2>
+<div class="scroll"><table>
+<tr><th>Rank</th><th>Model</th><th>Eligibility</th><th>Arch</th><th>Score %</th><th>Elo</th>
+<th>Elo 95% CI</th><th>W-D-L</th><th>Games</th><th>White %</th><th>Black %</th>
+<th>Avg ms/move</th><th>Avg nodes/move</th><th>Significantly beats</th></tr>
+<tr><td>1</td><td><code>clean_exp_hyb_h128_sf12</code></td><td>CLEAN</td><td>hybrid</td><td>50.0</td><td>0.0</td><td>[-95.4, 95.4]</td><td>1-2-1</td><td>4</td><td>75.0</td><td>25.0</td><td>802.9</td><td>867650</td><td>none</td></tr><tr><td>2</td><td><code>exp_hyb_h128_sf12</code></td><td>SUPERSEDED_PRE_FIX</td><td>hybrid</td><td>50.0</td><td>0.0</td><td>[-95.4, 95.4]</td><td>1-2-1</td><td>4</td><td>75.0</td><td>25.0</td><td>794.9</td><td>841146</td><td>none</td></tr>
+</table></div>
+<h2>Pairwise score matrix (% from row model's perspective)</h2>
+<div class="scroll"><table>
+<tr><th>Model</th><th>exp_hyb_h128_sf12</th><th>clean_exp_hyb_h128_sf12</th></tr>
+<tr><th>exp_hyb_h128_sf12</th><td>—</td><td>50.0</td></tr><tr><th>clean_exp_hyb_h128_sf12</th><td>50.0</td><td>—</td></tr>
+</table></div>
+<h2>Pairwise comparisons</h2>
+<div class="scroll"><table>
+<tr><th>Model A</th><th>Model B</th><th>Games</th><th>W-D-L (A)</th><th>Score % A</th>
+<th>Elo diff</th><th>Elo diff 95% CI</th><th>p</th><th>p_holm</th><th>Significant</th><th>Stronger</th></tr>
+<tr><td><code>exp_hyb_h128_sf12</code></td><td><code>clean_exp_hyb_h128_sf12</code></td><td>4</td><td>1-2-1</td><td>50.0</td><td>0.0</td><td>[-190.8, 190.8]</td><td>1.0000</td><td>1.0000</td><td>no</td><td>—</td></tr>
+</table></div>
+<h2>Protocol audit</h2>
+<div class="scroll"><table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>tournament_completed</td><td class="ok">PASS</td></tr><tr><td>config_hash</td><td class="ok">PASS</td></tr><tr><td>openings_bank</td><td class="bad">FAIL</td></tr><tr><td>model_integrity</td><td class="ok">PASS</td></tr><tr><td>engine_binary</td><td class="ok">PASS</td></tr><tr><td>pairing_coverage</td><td class="ok">PASS</td></tr><tr><td>games_protocol</td><td class="ok">PASS</td></tr><tr><td>model_identity_per_game</td><td class="ok">PASS</td></tr><tr><td>pgn_collection</td><td class="ok">PASS</td></tr><tr><td>duplicate_games</td><td class="ok">PASS</td></tr><tr><td>search_fairness_config</td><td class="ok">PASS</td></tr><tr><td>adaptive_extensions</td><td class="ok">PASS</td></tr><tr><td>csv_consistency</td><td class="ok">PASS</td></tr><tr><td>preservation</td><td class="bad">FAIL</td></tr>
+</table></div>
+<p class="note">Preservation: release digest 8ca6685ddb2fbf89f42b83e3c6cb1a14bbc676a9089c8b80030aeaf47614a9da ·
+backup digest f735dcdeff4936449d46e6db3986760143ca724f7fa23402b0693af360847944 ·
+artifacts/phase14 digest 26f03d62383d5e5d5607c3855e00636c7946f275edec6fac9db68578449c120b ·
+stable model bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4</p>
+<h2>Files</h2>
+<ul>
+<li><code>artifacts/phase14/all_vs_all/RANKING.csv</code>, <code>PAIRWISE_MATRIX.csv</code>, <code>PAIRWISE_COMPARISONS.csv</code></li>
+<li><code>artifacts/phase14/all_vs_all/STATISTICS.json</code>, <code>PROTOCOL_AUDIT.json</code>, <code>FINAL_REPORT.md</code></li>
+<li><code>artifacts/phase14/all_vs_all/pgn/</code>, <code>games/</code>, <code>events/</code></li>
+</ul>
+<p class="note">Live local arena: run <code>npm start</code> in the repository root and open port 3000
+(or the ML AI Code preview). The arena reads this data directory and streams events over SSE at <code>/api/events</code>.</p>
+</div></body></html>

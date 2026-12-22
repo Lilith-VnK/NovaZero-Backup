@@ -1,0 +1,238 @@
+{
+ "phase": 13,
+ "completion_experiments": [
+  {
+   "id": "E13C-dense-matched",
+   "description": "Matched dense kb1_h256_e12 vs exp_hyb_h128 (same expanded dataset, 12 epochs, corrected runner)",
+   "outcome": {
+    "hyb_h128_vs_kb1_h256_e12_movetime100.json": {
+     "wins": 71,
+     "draws": 13,
+     "losses": 12,
+     "score": 0.8073,
+     "elo": 210.5,
+     "elo_ci95": [
+      135.8,
+      291.6
+     ]
+    },
+    "hyb_h128_vs_kb1_h256_e12_nodes12000.json": {
+     "wins": 59,
+     "draws": 14,
+     "losses": 23,
+     "score": 0.6875,
+     "elo": 118.0,
+     "elo_ci95": [
+      50.6,
+      188.5
+     ]
+    },
+    "hyb_h128_vs_kb1_h256_e12_nodes6000.json": {
+     "wins": 62,
+     "draws": 13,
+     "losses": 21,
+     "score": 0.7135,
+     "elo": 137.4,
+     "elo_ci95": [
+      68.6,
+      209.9
+     ]
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-anchors-sf",
+   "description": "Independent Stockfish UCI_Elo anchors (1320/1600/2000, 200 games each, 100 ms)",
+   "outcome": {
+    "exp_hyb_h128_vs_sf1320.json": {
+     "wins": 193,
+     "draws": 4,
+     "losses": 3,
+     "score": 0.975,
+     "elo": 579.7,
+     "elo_ci95": [
+      462.3,
+      728.2
+     ]
+    },
+    "exp_hyb_h128_vs_sf1600.json": {
+     "wins": 154,
+     "draws": 24,
+     "losses": 22,
+     "score": 0.83,
+     "elo": 235.1,
+     "elo_ci95": [
+      180.4,
+      293.3
+     ]
+    },
+    "exp_hyb_h128_vs_sf2000.json": {
+     "wins": 94,
+     "draws": 41,
+     "losses": 65,
+     "score": 0.5725,
+     "elo": 42.0,
+     "elo_ci95": [
+      -2.0,
+      86.5
+     ]
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-maia",
+   "description": "Frozen Maia progress benchmark, phase13_candidate, 100 games per level",
+   "outcome": {
+    "1100": {
+     "games": 100,
+     "wins": 98,
+     "draws": 2,
+     "losses": 0,
+     "score_pct": 99.0,
+     "white_score_pct": 99.0,
+     "black_score_pct": 99.0,
+     "forfeits": 0,
+     "illegal_moves": 0,
+     "summary_ok": true,
+     "ok": true
+    },
+    "1300": {
+     "games": 100,
+     "wins": 96,
+     "draws": 4,
+     "losses": 0,
+     "score_pct": 98.0,
+     "white_score_pct": 98.0,
+     "black_score_pct": 98.0,
+     "forfeits": 0,
+     "illegal_moves": 0,
+     "summary_ok": true,
+     "ok": true
+    },
+    "1500": {
+     "games": 100,
+     "wins": 89,
+     "draws": 10,
+     "losses": 1,
+     "score_pct": 94.0,
+     "white_score_pct": 96.0,
+     "black_score_pct": 92.0,
+     "forfeits": 0,
+     "illegal_moves": 0,
+     "summary_ok": true,
+     "ok": true
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-endgame-weighting",
+   "description": "Endgame-weighted retrain exp_hyb_h128_ew3 vs exp_hyb_h128",
+   "outcome": {
+    "hyb_h128_ew3_vs_hyb_h128_nodes6000.json": {
+     "wins": 31,
+     "draws": 19,
+     "losses": 46,
+     "score": 0.4219,
+     "elo": -45.6,
+     "elo_ci95": [
+      -110.3,
+      18.1
+     ]
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-policy-ordering",
+   "description": "Policy move ordering (engine keeps all legal moves) vs eval-only",
+   "outcome": {
+    "policy_order_vs_evalonly_nodes6000.json": {
+     "wins": 42,
+     "draws": 19,
+     "losses": 35,
+     "score": 0.5365,
+     "elo": 21.2,
+     "elo_ci95": [
+      -42.4,
+      85.2
+     ]
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-policy-search-restriction",
+   "description": "Root search restricted to policy top-k moves (k=4,8,16,32) vs eval-only",
+   "outcome": {
+    "policy_search_k16_vs_evalonly_nodes6000.json": {
+     "wins": 12,
+     "draws": 24,
+     "losses": 60,
+     "score": 0.25,
+     "elo": -147.2,
+     "elo_ci95": [
+      -217.0,
+      -80.9
+     ]
+    },
+    "policy_search_k32_vs_evalonly_nodes6000.json": {
+     "wins": 33,
+     "draws": 27,
+     "losses": 36,
+     "score": 0.4844,
+     "elo": -8.5,
+     "elo_ci95": [
+      -70.1,
+      53.0
+     ]
+    },
+    "policy_search_k4_vs_evalonly_nodes6000.json": {
+     "wins": 0,
+     "draws": 0,
+     "losses": 96,
+     "score": 0.0,
+     "elo": "unbounded_below",
+     "elo_ci95": [
+      null,
+      -677.8
+     ]
+    },
+    "policy_search_k8_vs_evalonly_nodes6000.json": {
+     "wins": 1,
+     "draws": 8,
+     "losses": 87,
+     "score": 0.0521,
+     "elo": -409.4,
+     "elo_ci95": [
+      -540.9,
+      -300.5
+     ]
+    }
+   },
+   "status": "completed"
+  },
+  {
+   "id": "E13C-analysis",
+   "description": "Paired endgame, expanded tactical, model resource/search quality, policy quality analyses",
+   "artifacts": [
+    "artifacts/phase13/completion/analysis/endgame_paired.json",
+    "artifacts/phase13/completion/analysis/tactical_results.json",
+    "artifacts/phase13/completion/analysis/model_comparison.json",
+    "artifacts/phase13/completion/analysis/search_quality.json",
+    "artifacts/phase13/completion/analysis/tactical_frozen_set.json",
+    "artifacts/phase13/completion/analysis/run_search.json",
+    "artifacts/phase13/completion/policy/policy_results.json"
+   ],
+   "status": "completed"
+  },
+  {
+   "id": "E13C-verification",
+   "description": "Hash, dataset, PGN, Maia, engine, baseline preservation verification",
+   "artifact": "artifacts/phase13/completion/verification.json",
+   "status": "completed"
+  }
+ ]
+}

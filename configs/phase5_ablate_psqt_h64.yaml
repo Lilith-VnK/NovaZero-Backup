@@ -1,0 +1,29 @@
+# Phase 5 ablation: HalfKP + shared PSQT features, hidden=64.
+seed: 202502
+device: auto
+num_threads: 12
+data:
+  prepared: true
+  out_dir: artifacts/phase5/data_gm_v3
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  sparse_grad: false
+  init_scale: 0.05
+  bias_init: 0.25
+train:
+  batch_size: 512
+  epochs: 8
+  lr: 0.002
+  weight_decay: 0.0001
+  wdl_weight: 1.0
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.05
+  grad_clip: 1.0
+  amp: true
+  max_steps: 0
+  log_every: 100
+  checkpoint_every: 0
+  out_dir: artifacts/phase5/ablations/psqt_h64

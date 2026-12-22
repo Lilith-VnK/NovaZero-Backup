@@ -1,0 +1,28 @@
+# Phase 5 architecture ablation: hidden=128, H2=64, joint WDL+policy, same split/seed.
+data:
+  out_dir: artifacts/phase5/data_gm_v2
+  prepared: true
+device: auto
+model:
+  H: 128
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+num_threads: 4
+seed: 202502
+train:
+  amp: true
+  batch_size: 512
+  checkpoint_every: 0
+  epochs: 8
+  grad_clip: 1.0
+  log_every: 100
+  lr: 0.002
+  max_steps: 0
+  out_dir: artifacts/phase5/ablations/h128
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.05
+  wdl_weight: 1.0
+  weight_decay: 0.0001

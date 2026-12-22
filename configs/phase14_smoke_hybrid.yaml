@@ -1,0 +1,26 @@
+# Smoke config for the Phase 14 trainer (pipeline check only, not a candidate).
+model:
+  name: smoke_hybrid
+  arch: hybrid
+  hidden: 64
+  hidden2: 16
+  scale: 100.0
+data:
+  train: artifacts/phase13/datasets/expanded_sf10/train.npz
+  train_cp_key: cp
+  train_wdl_key: null
+  val: artifacts/phase12/datasets/nnue_sf10/val.npz
+  val_cp_key: cp
+  val_wdl_key: null
+  clip_cp: 1500
+  test: []
+train:
+  epochs: 1
+  batch: 4096
+  lr: 0.002
+  weight_decay: 0.00001
+  huber_beta: 2.0
+  wdl_weight: 0.0
+  seed: 14
+  threads: 2
+out_dir: artifacts/phase14/models/smoke_hybrid

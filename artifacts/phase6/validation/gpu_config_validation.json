@@ -1,0 +1,201 @@
+{
+ "config": {
+  "path": "configs/phase5_train_gpu.yaml",
+  "sha256": "c89dd755933329b4cf87ad1d46453822bd75436b5aa23058527c1484724e8329",
+  "contents": {
+   "seed": 202503,
+   "device": "auto",
+   "data": {
+    "out_dir": "artifacts/phase5/data_gm_v4",
+    "prepared": true
+   },
+   "model": {
+    "features": 41601,
+    "H": 128,
+    "H2": 128,
+    "bias_init": 0.25,
+    "init_scale": 0.05,
+    "sparse_grad": false
+   },
+   "train": {
+    "amp": true,
+    "batch_size": 8192,
+    "checkpoint_every": 500,
+    "epochs": 60,
+    "grad_clip": 1.0,
+    "log_every": 20,
+    "lr": 0.0015,
+    "max_steps": 0,
+    "out_dir": "artifacts/phase5/models_gpu/h128",
+    "policy_weight": 1.0,
+    "train_policy": true,
+    "warmup_frac": 0.03,
+    "wdl_weight": 1.0,
+    "weight_decay": 0.0001
+   }
+  }
+ },
+ "data_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+ "dataset_validation": {
+  "checks": {
+   "train": {
+    "rows": 169057,
+    "feature_max": 41600,
+    "feat_len_max": 60,
+    "policy_index_max": 1857,
+    "pol_len_max": 68,
+    "unique_games": 4184,
+    "sha256": "a172580891d24c0671e8a99392d94751d826360e3c6e345ab4b8111c263fac89",
+    "matches_manifest_sha": true
+   },
+   "val": {
+    "rows": 7117,
+    "feature_max": 41600,
+    "feat_len_max": 60,
+    "policy_index_max": 1812,
+    "pol_len_max": 63,
+    "unique_games": 175,
+    "sha256": "bb87193f873235bc5b37f00b7d7cbbc5912eee5cb317b43eece53c4ab88f37d6",
+    "matches_manifest_sha": true
+   },
+   "test": {
+    "rows": 7064,
+    "feature_max": 41600,
+    "feat_len_max": 60,
+    "policy_index_max": 1830,
+    "pol_len_max": 63,
+    "unique_games": 176,
+    "sha256": "950ae4aff465ead401082dc992686349b5b6e31c717ab095319ea189f2cd32e3",
+    "matches_manifest_sha": true
+   },
+   "train_val": {
+    "fen_overlap": 0,
+    "game_hash_overlap": 0
+   },
+   "train_test": {
+    "fen_overlap": 0,
+    "game_hash_overlap": 0
+   },
+   "val_test": {
+    "fen_overlap": 0,
+    "game_hash_overlap": 0
+   },
+   "manifest_leakage_check": {
+    "shared_players": 0,
+    "shared_position_clusters": 0,
+    "player_overlap_verified": true,
+    "cluster_overlap_verified": true,
+    "split_unit": "player-disjoint games; cluster = piece placement + side to move; exact EPD dedup",
+    "assignment": "md5(seed:player) + tier-priority first-game cluster ownership",
+    "players_per_split": {
+     "train": 2068,
+     "val": 176,
+     "test": 168
+    },
+    "games_per_split": {
+     "train": 4562,
+     "val": 192,
+     "test": 189
+    },
+    "dates_per_split": {
+     "train": {
+      "2024-02-01": 1226,
+      "2024-01-01": 3336
+     },
+     "val": {
+      "2024-01-01": 140,
+      "2024-02-01": 52
+     },
+     "test": {
+      "2024-01-01": 146,
+      "2024-02-01": 43
+     }
+    }
+   }
+  },
+  "all_passed": true
+ },
+ "model_init": {
+  "params": 5581765,
+  "same_seed_identical": true,
+  "different_seed_differs": true
+ },
+ "runs": {
+  "smoke": {
+   "config": "configs/phase6_gpu_smoke.yaml",
+   "device": "cpu",
+   "steps": 12,
+   "elapsed_sec": 2.61,
+   "final_val": {
+    "n": 7117,
+    "wdl_logloss": 0.9412662001729464,
+    "wdl_brier": 0.5771123305354642,
+    "wdl_accuracy": 0.4826471828017423,
+    "policy_ce": 3.3122054841455757,
+    "policy_top1": 0.11240691302515105,
+    "policy_top3": 0.2479977518617395
+   },
+   "export_path": "artifacts/phase6/gpu_smoke/model_export.npz",
+   "checkpoint_exists": true
+  },
+  "full_phase5_gpu_config_on_cpu": {
+   "config": "configs/phase5_train_gpu.yaml",
+   "device": "cpu",
+   "amp_active": false,
+   "steps": 1260,
+   "epochs": 60,
+   "elapsed_sec": 226.08,
+   "params": 5581765,
+   "best_val": {
+    "key": 3.903030972241585,
+    "metrics": {
+     "n": 7117,
+     "wdl_logloss": 0.9928846532112262,
+     "wdl_brier": 0.5948895894863037,
+     "wdl_accuracy": 0.5242377406210482,
+     "policy_ce": 2.9101463190303587,
+     "policy_top1": 0.20935787550934382,
+     "policy_top3": 0.38288604749192073
+    },
+    "epoch": 6,
+    "step": 147
+   },
+   "final_val": {
+    "n": 7117,
+    "wdl_logloss": 0.9928846532112262,
+    "wdl_brier": 0.5948895894863037,
+    "wdl_accuracy": 0.5242377406210482,
+    "policy_ce": 2.9101463190303587,
+    "policy_top1": 0.20935787550934382,
+    "policy_top3": 0.38288604749192073
+   },
+   "export_path": "artifacts/phase5/models_gpu/h128/model_export.npz",
+   "export_sha256": "581deff7538ba5a9f19a65680c7b2916154290fc44a17cfe9cc2ccf0baaec6f0",
+   "val_curve": {
+    "epoch0": 0.9354380802842226,
+    "epoch3": 0.9185175046804197,
+    "best_epoch": 6,
+    "final_epoch": 1.7682402325225912
+   },
+   "overfitting_note": "Validation WDL logloss lowest at epoch 3 (0.9185); combined WDL+policy selection chose epoch 6; final epoch 59 reached 1.7682."
+  },
+  "resource": {
+   "cpu_threads": 16,
+   "torch": "2.16.0+cpu",
+   "cuda_available": false,
+   "params_bytes_fp32": 22327060,
+   "observed_rss_mb_approx": 1700,
+   "gpu_estimate": "1x A100 80GB (or RTX 4090 24GB with batch_size 4096); weights+Adam+grag ~120MB, batch 8192 activations well under 4GB; ~1260 steps at ~0.01-0.05s/step -> minutes on GPU"
+  }
+ },
+ "checkpoint_recovery": {
+  "test": "tests/test_phase6.py::test_train_checkpoint_resume_and_seed_reproducibility",
+  "status": "passed",
+  "evidence": "resumed export arrays match uninterrupted run (atol=1e-6); two same-seed runs identical; smoke checkpoint exists"
+ },
+ "sealed_test_policy": {
+  "sealed_path": "artifacts/phase4/sealed/sealed_test.npz",
+  "used_for_training_or_tuning": false,
+  "note": "Training read train.npz/val.npz only; frozen test.npz used only for final reporting; sealed set untouched in Phase 6."
+ }
+}

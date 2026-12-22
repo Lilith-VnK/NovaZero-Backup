@@ -1,0 +1,42 @@
+# Phase 6 neural comparison. Temperature is fitted on each domain's val split; test is reported once.
+# Sealed test set (artifacts/phase4/sealed) is intentionally absent.
+domains:
+  gm_v2:
+    val: artifacts/phase6/gm_broadcast_v2/val.npz
+    test: artifacts/phase6/gm_broadcast_v2/test.npz
+  gm_v3:
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+    test: artifacts/phase6/gm_broadcast_v3/test.npz
+  v4:
+    val: artifacts/phase5/data_gm_v4/val.npz
+    test: artifacts/phase5/data_gm_v4/test.npz
+models:
+  - name: p5_h32_release
+    export: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+  - name: p5_h64_raw
+    export: artifacts/phase5/models/h64/model_export.npz
+  - name: p5_h128_best
+    export: artifacts/phase5/models_gpu/h128/model_export.npz
+  - name: gm_v2_h32
+    export: artifacts/phase6/models/gm_h32/model_export.npz
+  - name: gm_v2_h64
+    export: artifacts/phase6/models/gm_h64/model_export.npz
+  - name: gm_v2_h64_wdl_only
+    export: artifacts/phase6/models/gm_h64_wdl_only/model_export.npz
+  - name: gm_v2_h64_pol05
+    export: artifacts/phase6/models/gm_h64_pol05/model_export.npz
+  - name: gm_v2_h64_seed2
+    export: artifacts/phase6/models/gm_h64_seed2/model_export.npz
+  - name: gm_v2_h128
+    export: artifacts/phase6/models/gm_h128/model_export.npz
+  - name: gm_v3_h64
+    export: artifacts/phase6/models/gmv3_h64/model_export.npz
+  - name: gm_v3_h128
+    export: artifacts/phase6/models/gmv3_h128/model_export.npz
+  - name: union_h64
+    export: artifacts/phase6/models/union_h64/model_export.npz
+  - name: union_wdl_only_h64
+    export: artifacts/phase6/models/union_wdl_only_h64/model_export.npz
+  - name: union_h128
+    export: artifacts/phase6/models/union_h128/model_export.npz
+output: artifacts/phase6/neural_eval.json

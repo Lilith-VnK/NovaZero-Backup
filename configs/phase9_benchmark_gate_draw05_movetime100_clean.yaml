@@ -1,0 +1,17 @@
+# Phase 9 candidate gate_draw05 vs Phase 5 release at 100 ms/move, 96 matched games.
+# Clean rerun after fixing the gauntlet movetime_ms mode alias so overruns are counted.
+engine:
+  name: NovaZero-Phase9-gate-draw05
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase9-gate-draw05', '--model', 'artifacts/phase9/models/gate_draw05/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: movetime
+  movetime_ms: 100
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase5', '--model', 'release/NovaZero2_GMStyle/weights/nnue_primary.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase9/benchmarks/p9_gate_draw05_movetime100_clean.json
+pgn: artifacts/phase9/benchmarks/p9_gate_draw05_movetime100_clean.pgn

@@ -1,0 +1,88 @@
+# Phase 7 diagnosis: preservation registry + WDL regression root-cause metrics.
+# Read-only over Phase 5/6 artifacts. Sealed test sets are never read.
+out_dir: artifacts/phase7
+registry_groups:
+  - name: phase5_release
+    paths:
+      - release/NovaZero2_GMStyle
+      - release/NovaZero1_GMStyle
+  - name: phase5_data
+    paths:
+      - artifacts/phase5/data_gm_v4
+      - artifacts/phase5/models_calibrated
+      - artifacts/phase5/eval
+  - name: phase6_data
+    paths:
+      - artifacts/phase6/gm_broadcast_v2
+      - artifacts/phase6/gm_broadcast_v3
+      - artifacts/phase6/union_v3
+  - name: phase6_models
+    paths:
+      - artifacts/phase6/models
+      - artifacts/phase6/models_calibrated
+      - artifacts/phase6/style_gm
+      - artifacts/phase6/style_gm_v3
+  - name: phase6_reports
+    paths:
+      - artifacts/phase6/results_summary.json
+      - artifacts/phase6/promotion_decision.json
+      - artifacts/phase6/neural_eval.json
+      - artifacts/phase6/style_eval.json
+      - artifacts/phase6/search_ablation.json
+      - artifacts/phase6/benchmark_analysis
+eval60: evals/phase5_engine_eval.jsonl
+calibration_val_v4: artifacts/phase5/data_gm_v4/val.npz
+datasets:
+  v4:
+    train: artifacts/phase5/data_gm_v4/train.npz
+    val: artifacts/phase5/data_gm_v4/val.npz
+    test: artifacts/phase5/data_gm_v4/test.npz
+  gm_v2:
+    train: artifacts/phase6/gm_broadcast_v2/train.npz
+    val: artifacts/phase6/gm_broadcast_v2/val.npz
+    test: artifacts/phase6/gm_broadcast_v2/test.npz
+  gm_v3:
+    train: artifacts/phase6/gm_broadcast_v3/train.npz
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+    test: artifacts/phase6/gm_broadcast_v3/test.npz
+  union_v3:
+    train: artifacts/phase6/union_v3/train.npz
+    val: artifacts/phase6/union_v3/val.npz
+eval_sets:
+  - name: eval60
+    kind: jsonl
+  - name: v4_test
+    kind: npz
+    eval: artifacts/phase5/data_gm_v4/test.npz
+    val: artifacts/phase5/data_gm_v4/val.npz
+  - name: gm_v3_test
+    kind: npz
+    eval: artifacts/phase6/gm_broadcast_v3/test.npz
+    val: artifacts/phase6/gm_broadcast_v3/val.npz
+  - name: gm_v2_test
+    kind: npz
+    eval: artifacts/phase6/gm_broadcast_v2/test.npz
+    val: artifacts/phase6/gm_broadcast_v2/val.npz
+models:
+  - {name: p5_h32_release, export: release/NovaZero2_GMStyle/weights/nnue_primary.npz, group: phase5}
+  - {name: p5_h32_raw, export: artifacts/phase5/models/h32/model_export.npz, group: phase5}
+  - {name: p5_h64_raw, export: artifacts/phase5/models/h64/model_export.npz, group: phase5}
+  - {name: p5_wdl_only_h64, export: artifacts/phase5/models_calibrated/wdl_only_h64/model_export.npz, group: phase5}
+  - {name: union_h64_raw, export: artifacts/phase6/models/union_h64/model_export.npz, group: phase6_union}
+  - {name: union_h64_cal, export: artifacts/phase6/models_calibrated/union_h64/model_export.npz, group: phase6_union}
+  - {name: union_h128_raw, export: artifacts/phase6/models/union_h128/model_export.npz, group: phase6_union}
+  - {name: union_h128_cal, export: artifacts/phase6/models_calibrated/union_h128/model_export.npz, group: phase6_union}
+  - {name: union_wdl_only_h64, export: artifacts/phase6/models/union_wdl_only_h64/model_export.npz, group: phase6_union}
+  - {name: gm_v2_h64, export: artifacts/phase6/models/gm_h64/model_export.npz, group: phase6_gm}
+  - {name: gm_v2_h64_wdl_only, export: artifacts/phase6/models/gm_h64_wdl_only/model_export.npz, group: phase6_gm}
+  - {name: gm_v3_h64, export: artifacts/phase6/models/gmv3_h64/model_export.npz, group: phase6_gm}
+  - {name: gm_v3_h128, export: artifacts/phase6/models/gmv3_h128/model_export.npz, group: phase6_gm}
+curve_models:
+  - {name: p5_h32, dir: artifacts/phase5/models/h32}
+  - {name: p5_h64, dir: artifacts/phase5/models/h64}
+  - {name: p5_wdl_only_h64, dir: artifacts/phase5/models/wdl_only_h64}
+  - {name: union_h64, dir: artifacts/phase6/models/union_h64}
+  - {name: union_h128, dir: artifacts/phase6/models/union_h128}
+  - {name: union_wdl_only_h64, dir: artifacts/phase6/models/union_wdl_only_h64}
+  - {name: gm_v3_h64, dir: artifacts/phase6/models/gmv3_h64}
+  - {name: gm_v3_h128, dir: artifacts/phase6/models/gmv3_h128}

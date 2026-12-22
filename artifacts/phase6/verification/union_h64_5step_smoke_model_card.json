@@ -1,0 +1,70 @@
+{
+ "name": "NovaZero NNUE-style evaluator (Phase 1)",
+ "architecture": {
+  "type": "half-king sparse EmbeddingBag + MLP",
+  "features": 41600,
+  "hidden": 64,
+  "hidden2": 64,
+  "heads": {
+   "wdl": 3,
+   "policy": 1858
+  }
+ },
+ "data": {
+  "dataset": "nova-union-v3",
+  "revision": "nova-union-v3",
+  "data_manifest_sha256": "572dd04388938f22b40ce3ddcb6196fec101ebfb08efdb613d0ded0aa160343a",
+  "source_sha256": {},
+  "splits": {},
+  "counts": {
+   "v4_train_source": 169057,
+   "v4_train_dropped_blocked_cluster": 320,
+   "v4_train_kept": 168737,
+   "gm_train_source": 242393,
+   "gm_train_dropped_blocked_cluster": 307,
+   "gm_train_dropped_duplicate_fen": 3372,
+   "gm_train_kept": 238714,
+   "union_train": 407451,
+   "v4_val": 7117,
+   "gm_val": 11754,
+   "union_val": 18871,
+   "domain_id_legend": {
+    "0": "phase5_v4",
+    "1": "gm_broadcast"
+   }
+  },
+  "v4_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+  "gm_manifest_sha256": "9149b4376bde17ee431f839da8e195688ef61c96296505031eb5d15dd73ad4f2",
+  "v4_dir": "artifacts/phase5/data_gm_v4",
+  "gm_dir": "artifacts/phase6/gm_broadcast_v3"
+ },
+ "training": {
+  "seed": 202606,
+  "steps": 5,
+  "best_val": {
+   "key": 4.436067303933512,
+   "metrics": {
+    "n": 18871,
+    "wdl_logloss": 1.1080611916593044,
+    "wdl_brier": 0.6719152399923949,
+    "wdl_accuracy": 0.34852419055693923,
+    "policy_ce": 3.328006112274207,
+    "policy_top1": 0.06708706480843622,
+    "policy_top3": 0.17269885008743574
+   },
+   "epoch": 0,
+   "step": 5
+  },
+  "final_val": {
+   "n": 18871,
+   "wdl_logloss": 1.1080611916593044,
+   "wdl_brier": 0.6719152399923949,
+   "wdl_accuracy": 0.34852419055693923,
+   "policy_ce": 3.328006112274207,
+   "policy_top1": 0.06708706480843622,
+   "policy_top3": 0.17269885008743574
+  }
+ },
+ "weights_sha256": "bb565dfdf94ac6e24a80804f1dc010de53a4325fed0764873ce7b013a753ccae",
+ "usage": "numpy inference via novazero.model_eval.ModelEvaluator; not a human-move model"
+}

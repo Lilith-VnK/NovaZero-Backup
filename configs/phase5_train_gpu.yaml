@@ -1,0 +1,33 @@
+# Phase 5 full-scale GPU recipe (prepared, not run on this CPU-only workspace).
+# Hardware: 1x A100 80GB (or RTX 4090 24GB with batch_size 4096).
+# Data: prepared CC0 Lichess GM games built by configs/phase5_data_v4.yaml
+# (artifacts/phase5/data_gm_v4, revision nova-gm-cc0-v4, player-disjoint splits).
+# Run: python3 -m novazero.train --config configs/phase5_train_gpu.yaml
+# Export: python3 -m novazero.export --config ... (see configs/phase5_eval.yaml)
+seed: 202503
+device: auto
+data:
+  out_dir: artifacts/phase5/data_gm_v4
+  prepared: true
+model:
+  features: 41601
+  H: 128
+  H2: 128
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 8192
+  checkpoint_every: 500
+  epochs: 60
+  grad_clip: 1.0
+  log_every: 20
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase5/models_gpu/h128
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_weight: 1.0
+  weight_decay: 0.0001

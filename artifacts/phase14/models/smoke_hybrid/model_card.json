@@ -1,0 +1,108 @@
+{
+ "name": "smoke_hybrid",
+ "arch": "hybrid",
+ "in_size": 1728,
+ "hidden": 64,
+ "hidden2": 16,
+ "scale": 100.0,
+ "config": {
+  "model": {
+   "name": "smoke_hybrid",
+   "arch": "hybrid",
+   "hidden": 64,
+   "hidden2": 16,
+   "scale": 100.0
+  },
+  "data": {
+   "train": "artifacts/phase13/datasets/expanded_sf10/train.npz",
+   "train_cp_key": "cp",
+   "train_wdl_key": null,
+   "val": "artifacts/phase12/datasets/nnue_sf10/val.npz",
+   "val_cp_key": "cp",
+   "val_wdl_key": null,
+   "clip_cp": 1500,
+   "test": []
+  },
+  "train": {
+   "epochs": 1,
+   "batch": 4096,
+   "lr": 0.002,
+   "weight_decay": 1e-05,
+   "huber_beta": 2.0,
+   "wdl_weight": 0.0,
+   "seed": 14,
+   "threads": 2
+  },
+  "out_dir": "artifacts/phase14/models/smoke_hybrid"
+ },
+ "config_path": "configs/phase14_smoke_hybrid.yaml",
+ "best_epoch": 1,
+ "best_val": {
+  "n": 18871,
+  "mae_cp": 172.9,
+  "rmse_cp": 296.4,
+  "bias_cp": -16.42,
+  "pearson": 0.0512,
+  "sign_accuracy": 0.5442,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 76.18,
+    "pearson": 0.0932,
+    "sign_accuracy": 0.6412
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 198.88,
+    "pearson": 0.064,
+    "sign_accuracy": 0.5355
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 205.95,
+    "pearson": 0.0223,
+    "sign_accuracy": 0.4861
+   }
+  }
+ },
+ "val_metrics": {
+  "n": 18871,
+  "mae_cp": 172.9,
+  "rmse_cp": 296.4,
+  "bias_cp": -16.42,
+  "pearson": 0.0512,
+  "sign_accuracy": 0.5442,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 76.18,
+    "pearson": 0.0932,
+    "sign_accuracy": 0.6412
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 198.88,
+    "pearson": 0.064,
+    "sign_accuracy": 0.5355
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 205.95,
+    "pearson": 0.0223,
+    "sign_accuracy": 0.4861
+   }
+  }
+ },
+ "test_metrics": {},
+ "train_rows": 8000,
+ "train_source": "artifacts/phase13/datasets/expanded_sf10/train.npz",
+ "train_source_sha256": "2bac6c6e39d9fec9ad2215b028249eb9d4e5dd52a534c9e5f9e0f6c7d0949414",
+ "val_source": "artifacts/phase12/datasets/nnue_sf10/val.npz",
+ "val_source_sha256": "2ad5fb67ab3e4a7fd469651edfe98c0baf116561fbff383604a1ed56afd2af0f",
+ "nnue_sha256": "5204fa858ea87f987000b8a2fdee76bf45c0be1ad44abba4b8e67eda7edc4e9e",
+ "model_pt_sha256": "db20a37e0b812c8a0449a95c0e465e18a5f6efdb4ef8ced760d35e8a7ca704b9",
+ "seed": 14,
+ "epochs": 1,
+ "elapsed_s": 6.0,
+ "created_utc": "2026-12-19T21:46:29Z"
+}

@@ -1,0 +1,16 @@
+# Phase 7 candidate union_h64_draw05 vs Phase 5 release: movetime 1000 ms/move, 96 matched games.
+engine:
+  name: NovaZero-Phase7-draw05
+  command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase7-draw05', '--model', 'artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+time_control:
+  mode: movetime_ms
+  movetime_ms: 1000
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release
+    command: ['python3', '-m', 'novazero.uci', '--name', 'NovaZero-Phase5', '--model', 'release/NovaZero2_GMStyle/weights/nnue_primary.npz', '--second-model', 'release/NovaZero2_GMStyle/weights/nnue_secondary.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz']
+output: artifacts/phase9/benchmarks/p9_phase7_movetime1000.json
+pgn: artifacts/phase9/benchmarks/p9_phase7_movetime1000.pgn

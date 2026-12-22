@@ -1,0 +1,77 @@
+{
+ "audited_utc": "2026-12-17T19:48:09+00:00",
+ "components": [
+  {
+   "name": "NovaZero project code (Python + C++17 native engine)",
+   "version": "Phase 4 / NovaZero1_GMStyle",
+   "license": "Not declared in repository",
+   "use_in_release": "Bundled in release package (novazero/, native/)",
+   "status": "action_needed",
+   "notes": "No LICENSE file existed in the workspace. Copyright remains with the project authors; choose and add a license before public redistribution."
+  },
+  {
+   "name": "Lichess/standard-chess-games",
+   "version": "2024-01 shards 0-2 (Phase 3), 2024-02 shard 0 (Phase 4 sealed)",
+   "license": "CC0-1.0",
+   "source": "https://huggingface.co/datasets/Lichess/standard-chess-games",
+   "use_in_release": "Training data for style head (Phase 3); sealed evaluation (Phase 4)",
+   "status": "cleared",
+   "notes": "Dataset card declares license cc0-1.0; raw parquet is not bundled."
+  },
+  {
+   "name": "Maxlegrec/ChessFENS",
+   "version": "chessfens-00000.parquet (Phase 1/2 smoke training)",
+   "license": "No license declared (Hugging Face dataset card has no license field)",
+   "source": "https://huggingface.co/datasets/Maxlegrec/ChessFENS",
+   "use_in_release": "Training source of the Phase 1/2 NNUE checkpoints bundled as weights",
+   "status": "risk_flagged",
+   "notes": "License metadata is absent as of 2026-12-17. Raw data is not bundled, but the derived NNUE weights cannot be confirmed redistributable. Replace with a CC0-1.0 source (Lichess games + self-play) and retrain before public or commercial redistribution."
+  },
+  {
+   "name": "Stockfish 19 (external gauntlet opponent only)",
+   "version": "sf_19 linux-x86-64-universal",
+   "license": "GPL-3.0",
+   "source": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+   "use_in_release": "Not bundled; downloaded under tools/stockfish for evaluation only",
+   "status": "cleared_for_eval_only",
+   "notes": "Used as a separate process for testing; not linked with or shipped in the release."
+  },
+  {
+   "name": "python-chess",
+   "version": "1.999",
+   "license": "GPL-3.0+",
+   "use_in_release": "Development/test tooling only (gauntlet, tests); not imported by release UCI runtime",
+   "status": "cleared_for_tooling",
+   "notes": "Runtime UCI path imports numpy only; python-chess is not bundled."
+  },
+  {
+   "name": "numpy",
+   "version": "2.4.6",
+   "license": "BSD-3-Clause (with bundled 0BSD/MIT/Zlib/CC0 components)",
+   "use_in_release": "Runtime dependency (not bundled; user installs)",
+   "status": "cleared"
+  },
+  {
+   "name": "PyTorch / pyyaml / pyarrow / datasets",
+   "version": "2.16.0+cpu / 6.0.4 / 26.0.1 / 5.2.0",
+   "license": "Apache-2.0/BSD-style; MIT; Apache-2.0; Apache-2.0",
+   "use_in_release": "Training and evaluation tooling only (not bundled, not needed at runtime)",
+   "status": "cleared_for_tooling"
+  }
+ ],
+ "bundled_weights": {
+  "primary": {
+   "path": "artifacts/rl_smoke/promoted/model_export.npz",
+   "sha256": "3e24926285f3053346de9a02fed3def862744b778c7a171a76898b281b24f8c2"
+  },
+  "secondary": {
+   "path": "artifacts/smoke/model_export.npz",
+   "sha256": "76ccb89b7c24faeda0e7eda1af4ecb90a9bdcd27e7167612a469757557946e20"
+  },
+  "style": {
+   "path": "artifacts/phase3/style/style_net.npz",
+   "sha256": "f48876852cb538387ae73d455cf8dee632491b52e7b40348854203bd73c25140"
+  }
+ },
+ "conclusion": "Style head weights and evaluation data are CC0-based. The primary/secondary NNUE weights derive from a dataset with no declared license; they are flagged for replacement before public redistribution. External engines and tooling are not bundled."
+}

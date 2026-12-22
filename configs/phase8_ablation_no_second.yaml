@@ -1,0 +1,16 @@
+# Phase 7 candidate union_h64_draw05 vs Phase 5 release: movetime 100 ms/move, 64 matched games. Ablation: candidate without secondary ensemble model.
+engine:
+  name: NovaZero-Phase7-union_h64_draw05
+  command: ['python3', '-m', 'novazero.uci', '--model', 'artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz', '--style', 'release/NovaZero2_GMStyle/weights/style_head.npz', '--name', 'NovaZero-Phase7-union_h64_draw05']
+time_control:
+  mode: movetime
+  movetime_ms: 100
+games:
+  max_games_per_opponent: 64
+  max_plies: 120
+sprt: null  # fixed 96-game sample; post-hoc SPRT computed by phase6_benchmark_analysis
+opponents:
+  - name: phase5_release
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase5"]
+output: artifacts/phase8/ablations/p8_no_second.json
+pgn: artifacts/phase8/ablations/p8_no_second.pgn

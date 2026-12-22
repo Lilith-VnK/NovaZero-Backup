@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaZero — Phase 14 All-vs-All Arena</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">&#9822;</div>
+      <div class="brand-text">
+        <h1>NovaZero <span class="thin">Phase 14</span></h1>
+        <p class="subtitle">All-vs-All Model Tournament &middot; Live Local Arena</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <span id="status-pill" class="pill">Connecting&hellip;</span>
+      <span id="conn-pill" class="pill ghost">SSE: connecting</span>
+      <span id="seq-label" class="muted small"></span>
+    </div>
+  </header>
+
+  <section class="controls-bar" aria-label="Tournament controls">
+    <div class="controls">
+      <button id="btn-start" class="btn primary" type="button">Start tournament</button>
+      <button id="btn-pause" class="btn" type="button">Pause</button>
+      <button id="btn-resume" class="btn" type="button">Resume</button>
+      <button id="btn-stop" class="btn danger" type="button">Stop</button>
+      <span id="control-reason" class="muted small"></span>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="banner-slot"></section>
+  <section class="stats-grid" id="stats-grid" aria-label="Tournament summary"></section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Arena views">
+    <button data-tab="live" class="tab active" role="tab" type="button">Live arena</button>
+    <button data-tab="leaderboard" class="tab" role="tab" type="button">Leaderboard</button>
+    <button data-tab="compare" class="tab" role="tab" type="button">Compare</button>
+    <button data-tab="games" class="tab" role="tab" type="button">Games</button>
+    <button data-tab="models" class="tab" role="tab" type="button">Models</button>
+  </nav>
+
+  <main id="view" class="view"></main>
+
+  <footer class="foot">
+    Local arena served by <code>arena/server.js</code> &middot; events from the tournament runner via versioned SSE
+    (<code>/api/events</code>) &middot; state is server-authoritative and survives page refresh and reconnects.
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

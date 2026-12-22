@@ -1,0 +1,33 @@
+# Phase 6 GM-vs-GM dataset v2: larger selection and 15/15 player-disjoint
+# val/test fractions so each split has enough GM games for evaluation.
+revision: nova-gm-broadcast-v2
+out_dir: artifacts/phase6/gm_broadcast_v2
+workers: 8
+immutable: true
+dataset:
+  id: Lichess/tournament-chess-games
+  license: CC-BY-SA-4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  attribution: Lichess Broadcasts Dataset
+  revision: 03e83b60448d1e648f84186c08a2763bac628cdd
+  source_glob: /vercel/sandbox/data/broadcasts/*.parquet
+filters:
+  require_standard: true
+  min_plies: 20
+  max_plies: 200
+  allowed_results: ["1-0", "0-1", "1/2-1/2"]
+  excluded_terminations: ["Unplayed", "Unterminated", "Abandoned"]
+selection:
+  seed: 202601
+  max_games: 3200
+  max_positions: 210000
+  max_plies_per_game: 140
+  class_caps:
+    classical: 1000
+    rapid: 900
+    blitz: 900
+    bullet: 20
+    unspecified: 380
+splits:
+  val_frac: 0.15
+  test_frac: 0.15

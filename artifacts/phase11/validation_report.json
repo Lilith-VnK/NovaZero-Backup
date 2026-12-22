@@ -1,0 +1,70 @@
+{
+ "phase": 11,
+ "generated_utc": "2026-12-19T10:14:08Z",
+ "native_library": {
+  "path": "native/libnovazero.so",
+  "sha256": "bfa052712c626640d2654e1c123d5d5562cbde4d0249a054dbfc50b62e7a258c"
+ },
+ "python_native_parity": {
+  "models": [
+   {
+    "model": "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+    "max_abs_wdl_diff_vs_native": 3.939686860077174e-08
+   },
+   {
+    "model": "artifacts/phase9/models/gate_draw05/model_export.npz",
+    "max_abs_wdl_diff_vs_native": 1.2096450041632067e-07
+   },
+   {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+    "max_abs_wdl_diff_vs_native": 2.3129759607609657e-07
+   },
+   {
+    "model": "artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz",
+    "max_abs_wdl_diff_vs_native": 3.3494501588959835e-08
+   },
+   {
+    "model": "artifacts/phase10/models/shared_draw05/model_export.npz",
+    "max_abs_wdl_diff_vs_native": 8.760962405540695e-08
+   },
+   {
+    "model": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+    "max_abs_wdl_diff_vs_native": 5.017355353409414e-08
+   }
+  ],
+  "max_abs_diff": 2.3129759607609657e-07,
+  "ok": true
+ },
+ "search_determinism": {
+  "fen": "r1bqk2r/ppppbppp/2n2n2/4p1B1/2B1P3/3P1N2/PPP2PPP/RN1QK2R w KQkq - 3 6",
+  "node_limit": 2000,
+  "run1_best_move": 2138,
+  "run1_score": 26,
+  "run2_best_move": 2138,
+  "run2_score": 26,
+  "ok": true
+ },
+ "uci_smoke": {
+  "command": [
+   "/vercel/sandbox/.venv/bin/python3",
+   "-m",
+   "novazero.uci",
+   "--model",
+   "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+   "--second-model",
+   "release/NovaZero2_GMStyle/weights/nnue_secondary.npz",
+   "--style",
+   "release/NovaZero2_GMStyle/weights/style_head.npz"
+  ],
+  "exit_code": 0,
+  "readyok": true,
+  "bestmove_line": "bestmove g1f3",
+  "elapsed_s": 0.2542111873626709,
+  "ok": true,
+  "stderr_tail": ""
+ },
+ "runtime_profiling": {
+  "source": "artifacts/phase11/diagnostics.json",
+  "note": "search_diagnostics measures depth, nodes, elapsed and nps across 30 frozen positions at 6000 nodes, 12000 nodes and 100 ms."
+ }
+}

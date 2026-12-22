@@ -1,0 +1,27 @@
+# Phase 4 pre-registration: frozen before the sealed test set is opened.
+prereg_doc: docs/novazero/research/PHASE4_PREREGISTRATION.md
+prereg_sha256: 9773136c13c3627f4501868eb424fa28776a70050bb42419f635f4214394df7e
+sealed_dataset: artifacts/phase4/sealed/sealed_test.npz
+sealed_sha256: e158c866f3956879df9ca7cc5df7d80b4abe7692a558ea11b8d1998521efda6f
+human_eval_config: configs/phase4_human_eval.yaml
+seed: 2029
+marker: artifacts/phase4/sealed_open.json
+results: artifacts/phase4/sealed_results.json
+
+thresholds:
+  - {name: style_top1_overall, metric: gm_move_agreement.style_head.overall.top1, op: ">=", value: 0.150}
+  - {name: style_top3_overall, metric: gm_move_agreement.style_head.overall.top3, op: ">=", value: 0.320}
+  - {name: style_top1_over_uniform, metric: style_top1_over_uniform, op: ">=", value: 2.5}
+  - {name: style_top3_over_uniform, metric: style_top3_over_uniform, op: ">=", value: 2.0}
+  - {name: style_minus_objective_top1, metric: style_minus_objective_top1, op: ">=", value: 0.0}
+  - {name: style_top1_opening, metric: gm_move_agreement.style_head.by_phase.opening.top1, op: ">=", value: 0.250}
+  - {name: style_top1_middlegame, metric: gm_move_agreement.style_head.by_phase.middlegame.top1, op: ">=", value: 0.080}
+  - {name: style_top1_endgame, metric: gm_move_agreement.style_head.by_phase.endgame.top1, op: ">=", value: 0.100}
+  - {name: type_accuracy, metric: style_consistency.type_head.accuracy, op: ">=", value: 0.600}
+  - {name: type_macro_f1, metric: style_consistency.type_head.macro_f1, op: ">=", value: 0.450}
+  - {name: hybrid_margin_violation_rate, metric: no_self_harm.overall.hybrid_margin_violation_rate, op: "<=", value: 0.020}
+  - {name: hybrid_self_harm_rate, metric: no_self_harm.overall.hybrid_self_harm_rate, op: "<=", value: 0.020}
+  - {name: hybrid_vs_objective_mean_loss_delta, metric: hybrid_vs_objective_mean_loss_delta, op: "<=", value: 0.0}
+  - {name: hybrid_gm_hit_at_1, metric: no_self_harm.overall.gm_hit_at_1, op: ">=", value: 0.040}
+  - {name: hybrid_style_top3_rate, metric: style_consistency.hybrid.style_top3_rate_overall, op: ">=", value: 0.150}
+  - {name: hybrid_style_deviation_rate, metric: style_consistency.hybrid.style_deviation_rate_overall, op: ">=", value: 0.500}

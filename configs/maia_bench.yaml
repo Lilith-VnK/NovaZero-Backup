@@ -1,0 +1,56 @@
+# NovaZero vs Maia progress benchmark — configuration.
+# Every series uses this same protocol; see MAIA_BENCHMARK_PROTOCOL.md.
+out_dir: benchmarks/maia/results
+lc0: tools/lc0/lc0
+weights_dir: benchmarks/maia/weights
+seed: 20261218
+matches:
+  - series: phase1_classical
+    version: NovaZero1_GMStyle
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - release/NovaZero1_GMStyle/NovaZero1_GMStyle
+    nova_options: {}
+  - series: phase5_official
+    version: NovaZero2_GMStyle
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - release/NovaZero2_GMStyle/NovaZero2_GMStyle
+    nova_options: {}
+  - series: phase7_candidate
+    version: NovaZero-Phase7-union_h64_draw05
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - python3
+      - -m
+      - novazero.uci
+      - --model
+      - artifacts/phase7/models/union_h64_selwdl_draw05/model_export.npz
+      - --second-model
+      - release/NovaZero2_GMStyle/weights/nnue_secondary.npz
+      - --style
+      - release/NovaZero2_GMStyle/weights/style_head.npz
+      - --name
+      - NovaZero-Phase7-union_h64_draw05
+    nova_options: {}
+  - series: phase13_candidate
+    version: NovaZero-Phase13-exp_hyb_h128
+    checkpoint_sha256: bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - experimental/phase13/engine/nz13
+    nova_env:
+      NZ13_EVALFILE: artifacts/phase13/models/exp_hyb_h128/nnue_hkp.nz13
+    nova_options: {}
+    maia_levels: [1100, 1300, 1500]

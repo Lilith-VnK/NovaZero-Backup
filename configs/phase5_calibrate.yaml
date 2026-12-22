@@ -1,0 +1,20 @@
+# Phase 5 WDL temperature calibration (fit on player-disjoint validation split only).
+val_npz: artifacts/phase5/data_gm_v4/val.npz
+test_npz: artifacts/phase5/data_gm_v4/test.npz
+output: artifacts/phase5/eval/calibration.json
+models:
+  - name: h32
+    src: artifacts/phase5/models/h32/model_export.npz
+    out: artifacts/phase5/models_calibrated/h32/model_export.npz
+  - name: h64
+    src: artifacts/phase5/models/h64/model_export.npz
+    out: artifacts/phase5/models_calibrated/h64/model_export.npz
+  - name: h64_wd
+    src: artifacts/phase5/models/h64_wd/model_export.npz
+    out: artifacts/phase5/models_calibrated/h64_wd/model_export.npz
+  - name: h96
+    src: artifacts/phase5/models/h96/model_export.npz
+    out: artifacts/phase5/models_calibrated/h96/model_export.npz
+  - name: wdl_only_h64
+    src: artifacts/phase5/models/wdl_only_h64/model_export.npz
+    out: artifacts/phase5/models_calibrated/wdl_only_h64/model_export.npz

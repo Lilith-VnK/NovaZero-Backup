@@ -1,0 +1,158 @@
+{
+ "dataset": "evals/phase5_engine_eval.jsonl",
+ "depth": 4,
+ "baseline": {
+  "weights": "release/NovaZero1_GMStyle/weights/nnue_primary.npz",
+  "cases": 60,
+  "checks": [
+   "bestmove_legal",
+   "native_python_parity",
+   "wdl_top1_matches_target",
+   "policy_top3_contains_played"
+  ],
+  "overall": {
+   "bestmove_legal": 1.0,
+   "native_python_parity": 1.0,
+   "wdl_top1_matches_target": 0.05,
+   "policy_top3_contains_played": 0.3333333333333333
+  },
+  "overall_pass": {
+   "bestmove_legal": 60,
+   "native_python_parity": 60,
+   "wdl_top1_matches_target": 3,
+   "policy_top3_contains_played": 20
+  },
+  "per_tag": {
+   "endgame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.08,
+    "policy_top3_contains_played": 0.4
+   },
+   "middlegame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.0,
+    "policy_top3_contains_played": 0.24
+   },
+   "opening": {
+    "n": 10,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.1,
+    "policy_top3_contains_played": 0.4
+   },
+   "slice:main": {
+    "n": 48,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.041666666666666664,
+    "policy_top3_contains_played": 0.3125
+   },
+   "slice:regression": {
+    "n": 12,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.08333333333333333,
+    "policy_top3_contains_played": 0.4166666666666667
+   }
+  },
+  "latency_ms": {
+   "mean": 137.12997153341652,
+   "p95": 755.6561645500551,
+   "total": 8227.79829200499
+  },
+  "cost_usd": 0.0,
+  "cost_note": "local CPU inference only; no API or model-grading spend"
+ },
+ "candidate": {
+  "weights": "release/NovaZero2_GMStyle/weights/nnue_primary.npz",
+  "cases": 60,
+  "checks": [
+   "bestmove_legal",
+   "native_python_parity",
+   "wdl_top1_matches_target",
+   "policy_top3_contains_played"
+  ],
+  "overall": {
+   "bestmove_legal": 1.0,
+   "native_python_parity": 1.0,
+   "wdl_top1_matches_target": 0.5666666666666667,
+   "policy_top3_contains_played": 0.36666666666666664
+  },
+  "overall_pass": {
+   "bestmove_legal": 60,
+   "native_python_parity": 60,
+   "wdl_top1_matches_target": 34,
+   "policy_top3_contains_played": 22
+  },
+  "per_tag": {
+   "endgame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.6,
+    "policy_top3_contains_played": 0.44
+   },
+   "middlegame": {
+    "n": 25,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.52,
+    "policy_top3_contains_played": 0.24
+   },
+   "opening": {
+    "n": 10,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.6,
+    "policy_top3_contains_played": 0.5
+   },
+   "slice:main": {
+    "n": 48,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.5625,
+    "policy_top3_contains_played": 0.3541666666666667
+   },
+   "slice:regression": {
+    "n": 12,
+    "bestmove_legal": 1.0,
+    "native_python_parity": 1.0,
+    "wdl_top1_matches_target": 0.5833333333333334,
+    "policy_top3_contains_played": 0.4166666666666667
+   }
+  },
+  "latency_ms": {
+   "mean": 27.635855783273655,
+   "p95": 98.59947884997379,
+   "total": 1658.1513469964193
+  },
+  "cost_usd": 0.0,
+  "cost_note": "local CPU inference only; no API or model-grading spend"
+ },
+ "gate": {
+  "ok": true,
+  "violations": [],
+  "thresholds": {
+   "bestmove_legal": {
+    "overall": 1.0,
+    "slice:regression": 1.0
+   },
+   "native_python_parity": {
+    "overall": 1.0,
+    "slice:regression": 1.0
+   },
+   "wdl_top1_matches_target": {
+    "overall": 0.45,
+    "slice:regression": 0.4
+   },
+   "policy_top3_contains_played": {
+    "overall": 0.3,
+    "slice:regression": 0.3
+   }
+  }
+ }
+}

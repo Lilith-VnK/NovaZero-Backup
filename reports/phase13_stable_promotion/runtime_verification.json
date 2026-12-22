@@ -1,0 +1,236 @@
+{
+ "protocol": "novazero_stable_release_verification_v1",
+ "created_utc": "2026-12-20T18:56:42Z",
+ "release": "NovaZero3_GMStyle",
+ "release_dir": "release/NovaZero3_GMStyle",
+ "status": "PROMOTION_SUCCESS",
+ "all_ok": true,
+ "model_sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+ "engine_sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
+ "checks": [
+  {
+   "name": "files_and_manifest",
+   "ok": true,
+   "duration_s": 0.005,
+   "details": {
+    "manifest_path": "release/NovaZero3_GMStyle/manifest.json",
+    "manifest_sha256": "367523a993ada5c1907681f5ef2c3f250ce8ad73d6da6e95f0da0a3ffc6252fa",
+    "release_file_count": 8,
+    "manifest_field_checks": "ok",
+    "unlisted_files": []
+   }
+  },
+  {
+   "name": "model_and_runtime_config",
+   "ok": true,
+   "duration_s": 0.005,
+   "details": {
+    "model_path": "weights/nnue_hkp_h128.nz13",
+    "model_sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+    "engine_path": "engine/nz13",
+    "engine_sha256": "81bd03d61a7316c8518e2c86be3b91097898d1cf38df3803a0a1fb17adb37962",
+    "source_candidate": "artifacts/phase13/models/exp_hyb_h128/nnue_hkp.nz13",
+    "source_candidate_sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+    "model_header": {
+     "magic": "NZ13HKP1",
+     "version": 1,
+     "in_size": 1728,
+     "hidden": 128,
+     "hidden2": 32,
+     "out_scale": 100.0,
+     "bytes": 901920
+    },
+    "runtime_config": "config/runtime.json"
+   }
+  },
+  {
+   "name": "stable_registry",
+   "ok": true,
+   "duration_s": 0.0,
+   "details": {
+    "registry_path": "release/stable_release.json",
+    "official_release": "release/NovaZero3_GMStyle",
+    "stable_model": "release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+    "stable_model_sha256": "bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+    "manifest_sha256": "367523a993ada5c1907681f5ef2c3f250ce8ad73d6da6e95f0da0a3ffc6252fa"
+   }
+  },
+  {
+   "name": "previous_release_preserved",
+   "ok": true,
+   "duration_s": 0.544,
+   "details": {
+    "previous_release": "release/NovaZero2_GMStyle",
+    "previous_release_name": "NovaZero2_GMStyle",
+    "previous_release_phase": "Phase 5",
+    "manifest_sha256": "eed7006b4f3cedb77646428a4975dec7f3b894168adc8d6830f458cd147fb905",
+    "manifest_listed_files_verified": 23,
+    "snapshot": "reports/phase13_stable_promotion/previous_release_snapshot/NovaZero2_GMStyle_phase5_snapshot.tar.gz",
+    "snapshot_sha256": "b7b7f3f43b089c6a7d779cff9585ad17c02498d03d4d9e7a8e9d53d69e6ef22b",
+    "snapshot_files_verified": 32,
+    "byte_for_byte_preserved": true
+   }
+  },
+  {
+   "name": "uci_handshake_wrapper",
+   "ok": true,
+   "duration_s": 0.107,
+   "details": {
+    "command": "release/NovaZero3_GMStyle/NovaZero3_GMStyle",
+    "handshake_lines": [
+     "id name NovaZero3_GMStyle",
+     "id author NovaZero Phase 13",
+     "option name Hash type spin default 64 min 1 max 4096",
+     "option name Threads type spin default 1 min 1 max 1",
+     "option name EvalFile type string default /vercel/sandbox/repo/release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+     "info string StableRelease NovaZero3_GMStyle",
+     "info string StablePhase 13",
+     "info string StableModel exp_hyb_h128",
+     "info string ModelSHA256 bdcf16b4871120e26735792f8f639dc9ad0ea063f0fb2ce67f1c30b589d600f4",
+     "uciok"
+    ],
+    "eval_file_default": "/vercel/sandbox/repo/release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+    "eval_startpos_cp": 35,
+    "exit_code": 0
+   }
+  },
+  {
+   "name": "direct_engine_model_loading",
+   "ok": true,
+   "duration_s": 0.069,
+   "details": {
+    "direct_command": "NZ13_EVALFILE=<release_dir>/weights/nnue_hkp_h128.nz13 <release_dir>/engine/nz13",
+    "eval_file_env": "NZ13_EVALFILE",
+    "eval_file_resolved": "/vercel/sandbox/repo/release/NovaZero3_GMStyle/weights/nnue_hkp_h128.nz13",
+    "engine_identity": "id name NovaZero13-Experimental",
+    "eval_startpos_cp": 35,
+    "startpos_bestmove_nodes500": "e2e4",
+    "exit_code": 0
+   }
+  },
+  {
+   "name": "perft",
+   "ok": true,
+   "duration_s": 0.128,
+   "details": {
+    "startpos": {
+     "1": 20,
+     "2": 400,
+     "3": 8902
+    },
+    "kiwipete": {
+     "1": 48,
+     "2": 2039,
+     "3": 97862
+    },
+    "expected": {
+     "startpos": {
+      "1": 20,
+      "2": 400,
+      "3": 8902
+     },
+     "kiwipete": {
+      "1": 48,
+      "2": 2039,
+      "3": 97862
+     }
+    },
+    "exit_code": 0
+   }
+  },
+  {
+   "name": "eval_search_legal_moves",
+   "ok": true,
+   "duration_s": 0.397,
+   "details": {
+    "positions": [
+     {
+      "name": "startpos",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "go": "nodes 500",
+      "eval_cp": 35,
+      "bestmove": "e2e4",
+      "legal": true,
+      "search_infos": 2,
+      "last_info": "info depth 2 seldepth 3 score cp 60 nodes 113 nps 113000 time 0 pv e2e4 c7c6",
+      "exit_code": 0
+     },
+     {
+      "name": "italian_opening",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "go": "nodes 800",
+      "eval_cp": -15,
+      "bestmove": "g7g5",
+      "legal": true,
+      "search_infos": 2,
+      "last_info": "info depth 2 seldepth 4 score cp 1 nodes 245 nps 245000 time 0 pv g7g5 f3e5",
+      "exit_code": 0
+     },
+     {
+      "name": "mate_in_one",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "go": "nodes 1500",
+      "eval_cp": 581,
+      "bestmove": "e1e8",
+      "legal": true,
+      "search_infos": 1,
+      "last_info": "info depth 1 seldepth 1 score mate 1 nodes 42 nps 42000 time 0 pv e1e8",
+      "exit_code": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "complete_games",
+   "ok": true,
+   "duration_s": 0.435,
+   "details": {
+    "games_played": 2,
+    "nodes_per_move": 400,
+    "max_plies": 200,
+    "games": [
+     {
+      "label": "selfplay_startpos",
+      "opening": [],
+      "plies": 118,
+      "termination": "game_over",
+      "fen": "8/3k4/8/8/3Pq3/8/3PK3/q5b1 w - - 1 60",
+      "result": "0-1",
+      "illegal_moves": 0,
+      "exit_code": 0,
+      "pgn": "[Event \"NovaZero3_GMStyle self-play verification (selfplay_startpos)\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"NovaZero3_GMStyle\"]\n[Black \"NovaZero3_GMStyle\"]\n[Result \"0-1\"]\n\n1. e4 Nf6 2. e5 d5 3. exf6 exf6 4. Nc3 a5 5. b3 Bb4 6. Qe2+ Be6 7. Qb5+ c6 8. Qxb7 Nd7 9. Nd1 O-O 10. Ne3 f5 11. Nf3 h6 12. Rg1 Rb8 13. Qxc6 Nc5 14. g4 fxg4 15. Nxg4 h5 16. Ne3 Nb7 17. Rg5 d4 18. Qb5 Re8 19. Nf5 d3 20. Rxg7+ Kh8 21. Bxd3 Bc4+ 22. Qxe8+ Qxe8+ 23. Kf1 Bxd3+ 24. cxd3 Nd6 25. Nxd6 Bxd6 26. Rg5 Rb5 27. Bb2+ Kh7 28. Re1 Qc6 29. Rg7+ Kh8 30. Rxf7+ Kg8 31. Nd4 Qh1+ 32. Ke2 Re5+ 33. Kd1 Qxe1+ 34. Kc2 Kxf7 35. a4 Rc5+ 36. Bc3 Bb8 37. b4 Rxc3+ 38. Kxc3 Qh1 39. bxa5 Qc1+ 40. Kb3 Qb1+ 41. Kc3 Qh1 42. a6 Qxh2 43. Kb3 Ba7 44. Ne6 Qb8+ 45. Ka3 Kxe6 46. a5 Bxf2 47. a7 Bxa7 48. Ka2 Qf8 49. a6 Kd7 50. Ka1 Bd4+ 51. Ka2 Bg1 52. a7 h4 53. Kb1 h3 54. Kc1 Qa3+ 55. Kd1 h2 56. a8=Q Qxa8 57. Ke1 Qa1+ 58. Ke2 h1=Q 59. d4 Qe4# 0-1"
+     },
+     {
+      "label": "selfplay_italian",
+      "opening": [
+       "e2e4",
+       "e7e5",
+       "g1f3",
+       "b8c6",
+       "f1c4",
+       "f8c5"
+      ],
+      "plies": 49,
+      "termination": "game_over",
+      "fen": "r2kqr2/2Q2bpp/p1p2p2/P1N5/4PBP1/7P/1PP2P2/1R3RK1 b - - 0 28",
+      "result": "1-0",
+      "illegal_moves": 0,
+      "exit_code": 0,
+      "pgn": "[Event \"NovaZero3_GMStyle self-play verification (selfplay_italian)\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"NovaZero3_GMStyle\"]\n[Black \"NovaZero3_GMStyle\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 f6 5. Bd5 Nge7 6. Bb3 Bd4 7. Rb1 a6 8. O-O d6 9. Kh1 Bg4 10. a4 Ba7 11. h3 Bh5 12. g4 Bg6 13. Qe2 Nd4 14. Qd1 Kd7 15. a5 Kc8 16. Kg1 Bc5 17. d3 Qe8 18. Na4 d5 19. Nxc5 dxe4 20. Nxd4 exd4 21. Ba4 Nc6 22. dxe4 Kb8 23. Bf4 Rf8 24. Bxc6 bxc6 25. Qxd4 Bf7 26. Qb4+ Kc8 27. Qb7+ Kd8 28. Qxc7# 1-0"
+     }
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "files_and_manifest": true,
+  "model_and_runtime_config": true,
+  "stable_registry": true,
+  "previous_release_preserved": true,
+  "uci_handshake_wrapper": true,
+  "direct_engine_model_loading": true,
+  "perft": true,
+  "eval_search_legal_moves": true,
+  "complete_games": true
+ }
+}

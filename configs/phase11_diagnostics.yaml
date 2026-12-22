@@ -1,0 +1,28 @@
+# Phase 11 E11-0 diagnostics: calibration, scale/margin width, and search-budget behavior.
+seed: 202611
+val_npz: artifacts/phase6/union_v3/val.npz
+tests:
+  v4_test: artifacts/phase5/data_gm_v4/test.npz
+  gm_v3_test: artifacts/phase6/gm_broadcast_v3/test.npz
+models:
+  phase5_official: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+  p9_gate_draw05_raw: artifacts/phase9/models/gate_draw05/model_export.npz
+  p10_shared_draw05_raw: artifacts/phase10/models/shared_draw05/model_export.npz
+  p10_T050: artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz
+  p10_T075: artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz
+  p10_T400: artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz
+margin:
+  sample_positions: 120
+  margin_cp: 40
+search:
+  sample_positions: 30
+  budgets:
+    nodes6000: {node_limit: 6000, time_limit: 0.0}
+    nodes12000: {node_limit: 12000, time_limit: 0.0}
+    movetime100ms: {node_limit: 0, time_limit: 0.1}
+  models:
+    phase5_official: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+    p9_gate_draw05_raw: artifacts/phase9/models/gate_draw05/model_export.npz
+    p10_T050: artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz
+    p10_T400: artifacts/phase10/models_scale_sweep/gate_draw05_T400/model_export.npz
+output: artifacts/phase11/diagnostics.json

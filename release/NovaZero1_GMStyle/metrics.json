@@ -1,0 +1,383 @@
+{
+ "phase": 4,
+ "name": "NovaZero1_GMStyle",
+ "generated_utc": "2026-12-17T19:48:09+00:00",
+ "human_eval_public": {
+  "dataset": "artifacts/phase3/human_dataset.npz",
+  "split_id": 2,
+  "n_positions_agreement": 3000,
+  "style_head": {
+   "top1": 0.199,
+   "top3": 0.4036666666666667,
+   "top5": 0.519,
+   "mrr": 0.354698255398349,
+   "cross_entropy": 2.8387146669259833,
+   "uniform_baseline": {
+    "top1": 0.0541793904033859,
+    "top3": 0.14937150454349107,
+    "cross_entropy": 3.254467779303674
+   }
+  },
+  "objective_policy": {
+   "top1": 0.15533333333333332,
+   "top3": 0.346,
+   "top5": 0.462,
+   "mrr": 0.3080413665258884,
+   "cross_entropy": 2.967328597133409
+  },
+  "by_phase": {
+   "opening": {
+    "n": 864,
+    "style_top1": 0.3506944444444444,
+    "style_top3": 0.6296296296296297,
+    "objective_top1": 0.2326388888888889
+   },
+   "middlegame": {
+    "n": 1732,
+    "style_top1": 0.1258660508083141,
+    "style_top3": 0.2834872979214781,
+    "objective_top1": 0.11778290993071594
+   },
+   "endgame": {
+    "n": 404,
+    "style_top1": 0.18811881188118812,
+    "style_top3": 0.43564356435643564,
+    "objective_top1": 0.15099009900990099
+   }
+  },
+  "type_head": {
+   "n": 3000,
+   "accuracy": 0.6993333333333334,
+   "macro_f1": 0.5796320698324406
+  },
+  "no_self_harm": {
+   "n": 120,
+   "hybrid_mean_loss_cp": 1.725,
+   "hybrid_median_loss_cp": 0.0,
+   "hybrid_max_loss_cp": 23.0,
+   "hybrid_margin_violation_rate": 0.0,
+   "hybrid_self_harm_rate": 0.0,
+   "objective_mean_loss_cp": 8.416666666666666,
+   "objective_median_loss_cp": 4.5,
+   "objective_max_loss_cp": 42.0,
+   "objective_margin_violation_rate": 0.03333333333333333,
+   "objective_self_harm_rate": 0.0,
+   "fallback_rate": 0.025,
+   "style_deviation_rate": 0.9416666666666667,
+   "style_top3_rate": 0.275,
+   "style_top1_rate": 0.2,
+   "mean_style_prob_chosen": 0.07025285212767719,
+   "gm_hit_at_1": 0.08333333333333333,
+   "mean_elapsed_ms": 53.51725
+  },
+  "hybrid_style": {
+   "gm_hit_at_1_phase_spread": 0.09210526315789473,
+   "style_top3_rate_phase_spread": 0.2763157894736842,
+   "style_deviation_rate_phase_spread": 0.06578947368421051,
+   "style_prob_chosen_phase_spread": 0.028935700739640538,
+   "style_top3_rate_overall": 0.275,
+   "style_deviation_rate_overall": 0.9416666666666667,
+   "phase_style_top3_rate_min_over_mean": 0.6348547717842324
+  },
+  "source": "artifacts/phase4/human_eval.json"
+ },
+ "sealed_test": {
+  "opened_utc": "2026-12-17T19:31:22+00:00",
+  "sealed_sha256": "e158c866f3956879df9ca7cc5df7d80b4abe7692a558ea11b8d1998521efda6f",
+  "prereg_sha256": "9773136c13c3627f4501868eb424fa28776a70050bb42419f635f4214394df7e",
+  "passed": true,
+  "checks": [
+   {
+    "name": "style_top1_overall",
+    "metric": "gm_move_agreement.style_head.overall.top1",
+    "op": ">=",
+    "threshold": 0.15,
+    "actual": 0.199,
+    "passed": true
+   },
+   {
+    "name": "style_top3_overall",
+    "metric": "gm_move_agreement.style_head.overall.top3",
+    "op": ">=",
+    "threshold": 0.32,
+    "actual": 0.401667,
+    "passed": true
+   },
+   {
+    "name": "style_top1_over_uniform",
+    "metric": "style_top1_over_uniform",
+    "op": ">=",
+    "threshold": 2.5,
+    "actual": 3.515979,
+    "passed": true
+   },
+   {
+    "name": "style_top3_over_uniform",
+    "metric": "style_top3_over_uniform",
+    "op": ">=",
+    "threshold": 2.0,
+    "actual": 2.657764,
+    "passed": true
+   },
+   {
+    "name": "style_minus_objective_top1",
+    "metric": "style_minus_objective_top1",
+    "op": ">=",
+    "threshold": 0.0,
+    "actual": 0.049667,
+    "passed": true
+   },
+   {
+    "name": "style_top1_opening",
+    "metric": "gm_move_agreement.style_head.by_phase.opening.top1",
+    "op": ">=",
+    "threshold": 0.25,
+    "actual": 0.35316,
+    "passed": true
+   },
+   {
+    "name": "style_top1_middlegame",
+    "metric": "gm_move_agreement.style_head.by_phase.middlegame.top1",
+    "op": ">=",
+    "threshold": 0.08,
+    "actual": 0.124503,
+    "passed": true
+   },
+   {
+    "name": "style_top1_endgame",
+    "metric": "gm_move_agreement.style_head.by_phase.endgame.top1",
+    "op": ">=",
+    "threshold": 0.1,
+    "actual": 0.214286,
+    "passed": true
+   },
+   {
+    "name": "type_accuracy",
+    "metric": "style_consistency.type_head.accuracy",
+    "op": ">=",
+    "threshold": 0.6,
+    "actual": 0.713667,
+    "passed": true
+   },
+   {
+    "name": "type_macro_f1",
+    "metric": "style_consistency.type_head.macro_f1",
+    "op": ">=",
+    "threshold": 0.45,
+    "actual": 0.621108,
+    "passed": true
+   },
+   {
+    "name": "hybrid_margin_violation_rate",
+    "metric": "no_self_harm.overall.hybrid_margin_violation_rate",
+    "op": "<=",
+    "threshold": 0.02,
+    "actual": 0.0,
+    "passed": true
+   },
+   {
+    "name": "hybrid_self_harm_rate",
+    "metric": "no_self_harm.overall.hybrid_self_harm_rate",
+    "op": "<=",
+    "threshold": 0.02,
+    "actual": 0.0,
+    "passed": true
+   },
+   {
+    "name": "hybrid_vs_objective_mean_loss_delta",
+    "metric": "hybrid_vs_objective_mean_loss_delta",
+    "op": "<=",
+    "threshold": 0.0,
+    "actual": -5.458333,
+    "passed": true
+   },
+   {
+    "name": "hybrid_gm_hit_at_1",
+    "metric": "no_self_harm.overall.gm_hit_at_1",
+    "op": ">=",
+    "threshold": 0.04,
+    "actual": 0.083333,
+    "passed": true
+   },
+   {
+    "name": "hybrid_style_top3_rate",
+    "metric": "style_consistency.hybrid.style_top3_rate_overall",
+    "op": ">=",
+    "threshold": 0.15,
+    "actual": 0.266667,
+    "passed": true
+   },
+   {
+    "name": "hybrid_style_deviation_rate",
+    "metric": "style_consistency.hybrid.style_deviation_rate_overall",
+    "op": ">=",
+    "threshold": 0.5,
+    "actual": 0.933333,
+    "passed": true
+   }
+  ],
+  "style_head_overall": {
+   "n": 3000,
+   "top1": 0.199,
+   "top3": 0.40166666666666667,
+   "top5": 0.508,
+   "cross_entropy": 2.865207381287422,
+   "uniform_baseline": {
+    "top1": 0.05659874644411795,
+    "top3": 0.15112957266568722,
+    "cross_entropy": 3.264037727798831
+   }
+  },
+  "objective_policy_overall": {
+   "n": 3000,
+   "top1": 0.14933333333333335,
+   "top3": 0.338,
+   "top5": 0.453,
+   "cross_entropy": 3.0008114821579306
+  },
+  "by_phase": {
+   "opening": {
+    "n": 807,
+    "style_top1": 0.35315985130111527,
+    "style_top3": 0.6356877323420075,
+    "objective_top1": 0.20693928128872366
+   },
+   "middlegame": {
+    "n": 1759,
+    "style_top1": 0.1245025582717453,
+    "style_top3": 0.2757248436611711,
+    "objective_top1": 0.10915292779988629
+   },
+   "endgame": {
+    "n": 434,
+    "style_top1": 0.21428571428571427,
+    "style_top3": 0.4769585253456221,
+    "objective_top1": 0.20506912442396313
+   }
+  },
+  "type_head": {
+   "n": 3000,
+   "accuracy": 0.7136666666666667,
+   "macro_f1": 0.6211080521248994
+  },
+  "no_self_harm": {
+   "n": 120,
+   "hybrid_mean_loss_cp": 1.8833333333333333,
+   "hybrid_median_loss_cp": 0.0,
+   "hybrid_max_loss_cp": 30.0,
+   "hybrid_margin_violation_rate": 0.0,
+   "hybrid_self_harm_rate": 0.0,
+   "objective_mean_loss_cp": 7.341666666666667,
+   "objective_median_loss_cp": 4.0,
+   "objective_max_loss_cp": 42.0,
+   "objective_margin_violation_rate": 0.008333333333333333,
+   "objective_self_harm_rate": 0.0,
+   "fallback_rate": 0.025,
+   "style_deviation_rate": 0.9333333333333333,
+   "style_top3_rate": 0.26666666666666666,
+   "style_top1_rate": 0.18333333333333332,
+   "mean_style_prob_chosen": 0.09210560787997488,
+   "gm_hit_at_1": 0.08333333333333333,
+   "mean_elapsed_ms": 67.33708333333333
+  },
+  "hybrid_style": {
+   "gm_hit_at_1_phase_spread": 0.0875,
+   "style_top3_rate_phase_spread": 0.32432432432432434,
+   "style_deviation_rate_phase_spread": 0.2792792792792793,
+   "style_prob_chosen_phase_spread": 0.08627635578913218,
+   "style_top3_rate_overall": 0.26666666666666666,
+   "style_deviation_rate_overall": 0.9333333333333333,
+   "phase_style_top3_rate_min_over_mean": 0.0
+  },
+  "source": "artifacts/phase4/sealed_results.json"
+ },
+ "external_gauntlet": {
+  "source": "artifacts/phase4/gauntlet.json",
+  "time_control": {
+   "mode": "movetime",
+   "movetime_ms": 50
+  },
+  "sprt": {
+   "elo0": -50.0,
+   "elo1": 50.0,
+   "alpha": 0.05,
+   "beta": 0.05,
+   "lower": -2.9444389791664403,
+   "upper": 2.9444389791664403
+  },
+  "opponents": [
+   {
+    "name": "stockfish_elo1320",
+    "options": {
+     "UCI_LimitStrength": true,
+     "UCI_Elo": 1320,
+     "Threads": 1,
+     "Hash": 16
+    },
+    "command": [
+     "tools/stockfish/stockfish/stockfish-linux-x86-64-universal"
+    ],
+    "games": 12,
+    "wins": 0,
+    "draws": 0,
+    "losses": 12,
+    "score": 0.0,
+    "llr": -3.4539,
+    "sprt_decision": "accept_h0",
+    "elo_estimate": -2400.0,
+    "elo_ci95_halfwidth": null,
+    "nova_mean_move_ms": 28.96,
+    "nova_max_move_ms": 64.76,
+    "nova_timing_overruns": 0,
+    "forfeits_or_illegal": 0
+   },
+   {
+    "name": "stockfish_skill0",
+    "options": {
+     "Skill Level": 0,
+     "Threads": 1,
+     "Hash": 16
+    },
+    "command": [
+     "tools/stockfish/stockfish/stockfish-linux-x86-64-universal"
+    ],
+    "games": 12,
+    "wins": 0,
+    "draws": 3,
+    "losses": 9,
+    "score": 0.125,
+    "llr": -3.4727,
+    "sprt_decision": "accept_h0",
+    "elo_estimate": -338.0,
+    "elo_ci95_halfwidth": 194.6,
+    "nova_mean_move_ms": 28.65,
+    "nova_max_move_ms": 63.35,
+    "nova_timing_overruns": 0,
+    "forfeits_or_illegal": 0
+   }
+  ],
+  "games_played": 24
+ },
+ "release_verify": {
+  "release_dir": "/vercel/sandbox/repo/release/NovaZero1_GMStyle",
+  "name": "NovaZero1_GMStyle",
+  "manifest_hash_checks_total": 36,
+  "manifest_all_hashes_ok": true,
+  "unlisted_files": [],
+  "uci_output": "id name NovaZero1_GMStyle\nid author NovaZero1\noption name UseStyle type check default true\noption name StyleWeight type spin default 100 min 0 max 300\noption name ObjectiveMarginCp type spin default 40 min 0 max 500\noption name RiskAversion type spin default 50 min 0 max 200\noption name RefineRootMoves type spin default 16 min 0 max 64\noption name PolicyOrdering type check default false\noption name Depth type spin default 64 min 1 max 64\noption name Move Overhead type spin default 15 min 0 max 1000\noption name Hash type spin default 16 min 1 max 1024\noption name Threads type spin default 1 min 1 max 1\nuciok\nreadyok\ninfo depth 3 score cp 22 nodes 16897 nps 1051993 time 39 pv g1f3\ninfo string g1f3 (objective 22 vs best 27, loss 5cp <= margin 40cp; type=opening; human-GM prob=0.258; risk=0.013; style_scale=1.00, risk_scale=1.00)\nbestmove g1f3\n",
+  "uci_stderr": "",
+  "uci_returncode": 0,
+  "uci_id_ok": true,
+  "uci_ready_ok": true,
+  "uci_bestmove": "g1f3",
+  "uci_legal_move": true,
+  "uci_ok": true,
+  "passed": true
+ },
+ "sources": {
+  "human_eval": "artifacts/phase4/human_eval.json",
+  "sealed_results": "artifacts/phase4/sealed_results.json",
+  "gauntlet": "artifacts/phase4/gauntlet.json",
+  "release_verify": "artifacts/phase4/release_verify.json"
+ }
+}

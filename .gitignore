@@ -1,0 +1,30 @@
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Third-party tool source and build outputs (reproducible; provenance in backup/README.md)
+tools/lc0/*
+!tools/lc0/build_lc0.sh
+tools/stockfish/
+
+# Derived feature caches (reproducible from the preserved datasets)
+artifacts/phase13/features/*.npy
+artifacts/phase14/features/*.npy
+artifacts/phase12/models/_features/
+artifacts/phase12/models/_features_v1/
+
+# Superseded corrupted dataset payloads (manifests retained)
+artifacts/phase14/datasets/corrupted_v1_sf12_wdl/*
+!artifacts/phase14/datasets/corrupted_v1_sf12_wdl/*manifest*.json
+artifacts/phase14/datasets/corrupted_v1_frozen_deep/*
+!artifacts/phase14/datasets/corrupted_v1_frozen_deep/*manifest*.json
+
+# ChessFENS-derived smoke splits (dataset license undeclared; manifest retained)
+artifacts/data_smoke/*.npz
+
+# Redundant archive (all 64 members byte-identical to tracked files)
+artifacts/phase5/archive/
+
+# Raw generated tournament event logs (large machine-generated streams)
+artifacts/phase14/*/events/

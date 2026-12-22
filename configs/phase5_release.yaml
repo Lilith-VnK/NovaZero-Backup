@@ -1,0 +1,29 @@
+# Phase 5 release build configuration (NovaZero2_GMStyle).
+name: NovaZero2_GMStyle
+model_card_version: "2.0.0"
+release_dir: release/NovaZero2_GMStyle
+verify_report: artifacts/phase5/release_verify.json
+
+architecture:
+  features: 41601
+  hidden: 32
+  hidden2: 64
+
+weights:
+  primary: artifacts/phase5/models_calibrated/h32/model_export.npz
+  secondary: artifacts/phase5/models_calibrated/h64/model_export.npz
+  style: artifacts/phase3/style/style_net.npz
+
+data:
+  - "Lichess/standard-chess-games CC0-1.0, revision nova-gm-cc0-v4 (4 shards, 2024-01/2024-02), player-disjoint splits"
+  - "Manifest: artifacts/phase5/data_gm_v4/manifest.json"
+  - "Search ablation and selection matches: artifacts/phase5/search_ablation.json, artifacts/phase5/select_matches.json"
+
+configs:
+  - configs/phase5_human_eval.yaml
+  - configs/phase5_gauntlet.yaml
+  - configs/phase5_v4_ablate_h32.yaml
+  - configs/phase5_v4_ablate_h64.yaml
+  - configs/phase5_calibrate.yaml
+  - configs/phase5_eval.yaml
+  - configs/phase5_search_ablation.yaml

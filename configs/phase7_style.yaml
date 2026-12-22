@@ -1,0 +1,14 @@
+# Phase 7 style evaluation: GM-vs-GM v3 test split, sliced by position type/purpose and
+# soundness-checked against the Phase 5 release search. Style metrics are separate from
+# playing strength.
+gm_v3_test: artifacts/phase6/gm_broadcast_v3/test.npz
+style_dataset: artifacts/phase6/style/gm_style_dataset_v3.npz
+reference_export: release/NovaZero2_GMStyle/weights/nnue_primary.npz
+soundness_per_type: 30
+soundness_depth: 4
+soundness_child_depth: 3
+output: artifacts/phase7/style_report.json
+models:
+  - {name: phase3_style, path: release/NovaZero2_GMStyle/weights/style_head.npz}
+  - {name: gm_style_v2, path: artifacts/phase6/style_gm/style_net.npz}
+  - {name: gm_style_v3, path: artifacts/phase6/style_gm_v3/style_net.npz}

@@ -1,0 +1,17 @@
+# Phase 4 sealed test set: fresh Lichess 2024-02 shard, held out from all training.
+seed: 2027
+source:
+  url: https://huggingface.co/datasets/Lichess/standard-chess-games/resolve/main/data/year=2024/month=02/train-00000-of-00388.parquet
+  local_path: /vercel/sandbox/data/lichess_2024_02_part0.parquet
+  expected_sha256: 7b272ea248053d081cf981bf574ac1157c019f74dfeb72d53ec84497d64e21c3
+  month: "2024-02"
+  shard: "train-00000-of-00388.parquet"
+human_data:
+  min_elo: 2400
+  require_title: true
+  exclude_bot: true
+  max_plies: 120
+  max_games: 160
+max_positions: 4000
+out_npz: artifacts/phase4/sealed/sealed_test.npz
+out_manifest: artifacts/phase4/sealed/sealed_manifest.json

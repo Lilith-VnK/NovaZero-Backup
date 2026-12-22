@@ -1,0 +1,291 @@
+{
+ "phase": 8,
+ "created_utc": "2026-12-18T14:14:31Z",
+ "official_release": "release/NovaZero2_GMStyle (Phase 5); unchanged",
+ "preserved": {
+  "phase5_release": true,
+  "phase7_models": true,
+  "phase6_models": true,
+  "phase7_promotion_decision": true,
+  "phase6_promotion_decision": true,
+  "gm_v4_dataset": true
+ },
+ "benchmark_100ms_continuation": {
+  "path": "artifacts/phase8/benchmarks/p8_movetime100_continuation.json",
+  "games": 160,
+  "wins": 46,
+  "draws": 67,
+  "losses": 47,
+  "score": 0.4969,
+  "elo": -2.2,
+  "elo_ci95_halfwidth": 41.0,
+  "sprt_llr": null,
+  "sprt_decision": null,
+  "overruns": 0,
+  "forfeits": 0,
+  "nova_mean_move_ms": 66.92,
+  "nova_max_move_ms": 122.02
+ },
+ "component_ablations_movetime100_64g": {
+  "no_style": {
+   "games": 64,
+   "wins": 14,
+   "draws": 31,
+   "losses": 19,
+   "score": 0.4609,
+   "elo": -27.2,
+   "elo_ci95_halfwidth": 61.1,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 67.51,
+   "nova_max_move_ms": 119.53
+  },
+  "no_policy": {
+   "games": 64,
+   "wins": 23,
+   "draws": 23,
+   "losses": 18,
+   "score": 0.5391,
+   "elo": 27.2,
+   "elo_ci95_halfwidth": 68.2,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 67.81,
+   "nova_max_move_ms": 119.23
+  },
+  "no_neural": {
+   "games": 64,
+   "wins": 0,
+   "draws": 17,
+   "losses": 47,
+   "score": 0.1328,
+   "elo": -325.9,
+   "elo_ci95_halfwidth": 81.6,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 63.4,
+   "nova_max_move_ms": 112.47
+  },
+  "no_second": {
+   "games": 64,
+   "wins": 14,
+   "draws": 32,
+   "losses": 18,
+   "score": 0.4688,
+   "elo": -21.7,
+   "elo_ci95_halfwidth": 60.2,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 68.25,
+   "nova_max_move_ms": 121.15
+  },
+  "no_lmr": {
+   "games": 64,
+   "wins": 14,
+   "draws": 29,
+   "losses": 21,
+   "score": 0.4453,
+   "elo": -38.2,
+   "elo_ci95_halfwidth": 63.0,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 61.68,
+   "nova_max_move_ms": 103.43
+  },
+  "with_check_ext": {
+   "games": 64,
+   "wins": 21,
+   "draws": 21,
+   "losses": 22,
+   "score": 0.4922,
+   "elo": -5.4,
+   "elo_ci95_halfwidth": 69.8,
+   "sprt_llr": null,
+   "sprt_decision": null,
+   "overruns": 0,
+   "forfeits": 0,
+   "nova_mean_move_ms": 66.69,
+   "nova_max_move_ms": 124.31
+  }
+ },
+ "neural_investigation": {
+  "path": "artifacts/phase8/neural_investigation.json",
+  "models": {
+   "p5_h32_release": {
+    "eval60": {
+     "n": 60,
+     "top1": 0.5666666626930237,
+     "ce": 0.8695897459983826,
+     "brier": 0.5284632444381714,
+     "ece15": 0.0851688250899315,
+     "mean_confidence": 0.5238091945648193,
+     "pred_frac": {
+      "win": 0.6,
+      "draw": 0.0,
+      "loss": 0.4
+     },
+     "true_counts": {
+      "win": 29,
+      "draw": 3,
+      "loss": 28
+     }
+    },
+    "v4_test": {
+     "n": 7064,
+     "top1": 0.5343997478485107,
+     "ce": 0.9116660356521606,
+     "brier": 0.5588810443878174,
+     "ece15": 0.03481333399041728,
+     "mean_confidence": 0.516099750995636,
+     "pred_frac": {
+      "win": 0.5603057757644394,
+      "draw": 0.009484711211778029,
+      "loss": 0.4302095130237826
+     },
+     "true_counts": {
+      "win": 3344,
+      "draw": 392,
+      "loss": 3328
+     }
+    },
+    "gm_v3_test": {
+     "n": 7774,
+     "top1": 0.29379984736442566,
+     "ce": 1.098620057106018,
+     "brier": 0.666671872138977,
+     "ece15": 0.03955391049385071,
+     "mean_confidence": 0.33335375785827637,
+     "pred_frac": {
+      "win": 0.519037818368922,
+      "draw": 0.03833290455364034,
+      "loss": 0.4426292770774376
+     },
+     "true_counts": {
+      "win": 2198,
+      "draw": 3403,
+      "loss": 2173
+     }
+    }
+   },
+   "union_h64_selwdl_draw05": {
+    "eval60": {
+     "n": 60,
+     "top1": 0.5,
+     "ce": 0.9421900510787964,
+     "brier": 0.5879188179969788,
+     "ece15": 0.08832732041676838,
+     "mean_confidence": 0.5273420214653015,
+     "pred_frac": {
+      "win": 0.4666666666666667,
+      "draw": 0.0,
+      "loss": 0.5333333333333333
+     },
+     "true_counts": {
+      "win": 29,
+      "draw": 3,
+      "loss": 28
+     }
+    },
+    "v4_test": {
+     "n": 7064,
+     "top1": 0.5467157363891602,
+     "ce": 0.9107303619384766,
+     "brier": 0.5548602938652039,
+     "ece15": 0.03894727747140627,
+     "mean_confidence": 0.5334100127220154,
+     "pred_frac": {
+      "win": 0.5164212910532276,
+      "draw": 0.004671574178935448,
+      "loss": 0.4789071347678369
+     },
+     "true_counts": {
+      "win": 3344,
+      "draw": 392,
+      "loss": 3328
+     }
+    },
+    "gm_v3_test": {
+     "n": 7774,
+     "top1": 0.33804991841316223,
+     "ce": 1.098462700843811,
+     "brier": 0.6665995121002197,
+     "ece15": 0.0336949737766024,
+     "mean_confidence": 0.3708913326263428,
+     "pred_frac": {
+      "win": 0.47375868278878314,
+      "draw": 0.04978132235657319,
+      "loss": 0.4764599948546437
+     },
+     "true_counts": {
+      "win": 2198,
+      "draw": 3403,
+      "loss": 2173
+     }
+    }
+   }
+  },
+  "spearman_top1_vs_elo": {
+   "n": 9,
+   "rho": 0.5
+  }
+ },
+ "gm_v4_style": {
+  "path": "artifacts/phase8/style_report.json",
+  "models": {
+   "phase3_style": {
+    "policy_top1": 0.1393596986817326,
+    "policy_ce": 3.163875588366038,
+    "type_accuracy": 0.6441785753849563,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.12,
+     "blunder_rate_200cp": 0.02666666666666667,
+     "inaccuracy_rate_50cp": 0.4666666666666667,
+     "mean_loss_cp": 723.76,
+     "median_loss_cp": 45.0
+    }
+   },
+   "gm_style_v3": {
+    "policy_top1": 0.1446770798714966,
+    "policy_ce": 3.035981743401531,
+    "type_accuracy": 0.6977955023817437,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.13333333333333333,
+     "blunder_rate_200cp": 0.02,
+     "inaccuracy_rate_50cp": 0.52,
+     "mean_loss_cp": 727.3866666666667,
+     "median_loss_cp": 51.5
+    }
+   },
+   "gm_style_v4": {
+    "policy_top1": 0.14545253129500388,
+    "policy_ce": 3.0445791751229327,
+    "type_accuracy": 0.6964661570843026,
+    "soundness": {
+     "n": 150,
+     "illegal": 0,
+     "same_as_best": 0.12666666666666668,
+     "blunder_rate_200cp": 0.02666666666666667,
+     "inaccuracy_rate_50cp": 0.4666666666666667,
+     "mean_loss_cp": 722.7333333333333,
+     "median_loss_cp": 45.5
+    }
+   }
+  }
+ },
+ "technology_update": "docs/novazero/research/PHASE8_TECHNOLOGY_UPDATE.md",
+ "elapsed_sec": 0.01
+}

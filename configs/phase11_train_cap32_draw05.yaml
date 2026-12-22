@@ -1,0 +1,31 @@
+# Phase 11 E11-2: shared architecture + draw-weight recipe on game-capped union_v3_cap32.
+# Same model/training hyperparameters as Phase 10 E10-3 shared_draw05, only training data density changes.
+seed: 202606
+device: auto
+data:
+  out_dir: artifacts/phase11/datasets/union_v3_cap32
+  prepared: true
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 4096
+  checkpoint_every: 100
+  epochs: 6
+  grad_clip: 1.0
+  log_every: 100
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase11/models/cap32_shared_draw05
+  policy_weight: 1.0
+  select_metric: wdl
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_class_weights: [1.0, 0.5, 1.0]
+  wdl_weight: 1.0
+  weight_decay: 0.0001

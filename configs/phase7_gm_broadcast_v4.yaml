@@ -1,0 +1,34 @@
+# Phase 7 GM-vs-GM dataset v4: canonical identity resolution, broadcast-keyword TC
+# classification, stricter verification metadata and rebalanced class caps.
+# Source: Lichess/tournament-chess-games (Lichess Broadcasts), CC-BY-SA-4.0.
+revision: nova-gm-broadcast-v4
+out_dir: artifacts/phase7/gm_broadcast_v4
+workers: 8
+immutable: true
+dataset:
+  id: Lichess/tournament-chess-games
+  license: CC-BY-SA-4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  attribution: Lichess Broadcasts Dataset
+  revision: 03e83b60448d1e648f84186c08a2763bac628cdd
+  source_glob: /vercel/sandbox/data/broadcasts/*.parquet
+filters:
+  require_standard: true
+  min_plies: 20
+  max_plies: 200
+  allowed_results: ["1-0", "0-1", "1/2-1/2"]
+  excluded_terminations: ["Unplayed", "Unterminated", "Abandoned"]
+selection:
+  seed: 202601
+  max_games: 16000
+  max_positions: 650000
+  max_plies_per_game: 140
+  class_caps:
+    classical: 5500
+    rapid: 5500
+    blitz: 4500
+    bullet: 80
+    unspecified: 700
+splits:
+  val_frac: 0.15
+  test_frac: 0.15

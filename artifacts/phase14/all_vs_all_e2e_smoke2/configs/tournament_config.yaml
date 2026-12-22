@@ -1,0 +1,83 @@
+schema_version: 1
+mode: smoke
+created_utc: '2026-12-21T03:17:26Z'
+data_dir: artifacts/phase14/all_vs_all_e2e_smoke2
+engine:
+  binary: experimental/phase14/engine/nz14
+  binary_sha256: 469a917bd000bfdc3bd88d57c145ba0ac4b0e40d9ee41c9ec604ad0a5ded0042
+  uci_options:
+    Hash: 64
+    Threads: 1
+  identity_verification:
+    fen: r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+    tolerance_cp: 1
+    per_game: true
+time_control:
+  label: 10+0
+  initial_ms: 600000
+  increment_ms: 0
+  soft_fraction: 0.0015
+  soft_min_ms: 100
+  hard_forfeit: true
+  max_plies: 400
+openings:
+  file: configs/openings_100.json
+  sha256: 0fe18959bb426b66b979330b0dcbb66f7fc06de8fed6ff6c1330765c23ec34e2
+  base_opening_indices:
+  - 0
+  - 1
+  extension_opening_indices: []
+  base_games_per_pairing: 4
+  extended_games_per_pairing: 4
+tournament:
+  protocol: round_robin_all_vs_all
+  registered_models: 2
+  pairings_expected: 1
+  base_games_expected: 4
+  max_games_expected: 4
+  workers: 4
+  settings_identical_all_candidates: true
+adaptive_extension:
+  enabled: false
+  trigger_ci_includes_zero: true
+  trigger_abs_elo_below: 35.0
+  trigger_elo_ci_width_above: 100.0
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20261221
+  alpha: 0.05
+statistics:
+  confidence: 0.95
+  alpha: 0.05
+  bootstrap_resamples_pairwise: 10000
+  bootstrap_resamples_bradley_terry: 2000
+  bootstrap_resamples_live: 100
+  bootstrap_seed: 20261221
+  multiple_comparison: holm_bonferroni
+  elo_scale: 400.0
+  paired_unit: opening (two color-reversed games)
+models:
+- model_id: exp_hyb_h128_sf12
+  nnue_path: artifacts/phase14/models/exp_hyb_h128_sf12/nnue.nz14
+  sha256: 9ccb937e65cc5d44a6348b56b96d0ccce2fd0cf8384f962d3b628d8c401baeba
+  eligibility: SUPERSEDED_PRE_FIX
+  arch: hybrid
+  in_size: 1728
+  hidden: 128
+  hidden2: 32
+  parameter_count: 225473
+  expected_eval_cp: 41
+- model_id: clean_exp_hyb_h128_sf12
+  nnue_path: artifacts/phase14/models_clean/exp_hyb_h128_sf12/nnue.nz14
+  sha256: 137d02c662c1e306d4497ceef167428b98564beb82cf4216bdf167f54428d93a
+  eligibility: CLEAN
+  arch: hybrid
+  in_size: 1728
+  hidden: 128
+  hidden2: 32
+  parameter_count: 225473
+  expected_eval_cp: 56
+pairings:
+- pairing_id: p01
+  pairing_dir: p01__clean_exp_hyb_h128_sf12__vs__exp_hyb_h128_sf12
+  model_a: clean_exp_hyb_h128_sf12
+  model_b: exp_hyb_h128_sf12

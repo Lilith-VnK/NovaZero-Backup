@@ -1,0 +1,267 @@
+{
+ "phase": 11,
+ "generated_utc": "2026-12-19T10:14:48Z",
+ "experiments": [
+  {
+   "experiment_id": "E11-0",
+   "title": "Phase 10 postmortem, preservation audit, calibration/search diagnostics",
+   "hypothesis": "Phase 10 temperature/draw effects may be confounded by style re-ranking on WDL-derived centipawns and by budget-dependent evaluation scale.",
+   "status": "completed",
+   "evidence": {
+    "audit": "artifacts/phase11/audit.json",
+    "diagnostics": "artifacts/phase11/diagnostics.json",
+    "mean_candidates_within_40cp": {
+     "phase5_official": 5.175,
+     "p9_gate_draw05_raw": 2.7083333333333335,
+     "p10_shared_draw05_raw": 2.7916666666666665,
+     "p10_T050": 1.6166666666666667,
+     "p10_T075": 2.1083333333333334,
+     "p10_T400": 20.383333333333333
+    }
+   },
+   "conclusion": "Confirmed large evaluation-scale confound: candidate width at 40 cp ranges from 1.62 (T=0.5) to 20.38 (T=4.0), while validation CE favors T=4.0."
+  },
+  {
+   "experiment_id": "E11-1",
+   "title": "Style-enabled vs objective-only temperature interaction across budgets",
+   "hypothesis": "If Phase 10 temperature gains came from style-margin rescaling, objective-only matches should remove or reduce them; if search compatibility also matters, budget decay remains objective-only.",
+   "status": "completed",
+   "evidence": {
+    "artifacts/phase11/benchmarks/obj_T050_movetime100.json": {
+     "elo": -36.3,
+     "ci95": 56.9,
+     "style": false,
+     "tc": "100ms/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T050_nodes12000.json": {
+     "elo": -73.5,
+     "ci95": 41.8,
+     "style": false,
+     "tc": "12000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T050_nodes6000.json": {
+     "elo": 29.0,
+     "ci95": 40.0,
+     "style": false,
+     "tc": "6000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_movetime100.json": {
+     "elo": -29.0,
+     "ci95": 51.2,
+     "style": false,
+     "tc": "100ms/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_nodes12000.json": {
+     "elo": -0.0,
+     "ci95": 44.9,
+     "style": false,
+     "tc": "12000 nodes/move"
+    },
+    "artifacts/phase11/benchmarks/obj_T075_nodes6000.json": {
+     "elo": 58.5,
+     "ci95": 44.6,
+     "style": false,
+     "tc": "6000 nodes/move"
+    }
+   },
+   "conclusion": "Supported in part: objective-only matches vs Phase 5 no-style give T=0.5 6000 nodes +29.0 +/- 40.0 Elo (W-D-L 20-64-12, 96 games), T=0.75 6000 nodes +58.5 +/- 44.6 Elo (W-D-L 28-56-12, 96 games); 12000 nodes T=0.5 -73.5 +/- 41.8 Elo (W-D-L 8-60-28, 96 games), T=0.75 -0.0 +/- 44.9 Elo (W-D-L 20-56-20, 96 games); 100 ms T=0.5 -36.3 +/- 56.9 Elo (W-D-L 27-32-37, 96 games), T=0.75 -29.0 +/- 51.2 Elo (W-D-L 22-44-30, 96 games). The Phase 10 6000-node gain shrinks or reverses outside the style-confounded configuration."
+  },
+  {
+   "experiment_id": "E11-2",
+   "title": "Game-capped training split (max 32 positions/game)",
+   "hypothesis": "Reducing consecutive-position density and repeated positions improves generalization and match strength relative to union_v3 at equal recipe.",
+   "status": "completed",
+   "evidence": {
+    "data_audits": [
+     "artifacts/phase11/datasets/union_v3_cap32"
+    ],
+    "train": {
+     "artifacts/phase11/models/cap32_shared_draw05": {
+      "config_path": "configs/phase11_train_cap32_draw05.yaml",
+      "config": {
+       "seed": 202606,
+       "device": "auto",
+       "data": {
+        "out_dir": "artifacts/phase11/datasets/union_v3_cap32",
+        "prepared": true
+       },
+       "model": {
+        "features": 41601,
+        "H": 64,
+        "H2": 64,
+        "bias_init": 0.25,
+        "init_scale": 0.05,
+        "sparse_grad": false
+       },
+       "train": {
+        "amp": true,
+        "batch_size": 4096,
+        "checkpoint_every": 100,
+        "epochs": 6,
+        "grad_clip": 1.0,
+        "log_every": 100,
+        "lr": 0.0015,
+        "max_steps": 0,
+        "out_dir": "artifacts/phase11/models/cap32_shared_draw05",
+        "policy_weight": 1.0,
+        "select_metric": "wdl",
+        "train_policy": true,
+        "warmup_frac": 0.03,
+        "wdl_class_weights": [
+         1.0,
+         0.5,
+         1.0
+        ],
+        "wdl_weight": 1.0,
+        "weight_decay": 0.0001
+       }
+      },
+      "seed": 202606,
+      "device": "cpu",
+      "resumed_from": null,
+      "amp_requested": true,
+      "amp_active": false,
+      "torch_version": "2.16.0+cpu",
+      "params": 2787717,
+      "steps": 318,
+      "epochs": 6,
+      "train_rows": 215789,
+      "val_rows": 18871,
+      "elapsed_sec": 39.02,
+      "best_val": {
+       "key": 1.1548417441941339,
+       "metrics": {
+        "n": 18871,
+        "wdl_logloss": 1.1548417441941339,
+        "wdl_brier": 0.6876383705577817,
+        "wdl_accuracy": 0.410842032748662,
+        "policy_ce": 3.044600776582206,
+        "policy_top1": 0.15208521011075193,
+        "policy_top3": 0.3159874940384717
+       },
+       "epoch": 1,
+       "step": 106
+      },
+      "final_val": {
+       "n": 18871,
+       "wdl_logloss": 1.1548417441941339,
+       "wdl_brier": 0.6876383705577817,
+       "wdl_accuracy": 0.410842032748662,
+       "policy_ce": 3.044600776582206,
+       "policy_top1": 0.15208521011075193,
+       "policy_top3": 0.3159874940384717
+      },
+      "data_manifest": {
+       "revision": "nova-union-v3",
+       "v4_dir": "artifacts/phase5/data_gm_v4",
+       "gm_dir": "artifacts/phase6/gm_broadcast_v3",
+       "v4_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+       "gm_manifest_sha256": "9149b4376bde17ee431f839da8e195688ef61c96296505031eb5d15dd73ad4f2",
+       "counts": {
+        "v4_train_source": 169057,
+        "v4_train_dropped_blocked_cluster": 320,
+        "v4_train_kept": 168737,
+        "gm_train_source": 242393,
+        "gm_train_dropped_blocked_cluster": 307,
+        "gm_train_dropped_duplicate_fen": 3372,
+        "gm_train_kept": 238714,
+        "union_train": 407451,
+        "v4_val": 7117,
+        "gm_val": 11754,
+        "union_val": 18871,
+        "domain_id_legend": {
+         "0": "phase5_v4",
+         "1": "gm_broadcast"
+        }
+       },
+       "leakage_check_vs_eval": {
+        "v4_val_fen": 0,
+        "v4_val_cluster": 0,
+        "v4_test_fen": 0,
+        "v4_test_cluster": 0,
+        "gm_val_fen": 0,
+        "gm_val_cluster": 0,
+        "gm_test_fen": 0,
+        "gm_test_cluster": 0
+       },
+       "clean": true,
+       "elapsed_sec": 12.134020805358887,
+       "outputs_sha256": {
+        "train.npz": "a0079c2be645220652792e1b18fa7d1a689fd1c62d5a066c29906947a04fb504",
+        "val.npz": "b01f82cf59e73686b33e9d8ec7211514f4ff88712517c4014da62981f4840649"
+       },
+       "phase11_sampling": {
+        "source_dir": "artifacts/phase6/union_v3",
+        "selection": "evenly spaced per game_hash",
+        "max_per_game": 32,
+        "rows_before": 407451,
+        "rows_after": 215789,
+        "created_utc": "2026-12-19T10:01:40Z"
+       }
+      },
+      "checkpoint_sha256": "44e18a4ef14f7833ae768b5a55092680d90f6c940022a635d47f46fe946fdfc9",
+      "export_sha256": "6ada30624a90344467033e27a6f04eb528c70196f5c79958e2a614c0d8b3d898",
+      "export_path": "artifacts/phase11/models/cap32_shared_draw05/model_export.npz",
+      "metrics_jsonl": "artifacts/phase11/models/cap32_shared_draw05/metrics.jsonl"
+     }
+    },
+    "benchmarks": {
+     "artifacts/phase11/benchmarks/cap32_obj_nodes6000.json": {
+      "elo": 29.0,
+      "ci95": 44.8
+     },
+     "artifacts/phase11/benchmarks/cap32_style_nodes6000.json": {
+      "elo": 43.7,
+      "ci95": 37.1
+     }
+    }
+   },
+   "conclusion": "Game-capped split retains all 7372 games at 215789 rows (median 32/game) with zero duplicate FEN rows and zero train/val game overlap, but validation logloss is worse than the full split (1.1548 vs 1.1317). Match screens at 6000 nodes: style-on +43.7 +/- 37.1 Elo (W-D-L 20-68-8, 96 games); objective-only +29.0 +/- 44.8 Elo (W-D-L 24-56-16, 96 games). It does not beat the full-data shared_draw05 result and is not a promotion candidate."
+  },
+  {
+   "experiment_id": "E11-3",
+   "title": "Bidirectional style-margin controls at matched candidate width",
+   "hypothesis": "If fixed 40 cp style margin is scale-confounded, narrowing T=4.0 to 15 cp and widening T=0.5 to 160 cp should shift their match results toward the matched-width baseline.",
+   "status": "completed",
+   "evidence": {
+    "artifacts/phase11/benchmarks/T050_margin160_nodes6000.json": {
+     "elo": 14.5,
+     "ci95": 47.0,
+     "margin": 160
+    },
+    "artifacts/phase11/benchmarks/T400_margin15_nodes6000.json": {
+     "elo": 29.0,
+     "ci95": 40.0,
+     "margin": 15
+    }
+   },
+   "conclusion": "Margin controls shift both arms in the predicted direction: T=4.0 narrowed to 15 cp gives +29.0 +/- 40.0 Elo (W-D-L 20-64-12, 96 games) (Phase 10 default 40 cp was -43.7 +/- 42.3), while T=0.5 widened to 160 cp gives +14.5 +/- 47.0 Elo (W-D-L 24-52-20, 96 games) (Phase 10 default 40 cp was +88.7 +/- 38.6). Candidate width, not raw WDL scale alone, drives the style-on match result. These are screening arms and lack two-budget confirmation."
+  },
+  {
+   "experiment_id": "E11-4",
+   "title": "GM-identity evaluation framework on frozen GM test sets",
+   "hypothesis": "Objective playing strength and human-GM policy similarity are distinct axes.",
+   "status": "completed",
+   "evidence": {
+    "gm_eval": "artifacts/phase11/gm_eval.json",
+    "datasets": [
+     "v4_test",
+     "gm_v3_test"
+    ],
+    "regret_available": true
+   },
+   "conclusion": "Implemented separate agreement/calibration/regret/risk metrics with a fixed Stockfish depth-10 evaluation oracle; policy head top-1 agreement is far below human-top move quality, so style evaluation and objective search must remain separate."
+  },
+  {
+   "experiment_id": "E11-5",
+   "title": "Preservation and release integrity",
+   "hypothesis": "Official Phase 5 release and historical Phase 5-10 artifacts remain unchanged.",
+   "status": "completed",
+   "evidence": {
+    "audit": "artifacts/phase11/audit.json",
+    "preservation_report": "artifacts/phase11/preservation_report.json"
+   },
+   "conclusion": "Baseline hashes and release manifest verified; no historical artifact was modified."
+  }
+ ]
+}

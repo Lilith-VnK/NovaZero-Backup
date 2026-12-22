@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="${NOVAZERO_PYTHON:-python3}"
+export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PYTHON_BIN" -m novazero.uci \
+  --model "$DIR/weights/nnue_primary.npz" \
+  --second-model "$DIR/weights/nnue_secondary.npz" \
+  --style "$DIR/weights/style_head.npz" \
+  --name "NovaZero2_GMStyle" "$@"

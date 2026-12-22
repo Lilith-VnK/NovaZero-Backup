@@ -1,0 +1,31 @@
+# Phase 3 ablation matrix: each hybrid component on/off; strength + latency + style metrics.
+seed: 1234
+depth: 3
+tt_bits: 16
+judged:
+  positions_style: 1500
+  positions_search: 60
+  positions_hybrid: 40
+match:
+  openings: 4
+  max_plies: 50
+gumbel:
+  positions: 60
+  sims: 32
+  top_k: 6
+  cpuct: 1.5
+  gumbel_scale: 1.0
+  match_openings: 4
+  match_max_plies: 50
+style:
+  objective_margin_cp: 40
+  style_weight: 1.0
+  risk_aversion: 0.5
+  strict_margin_cp: 20
+models:
+  primary: artifacts/rl_smoke/promoted/model_export.npz
+  second: artifacts/smoke/model_export.npz
+  style: artifacts/phase3/style/style_net.npz
+human_dataset: artifacts/phase3/human_dataset.npz
+style_metrics: artifacts/phase3/style/metrics.json
+out: artifacts/phase3/ablation_phase3.json

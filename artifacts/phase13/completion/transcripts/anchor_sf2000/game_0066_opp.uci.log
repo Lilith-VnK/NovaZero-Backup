@@ -1,0 +1,1008 @@
+>> uci
+<< Stockfish 19 by the Stockfish developers (see AUTHORS file)
+<< id name Stockfish 19
+<< id author the Stockfish developers (see AUTHORS file)
+<< 
+<< option name Debug Log File type string default <empty>
+<< option name NumaPolicy type string default auto
+<< option name Threads type spin default 1 min 1 max 1024
+<< option name Hash type spin default 16 min 1 max 33554432
+<< option name Clear Hash type button
+<< option name Ponder type check default false
+<< option name MultiPV type spin default 1 min 1 max 256
+<< option name Skill Level type spin default 20 min 0 max 20
+<< option name Move Overhead type spin default 10 min 0 max 5000
+<< option name nodestime type spin default 0 min 0 max 10000
+<< option name UCI_Chess960 type check default false
+<< option name UCI_LimitStrength type check default false
+<< option name UCI_Elo type spin default 1320 min 1320 max 3190
+<< option name UCI_ShowWDL type check default false
+<< option name SyzygyPath type string default <empty>
+<< option name SyzygyProbeDepth type spin default 1 min 1 max 100
+<< option name Syzygy50MoveRule type check default true
+<< option name SyzygyProbeLimit type spin default 7 min 0 max 7
+<< option name EvalFile type string default nn-1a298aa575a0.nnue
+<< uciok
+>> setoption name UCI_LimitStrength value true
+>> setoption name UCI_Elo value 2000
+>> setoption name Threads value 1
+>> setoption name Hash value 16
+>> isready
+<< info string Using 1 thread
+<< readyok
+>> ucinewgame
+>> isready
+<< readyok
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 6 multipv 1 score cp -5 nodes 267 nps 22250 hashfull 0 tbhits 0 time 12 pv b8c6
+<< info depth 2 seldepth 3 multipv 1 score cp 7 nodes 1503 nps 88411 hashfull 0 tbhits 0 time 17 pv b8c6
+<< info depth 3 seldepth 7 multipv 1 score cp -17 nodes 4244 nps 192909 hashfull 0 tbhits 0 time 22 pv f8e7 e1g1 b8c6
+<< info depth 4 seldepth 5 multipv 1 score cp -17 nodes 6390 nps 245769 hashfull 0 tbhits 0 time 26 pv f8e7 e1g1 b8c6 c2c3
+<< info depth 5 seldepth 8 multipv 1 score cp -26 nodes 9116 nps 260457 hashfull 1 tbhits 0 time 35 pv f8e7 c2c4
+<< info depth 6 seldepth 10 multipv 1 score cp -30 nodes 12294 nps 323526 hashfull 1 tbhits 0 time 38 pv d5d8 c2c3 b8d7 b1d2
+<< info depth 7 seldepth 9 multipv 1 score cp -29 nodes 15240 nps 362857 hashfull 2 tbhits 0 time 42 pv d5d8 c2c3 b8d7 d1b3
+<< info depth 8 seldepth 11 multipv 1 score cp -30 nodes 25161 nps 465944 hashfull 5 tbhits 0 time 54 pv f8e7 c2c4 d5d8 d1b3 b8d7 b1c3 e8g8 e1g1
+<< info depth 9 seldepth 17 multipv 1 score cp -36 nodes 50109 nps 575965 hashfull 17 tbhits 0 time 87 pv f8e7 c2c4 d5d8 b1c3 e8g8 d1b3
+<< info depth 9 seldepth 13 multipv 1 score cp 0 nodes 61846 nps 618460 hashfull 22 tbhits 0 time 100 pv h7h6 g5f6
+<< bestmove h7h6 ponder g5f6
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score cp -52 nodes 245 nps 245000 hashfull 0 tbhits 0 time 1 pv g7f6
+<< info depth 2 seldepth 3 multipv 1 score cp -63 nodes 951 nps 951000 hashfull 0 tbhits 0 time 1 pv g7f6 e1g1
+<< info depth 3 seldepth 4 multipv 1 score cp -67 nodes 2089 nps 1044500 hashfull 0 tbhits 0 time 2 pv g7f6 e1g1 b8c6
+<< info depth 4 seldepth 5 multipv 1 score cp -61 nodes 2852 nps 1426000 hashfull 0 tbhits 0 time 2 pv g7f6 b1c3
+<< info depth 5 seldepth 8 multipv 1 score cp -75 nodes 4183 nps 1394333 hashfull 0 tbhits 0 time 3 pv g7f6 e1g1 b8c6 c2c4 d5e4
+<< info depth 6 seldepth 8 multipv 1 score cp -73 nodes 5421 nps 1355250 hashfull 0 tbhits 0 time 4 pv g7f6 e1g1 b8c6 c2c4 d5a5
+<< info depth 7 seldepth 9 multipv 1 score cp -72 nodes 8049 nps 1149857 hashfull 0 tbhits 0 time 7 pv g7f6 e1g1 b8c6 c2c4 d5a5 a2a3 e8c8 b1c3
+<< info depth 8 seldepth 16 multipv 1 score cp -71 nodes 19473 nps 927285 hashfull 2 tbhits 0 time 21 pv d5a5 b1d2 g7f6 e1g1 a5a4
+<< info depth 9 seldepth 13 multipv 1 score cp -78 nodes 25922 nps 893862 hashfull 4 tbhits 0 time 29 pv g7f6 e1g1 d5e4 c2c4
+<< info depth 10 seldepth 20 multipv 1 score cp -78 nodes 44152 nps 735866 hashfull 9 tbhits 0 time 60 pv g7f6 e1g1 d5e4 c2c4 e4c2 b1c3 c2d1 f1d1 b8a6 a2a3 c7c6
+<< info depth 11 seldepth 18 multipv 1 score cp -74 nodes 68397 nps 777238 hashfull 17 tbhits 0 time 88 pv d5a5 c2c3 g7f6 b2b4 a5b6 b1d2 c7c6 d2c4 b6c7 e1g1 b8d7 f1e1 d7b6 c4b6 a7b6 d4d5 c6d5
+<< info depth 11 seldepth 19 multipv 1 score cp -84 nodes 77649 nps 776490 hashfull 21 tbhits 0 time 100 pv g7f6 e1g1 d5e4 b1d2 e4c2 d1c2 f5c2 f1c1 c2a4 c1c7 a4c6 d4d5 c6d5 e2b5 e8d8 c7f7 f8e7 f3d4
+<< bestmove g7f6 ponder e1g1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 2 multipv 1 score cp -77 nodes 242 nps 242000 hashfull 0 tbhits 0 time 1 pv d5d7
+<< info depth 2 seldepth 4 multipv 1 score cp -83 nodes 562 nps 562000 hashfull 0 tbhits 0 time 1 pv d5e4
+<< info depth 3 seldepth 5 multipv 1 score cp -82 nodes 805 nps 805000 hashfull 0 tbhits 0 time 1 pv d5e4
+<< info depth 4 seldepth 6 multipv 1 score cp -76 nodes 1357 nps 1357000 hashfull 0 tbhits 0 time 1 pv d5e4 c2c4
+<< info depth 5 seldepth 9 multipv 1 score cp -84 nodes 2170 nps 1085000 hashfull 0 tbhits 0 time 2 pv d5e4 b1d2 e4c2 d1c2 f5c2
+<< info depth 6 seldepth 10 multipv 1 score cp -84 nodes 3486 nps 1162000 hashfull 0 tbhits 0 time 3 pv c7c6 c2c4 d5a5 b1c3 f8g7 a2a3
+<< info depth 7 seldepth 10 multipv 1 score cp -77 nodes 4359 nps 1453000 hashfull 0 tbhits 0 time 3 pv d5e4 b1d2 e4c2 d1c2 f5c2 f1c1
+<< info depth 8 seldepth 12 multipv 1 score cp -80 nodes 6378 nps 1275600 hashfull 0 tbhits 0 time 5 pv d5e4 b1d2 e4c2 d1c2 f5c2 f1c1 c2a4 c1c7
+<< info depth 9 seldepth 14 multipv 1 score cp -81 nodes 19876 nps 1046105 hashfull 4 tbhits 0 time 19 pv d5a5 c2c4 f8g7 d4d5 e8g8 f3d4 f5g6 d5e6 b8c6 e6f7 g6f7 d4c6 b7c6
+<< info depth 10 seldepth 16 multipv 1 score cp -83 nodes 47278 nps 945560 hashfull 15 tbhits 0 time 50 pv d5e4 b1d2 e4c2 d1c2 f5c2 f1c1 c2a4 c1c7 a4c6 d4d5 c6d5 e2b5 e8d8 c7f7 f8e7
+<< info depth 11 seldepth 20 multipv 1 score cp -72 nodes 66240 nps 920000 hashfull 20 tbhits 0 time 72 pv d5d7 c2c4 b8c6 d4d5 c6e5 f3d4 e6d5 c4d5
+<< info depth 11 seldepth 12 multipv 1 score cp -83 nodes 88594 nps 885940 hashfull 28 tbhits 0 time 100 pv d5e4 b1d2 e4c2 d1c2 f5c2 f1c1 c2a4 c1c7 a4c6 d4d5 c6d5
+<< bestmove d5e4 ponder b1d2
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 4 multipv 1 score cp -76 nodes 218 nps 218000 hashfull 0 tbhits 0 time 1 pv e4g4
+<< info depth 2 seldepth 5 multipv 1 score cp -79 nodes 869 nps 869000 hashfull 0 tbhits 0 time 1 pv e4g4 f1e1
+<< info depth 3 seldepth 5 multipv 1 score cp -93 nodes 1782 nps 1782000 hashfull 0 tbhits 0 time 1 pv e4g4 f1e1 b8c6
+<< info depth 4 seldepth 6 multipv 1 score cp -77 nodes 3078 nps 3078000 hashfull 0 tbhits 0 time 1 pv e4g4 f1e1
+<< info depth 5 seldepth 6 multipv 1 score cp -74 nodes 3670 nps 1835000 hashfull 0 tbhits 0 time 2 pv e4g4 f1e1 b8d7
+<< info depth 6 seldepth 8 multipv 1 score cp -40 nodes 4806 nps 2403000 hashfull 0 tbhits 0 time 2 pv e4g4 h2h3 g4h5
+<< info depth 7 seldepth 9 multipv 1 score cp -48 nodes 7392 nps 1478400 hashfull 0 tbhits 0 time 5 pv e4g4 h2h3 g4h5 b1c3
+<< info depth 8 seldepth 9 multipv 1 score cp -32 nodes 17422 nps 1024823 hashfull 4 tbhits 0 time 17 pv e4g4 h2h3 g4h5 b1c3
+<< info depth 9 seldepth 12 multipv 1 score cp -34 nodes 25927 nps 960259 hashfull 8 tbhits 0 time 27 pv e4g4 d3f5 g4f5 d4d5 f5d5 d1d5 e6d5 f1e1 e8d7 b1c3 c7c6
+<< info depth 10 seldepth 19 multipv 1 score cp -32 nodes 45586 nps 893843 hashfull 14 tbhits 0 time 51 pv e4g4 d3f5 g4f5 d4d5 f5d5 d1d5 e6d5 b1c3
+<< info depth 11 seldepth 16 multipv 1 score cp -34 nodes 63814 nps 924840 hashfull 20 tbhits 0 time 69 pv e4g4 d3f5 g4f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7
+<< info depth 12 seldepth 20 multipv 1 score cp -29 nodes 87254 nps 872540 hashfull 27 tbhits 0 time 100 pv e4g4 d3f5 g4f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8 b1c3 e7b4 a1d1 b4c3 b2c3
+<< bestmove e4g4 ponder d3f5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 4 multipv 1 score cp -29 nodes 305 nps 305000 hashfull 0 tbhits 0 time 1 pv g4h5
+<< info depth 2 seldepth 4 multipv 1 score cp -20 nodes 1106 nps 1106000 hashfull 0 tbhits 0 time 1 pv g4h5
+<< info depth 3 seldepth 5 multipv 1 score cp -22 nodes 2107 nps 1053500 hashfull 0 tbhits 0 time 2 pv g4h5 d3f5 h5f5
+<< info depth 4 seldepth 8 multipv 1 score cp -25 nodes 2834 nps 1417000 hashfull 0 tbhits 0 time 2 pv g4h5 d3f5 h5f5 g1h1
+<< info depth 5 seldepth 10 multipv 1 score cp -27 nodes 3469 nps 1156333 hashfull 0 tbhits 0 time 3 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5
+<< info depth 6 seldepth 8 multipv 1 score cp -27 nodes 4337 nps 1445666 hashfull 0 tbhits 0 time 3 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5
+<< info depth 7 seldepth 8 multipv 1 score cp -27 nodes 5548 nps 1387000 hashfull 1 tbhits 0 time 4 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5
+<< info depth 8 seldepth 10 multipv 1 score cp -29 nodes 7244 nps 1448800 hashfull 1 tbhits 0 time 5 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7
+<< info depth 9 seldepth 11 multipv 1 score cp -18 nodes 13330 nps 1110833 hashfull 2 tbhits 0 time 12 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5
+<< info depth 10 seldepth 17 multipv 1 score cp -11 nodes 37799 nps 969205 hashfull 13 tbhits 0 time 39 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7
+<< info depth 11 seldepth 26 multipv 1 score cp -24 nodes 77574 nps 891655 hashfull 26 tbhits 0 time 87 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8 b1c3 e7b4
+<< info depth 12 seldepth 24 multipv 1 score cp -25 nodes 88129 nps 881290 hashfull 29 tbhits 0 time 100 pv g4h5 d3f5 h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8 b1c3 a8d8
+<< bestmove g4h5 ponder d3f5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 6 multipv 1 score cp -24 nodes 266 nps 266000 hashfull 0 tbhits 0 time 1 pv h5f5
+<< info depth 2 seldepth 4 multipv 1 score cp -24 nodes 625 nps 625000 hashfull 0 tbhits 0 time 1 pv h5f5 d4d5
+<< info depth 3 seldepth 4 multipv 1 score cp 0 nodes 991 nps 991000 hashfull 0 tbhits 0 time 1 pv h8g8 g2g3 h5f5
+<< info depth 4 seldepth 6 multipv 1 score cp -24 nodes 1445 nps 1445000 hashfull 0 tbhits 0 time 1 pv h5f5 d4d5 f5d5 d1d5
+<< info depth 5 seldepth 6 multipv 1 score cp -22 nodes 1974 nps 987000 hashfull 0 tbhits 0 time 2 pv h5f5 d4d5 f5d5 d1d5 e6d5
+<< info depth 6 seldepth 8 multipv 1 score cp -24 nodes 2641 nps 1320500 hashfull 0 tbhits 0 time 2 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7
+<< info depth 7 seldepth 8 multipv 1 score cp -24 nodes 3536 nps 1178666 hashfull 1 tbhits 0 time 3 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7
+<< info depth 8 seldepth 9 multipv 1 score cp -24 nodes 4374 nps 1093500 hashfull 1 tbhits 0 time 4 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4
+<< info depth 9 seldepth 10 multipv 1 score cp -24 nodes 6821 nps 974428 hashfull 2 tbhits 0 time 7 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6
+<< info depth 10 seldepth 11 multipv 1 score cp -24 nodes 11354 nps 946166 hashfull 3 tbhits 0 time 12 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5
+<< info depth 11 seldepth 13 multipv 1 score cp -24 nodes 17915 nps 942894 hashfull 6 tbhits 0 time 19 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8
+<< info depth 12 seldepth 13 multipv 1 score cp -24 nodes 24793 nps 953576 hashfull 7 tbhits 0 time 26 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8 b1c3
+<< info depth 13 seldepth 15 multipv 1 score cp -24 nodes 40725 nps 885326 hashfull 13 tbhits 0 time 46 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3h4 b8c6 h4f5 e8f8 b1c3 a8d8
+<< info depth 14 seldepth 25 multipv 1 score cp -18 nodes 87029 nps 870290 hashfull 29 tbhits 0 time 100 pv h5f5 d4d5 f5d5 d1d5 e6d5 f1e1 f8e7 f3d4 b8c6 d4f5 e8f8 b1c3 e7b4
+<< bestmove h5f5 ponder d4d5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 5 multipv 1 score cp 38 nodes 247 nps 247000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 2 seldepth 3 multipv 1 score cp 31 nodes 1682 nps 1682000 hashfull 0 tbhits 0 time 1 pv h8g8 g1h2
+<< info depth 3 seldepth 4 multipv 1 score cp 47 nodes 2217 nps 1108500 hashfull 0 tbhits 0 time 2 pv h8g8
+<< info depth 4 seldepth 6 multipv 1 score cp 50 nodes 3454 nps 1151333 hashfull 0 tbhits 0 time 3 pv h8g8 g1h1 b8c6 c2c3 e8c8
+<< info depth 5 seldepth 8 multipv 1 score cp 34 nodes 5893 nps 1473250 hashfull 0 tbhits 0 time 4 pv h8g8 g1h2 b8c6 c2c3 e8c8
+<< info depth 6 seldepth 7 multipv 1 score cp 34 nodes 9974 nps 1424857 hashfull 1 tbhits 0 time 7 pv h8g8 g1h2 b8c6 g2g3 e8c8
+<< info depth 7 seldepth 9 multipv 1 score cp -3 nodes 17198 nps 1146533 hashfull 1 tbhits 0 time 15 pv h8g8 g1h1 f8d6 d2c4 b8c6 c2c3
+<< info depth 8 seldepth 15 multipv 1 score cp -21 nodes 29071 nps 1038250 hashfull 4 tbhits 0 time 28 pv b8c6 c2c3 e8c8 d1e2 h8g8 g1h1 c6e7 d2e4
+<< info depth 9 seldepth 14 multipv 1 score cp -23 nodes 48145 nps 962900 hashfull 11 tbhits 0 time 50 pv h8g8 g1h1 b8c6 c2c3 e8c8 d1e2 f5c2 a1b1 c6e7 f1c1 c2f5 f3h4 f5g5
+<< info depth 10 seldepth 16 multipv 1 score cp -24 nodes 69947 nps 971486 hashfull 17 tbhits 0 time 72 pv h8g8 g1h1 b8c6 d1e2 e8c8 c2c3 f5c2 a1b1 c2g6 f1g1 c6e7 d2e4 e7d5 f3h4
+<< info depth 11 seldepth 19 multipv 1 score cp -22 nodes 94055 nps 940550 hashfull 25 tbhits 0 time 100 pv b8c6 d1e2 e8c8 c2c3 h8g8 g1h1 f5c2 f1c1 c2g6 c1g1 g6c2 a2a4 h6h5 g1c1
+<< bestmove b8c6 ponder d1e2
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score cp 12 nodes 196 nps 196000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 2 seldepth 3 multipv 1 score cp -11 nodes 910 nps 910000 hashfull 0 tbhits 0 time 1 pv h8g8 g1h1
+<< info depth 3 seldepth 4 multipv 1 score cp -1 nodes 1531 nps 1531000 hashfull 0 tbhits 0 time 1 pv h8g8 g1h1
+<< info depth 4 seldepth 5 multipv 1 score cp -19 nodes 3067 nps 1533500 hashfull 0 tbhits 0 time 2 pv h8g8 g1h1 c6e7
+<< info depth 5 seldepth 8 multipv 1 score cp -13 nodes 4908 nps 1227000 hashfull 0 tbhits 0 time 4 pv h8g8 g1h1 c6e7
+<< info depth 6 seldepth 12 multipv 1 score cp -16 nodes 6803 nps 1360600 hashfull 0 tbhits 0 time 5 pv h8g8 g1h1 e8c8 d1e2 f5c2 a2a4 c6e7 a4a5 a7a6 b2b4
+<< info depth 7 seldepth 9 multipv 1 score cp -13 nodes 12308 nps 1118909 hashfull 1 tbhits 0 time 11 pv e8c8 d1e2 h6h5 f3h4
+<< info depth 8 seldepth 11 multipv 1 score cp -13 nodes 18636 nps 1035333 hashfull 3 tbhits 0 time 18 pv e8c8 d1e2 h6h5 f3h4
+<< info depth 9 seldepth 10 multipv 1 score cp -4 nodes 27889 nps 996035 hashfull 6 tbhits 0 time 28 pv e8c8 d1e2 c6e7 f3h4 f5h7 a1d1 h8g8
+<< info depth 10 seldepth 12 multipv 1 score cp -8 nodes 56879 nps 997877 hashfull 13 tbhits 0 time 57 pv e8c8 d1e2 c6e7 f3h4 f5h7 a1d1 h8g8 d2e4 e7d5 g1h1
+<< info depth 11 seldepth 15 multipv 1 score cp -2 nodes 88209 nps 1013896 hashfull 23 tbhits 0 time 87 pv e8c8 d1e2 h8g8 g1h1 e6e5 d2e4 e5d4 a1d1 d4c3 d1d8 c6d8 b2c3 d8e6
+<< info depth 12 seldepth 19 multipv 1 score cp -25 upperbound nodes 101350 nps 1013500 hashfull 25 tbhits 0 time 100 pv h6h5 f3h4
+<< bestmove h6h5 ponder f3h4
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score cp 6 nodes 270 nps 270000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 2 seldepth 3 multipv 1 score cp 4 nodes 1500 nps 1500000 hashfull 0 tbhits 0 time 1 pv c6e7
+<< info depth 3 seldepth 6 multipv 1 score cp 4 nodes 2363 nps 2363000 hashfull 0 tbhits 0 time 1 pv c6e7 f1e1
+<< info depth 4 seldepth 8 multipv 1 score cp 3 nodes 3780 nps 1890000 hashfull 0 tbhits 0 time 2 pv h8g8 g1h1 c6e7
+<< info depth 5 seldepth 9 multipv 1 score cp 3 nodes 5054 nps 1684666 hashfull 0 tbhits 0 time 3 pv e8c8 f1e1 c6e7 d2e4 e7d5
+<< info depth 6 seldepth 9 multipv 1 score cp 2 nodes 6733 nps 1683250 hashfull 0 tbhits 0 time 4 pv c6e7 f1e1 e8c8 d2e4 e7d5 g1h1
+<< info depth 7 seldepth 10 multipv 1 score cp 5 nodes 10004 nps 1429142 hashfull 1 tbhits 0 time 7 pv e8c8 f1e1 c6e7 d2e4 h8g8
+<< info depth 8 seldepth 11 multipv 1 score cp 3 nodes 15409 nps 1185307 hashfull 3 tbhits 0 time 13 pv e8c8 f1e1 c6e7 f3h4 f5d3
+<< info depth 9 seldepth 13 multipv 1 score cp 4 nodes 19891 nps 994550 hashfull 4 tbhits 0 time 20 pv e8c8 f1e1 c6e7 d2e4 h8g8 g1h1 e7d5 f3h4 f5f4 g2g3 f4h6 b4b5
+<< info depth 10 seldepth 15 multipv 1 score cp 7 nodes 35508 nps 934421 hashfull 9 tbhits 0 time 38 pv e8c8 g1h1 c6e7 f1e1 h8g8 d2e4
+<< info depth 11 seldepth 24 multipv 1 score cp 14 nodes 69320 nps 949589 hashfull 19 tbhits 0 time 73 pv c6e7 d1a4 c7c6 g1h1 e7d5 c3c4 d5f4 f3h4
+<< info depth 12 seldepth 22 multipv 1 score cp 8 nodes 92020 nps 920200 hashfull 26 tbhits 0 time 100 pv e8c8 d1b1 f5b1 f1b1 c6e7 b1b3 e7d5 a1e1
+<< bestmove e8c8 ponder d1b1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score cp 56 nodes 201 nps 201000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 2 seldepth 3 multipv 1 score cp 76 nodes 856 nps 856000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 3 seldepth 7 multipv 1 score cp 35 nodes 2679 nps 2679000 hashfull 0 tbhits 0 time 1 pv c6e7 c3c4
+<< info depth 4 seldepth 8 multipv 1 score cp 36 nodes 3763 nps 1881500 hashfull 0 tbhits 0 time 2 pv c6e7 g1h1 e7d5 b1b3 h8g8 c3c4 d5f4
+<< info depth 5 seldepth 9 multipv 1 score cp 39 nodes 5477 nps 1825666 hashfull 0 tbhits 0 time 3 pv c6e7 f3h4 f5d3 b1b3
+<< info depth 6 seldepth 7 multipv 1 score cp 43 nodes 6739 nps 1684750 hashfull 0 tbhits 0 time 4 pv c6e7 f3h4 f5d3 b1b3 f8h6
+<< info depth 7 seldepth 9 multipv 1 score cp 52 nodes 9605 nps 1600833 hashfull 1 tbhits 0 time 6 pv c6e7 g1h1
+<< info depth 8 seldepth 19 multipv 1 score cp 57 nodes 21989 nps 1221611 hashfull 4 tbhits 0 time 18 pv c6e7 g1h1
+<< info depth 9 seldepth 15 multipv 1 score cp 49 nodes 31702 nps 1174148 hashfull 7 tbhits 0 time 27 pv h8g8 g1h1 c6e7 b1b3 f8h6 d1b1 f5b1 f1b1
+<< info depth 10 seldepth 16 multipv 1 score cp 57 nodes 48910 nps 1137441 hashfull 13 tbhits 0 time 43 pv h8g8 g1h1 c6e7 c3c4
+<< info depth 11 seldepth 21 multipv 1 score cp 44 nodes 88544 nps 1106800 hashfull 26 tbhits 0 time 80 pv h8g8 g1h1 c6e7 f3h4 f5d3 b1b3 f8h6 d2f3 d3d1 f1d1 d8d6
+<< info depth 11 seldepth 19 multipv 1 score cp 42 nodes 108588 nps 1085880 hashfull 33 tbhits 0 time 100 pv c6e7 f3h4 f5d3 b1b3 f8h6 d2f3 d3d1 f1d1 d8d6 f3d2 d6a6 a2a3 h6d2 d1d2 b7b5 g2g3 a6c6
+<< bestmove c6e7 ponder f3h4
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 10 multipv 1 score cp 120 nodes 203 nps 203000 hashfull 0 tbhits 0 time 1 pv h8g8
+<< info depth 2 seldepth 3 multipv 1 score cp 116 nodes 1086 nps 1086000 hashfull 0 tbhits 0 time 1 pv e7d5
+<< info depth 3 seldepth 4 multipv 1 score cp 128 nodes 1724 nps 1724000 hashfull 0 tbhits 0 time 1 pv e7d5 f3h4
+<< info depth 4 seldepth 5 multipv 1 score cp 140 nodes 2604 nps 2604000 hashfull 0 tbhits 0 time 1 pv e7d5 b1b3
+<< info depth 5 seldepth 7 multipv 1 score cp 155 nodes 3713 nps 1856500 hashfull 0 tbhits 0 time 2 pv e7g6 d2c4 g6f4 c4e3 f5g6
+<< info depth 6 seldepth 10 multipv 1 score cp 227 nodes 5561 nps 1853666 hashfull 0 tbhits 0 time 3 pv e7d5 f3h4 f5d3 d2f3 d3c3 b1b3 c3a5
+<< info depth 7 seldepth 12 multipv 1 score cp 232 nodes 10149 nps 1449857 hashfull 2 tbhits 0 time 7 pv e7d5 b1b3 h8g8 g1h1 g8g2 h1g2 d5f4 g2h1
+<< info depth 8 seldepth 12 multipv 1 score cp 199 nodes 21434 nps 1260823 hashfull 6 tbhits 0 time 17 pv e7d5 f3h4 f5d3 d2f3 d3c3 b1b3 c3a5
+<< info depth 9 seldepth 15 multipv 1 score cp 195 nodes 31544 nps 1126571 hashfull 9 tbhits 0 time 28 pv e7d5 f3h4 f5d3 d2f3 d3c3 b1b3 c3c4 d1b1 c4a4 f1c1 h8g8 b1h7 a4a2
+<< info depth 10 seldepth 22 multipv 1 score cp 189 nodes 56156 nps 1021018 hashfull 16 tbhits 0 time 55 pv e7d5 f3h4 f5d3 b1b3 d5c3 h4f3 h8g8 g1h1 c3d1 b3d3 d1b2 d3b3 b2a4 f1c1 a4b6
+<< info depth 11 seldepth 12 multipv 1 score cp 262 nodes 98577 nps 985770 hashfull 32 tbhits 0 time 100 pv e7d5 b1c1 h8g8 g1h1 d5f4 f3h4 f5b5
+<< bestmove e7d5 ponder b1c1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 6 multipv 1 score cp 265 nodes 182 nps 182000 hashfull 0 tbhits 0 time 1 pv f5d3
+<< info depth 2 seldepth 4 multipv 1 score cp 236 nodes 901 nps 901000 hashfull 0 tbhits 0 time 1 pv f5d3 c3c4
+<< info depth 3 seldepth 4 multipv 1 score cp 267 nodes 1661 nps 1661000 hashfull 0 tbhits 0 time 1 pv f5d3 b1b3 d5c3
+<< info depth 4 seldepth 6 multipv 1 score cp 272 nodes 2358 nps 2358000 hashfull 0 tbhits 0 time 1 pv f5d3 b1b3 d5c3 h4f3
+<< info depth 5 seldepth 7 multipv 1 score cp 315 nodes 3424 nps 1712000 hashfull 0 tbhits 0 time 2 pv f5d3 b1b3 d5c3 h4f3
+<< info depth 6 seldepth 9 multipv 1 score cp 285 nodes 4958 nps 1652666 hashfull 0 tbhits 0 time 3 pv f5d3 h4f3 d5c3 d1b3 c3e2 g1h1 d3b3
+<< info depth 7 seldepth 9 multipv 1 score cp 285 nodes 6257 nps 2085666 hashfull 0 tbhits 0 time 3 pv f5d3 h4f3 d5c3 d1b3 c3e2 g1h1 d3b3
+<< info depth 8 seldepth 13 multipv 1 score cp 285 nodes 9936 nps 1656000 hashfull 1 tbhits 0 time 6 pv f5d3 h4f3 d5c3 b1b3 h8g8 d1a1 d3g6
+<< info depth 9 seldepth 12 multipv 1 score cp 267 nodes 16462 nps 1371833 hashfull 2 tbhits 0 time 12 pv f5d3 b1b3 d5c3 h4f3 h8g8 d1a1 c3e2 g1h1 d3g6 g2g3 g6f5
+<< info depth 10 seldepth 11 multipv 1 score cp 267 nodes 34849 nps 1024970 hashfull 6 tbhits 0 time 34 pv f5d3 b1b3 d5c3 h4f3 h8g8 d1a1 c3e2 g1h1 d3g6 g2g3
+<< info depth 11 seldepth 18 multipv 1 score cp 245 nodes 70797 nps 1041132 hashfull 19 tbhits 0 time 68 pv f5d3 h4f3 d5c3 b1b3 h8g8 d1a1 c3e2 g1h1 d3g6 g2g3 g6f5 h1h2 f8d6 a1d1
+<< info depth 12 seldepth 25 multipv 1 score cp 313 nodes 91977 nps 1069500 hashfull 23 tbhits 0 time 86 pv f5d3 h4f3 d5c3 b1b3 f8h6 f1e1 h6d2 d1d2 d3d2
+<< info depth 13 seldepth 19 multipv 1 score cp 290 nodes 106723 nps 1089010 hashfull 26 tbhits 0 time 98 pv f5d3 h4f3 d5c3 b1b3 h8g8 d1a1 d3g6 f3h4 c3e2 g1h1 g6g5
+<< info depth 14 seldepth 19 multipv 1 score cp 290 nodes 107667 nps 1076670 hashfull 28 tbhits 0 time 100 pv f5d3 h4f3 d5c3 b1b3 h8g8 d1a1 d3g6 f3h4 c3e2 g1h1 g6g5
+<< bestmove f5d3 ponder h4f3
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score cp 290 nodes 342 nps 342000 hashfull 0 tbhits 0 time 1 pv d5c3
+<< info depth 2 seldepth 4 multipv 1 score cp 320 nodes 645 nps 645000 hashfull 0 tbhits 0 time 1 pv d5c3 b1b3
+<< info depth 3 seldepth 4 multipv 1 score cp 290 nodes 1153 nps 1153000 hashfull 0 tbhits 0 time 1 pv d5c3 b1b3 f8h6
+<< info depth 4 seldepth 6 multipv 1 score cp 310 nodes 1841 nps 1841000 hashfull 0 tbhits 0 time 1 pv d5c3 b1b3 f8h6 f1e1
+<< info depth 5 seldepth 7 multipv 1 score cp 309 nodes 2365 nps 1182500 hashfull 0 tbhits 0 time 2 pv f8h6 b1b3 d5c3
+<< info depth 6 seldepth 9 multipv 1 score cp 309 nodes 4068 nps 1356000 hashfull 1 tbhits 0 time 3 pv d5c3 b1b3 f8h6 f1e1 h6f4 g2g3
+<< info depth 7 seldepth 8 multipv 1 score cp 330 nodes 6201 nps 1240200 hashfull 2 tbhits 0 time 5 pv d5c3 b1b3 f8h6 f1e1 h6f4 g2g3 h8g8
+<< info depth 8 seldepth 13 multipv 1 score cp 307 nodes 7692 nps 1282000 hashfull 3 tbhits 0 time 6 pv d5c3 b1b3 f8h6 f1e1 h6d2 d1d2 d3d2 f3d2 d8d4 b3c3 d4d2
+<< info depth 9 seldepth 11 multipv 1 score cp 307 nodes 10281 nps 1142333 hashfull 3 tbhits 0 time 9 pv d5c3 b1b3 f8h6 f1e1 h6d2 d1d2 d3d2 f3d2 d8d4
+<< info depth 10 seldepth 27 multipv 1 score cp 323 nodes 27821 nps 959344 hashfull 7 tbhits 0 time 29 pv d5c3 b1b3 f8h6 f1e1 h6d2 d1d2 d3d2 f3d2 d8d4 b3c3 d4d2 e1c1 d2d7 a2a4 h8d8
+<< info depth 11 seldepth 19 multipv 1 score cp 361 nodes 67306 nps 947971 hashfull 22 tbhits 0 time 71 pv d5c3 b1b3 e6e5 f1e1 e5d4 d1a1 h8g8 f3d4 d3d4 a1c3 d4d2 c3d2 d8d2
+<< info depth 11 seldepth 7 multipv 1 score cp 0 nodes 91192 nps 911920 hashfull 35 tbhits 0 time 100 pv f8d6 c3c4
+<< bestmove f8d6 ponder c3c4
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 4 multipv 1 score cp 249 nodes 302 nps 302000 hashfull 0 tbhits 0 time 1 pv d5c3
+<< info depth 2 seldepth 4 multipv 1 score cp 202 nodes 1419 nps 1419000 hashfull 0 tbhits 0 time 1 pv d5c3 d1b3
+<< info depth 3 seldepth 4 multipv 1 score cp 141 nodes 2711 nps 1355500 hashfull 0 tbhits 0 time 2 pv d5c3 d1b3 h8g8
+<< info depth 4 seldepth 8 multipv 1 score cp 70 nodes 5367 nps 1789000 hashfull 0 tbhits 0 time 3 pv d5c3 d1b3 h8g8 g1h1
+<< info depth 5 seldepth 8 multipv 1 score cp 86 nodes 7210 nps 1802500 hashfull 0 tbhits 0 time 4 pv d5c3 d1b3 h8g8 g1h1
+<< info depth 6 seldepth 8 multipv 1 score cp 101 nodes 8772 nps 1754400 hashfull 0 tbhits 0 time 5 pv d5c3 d1b3 h8g8 g1h1
+<< info depth 7 seldepth 9 multipv 1 score cp 161 nodes 11276 nps 1879333 hashfull 0 tbhits 0 time 6 pv d5c3 d1b3
+<< info depth 8 seldepth 12 multipv 1 score cp 217 nodes 27114 nps 1355700 hashfull 4 tbhits 0 time 20 pv d5c3 b1b3 d6f4 d1e1 d8d4
+<< info depth 9 seldepth 17 multipv 1 score cp 193 nodes 40264 nps 1150400 hashfull 7 tbhits 0 time 35 pv d5c3 b1b3 d6f4 g1h1 f4d2 f3d2 d8d4 d1c1 d3d2 b3c3
+<< info depth 10 seldepth 14 multipv 1 score cp 191 nodes 57779 nps 1132921 hashfull 10 tbhits 0 time 51 pv d5c3 b1b3 d6f4 f1e1 h8g8 d1b1 d8d4 b1d3 d4d3 d2e4 d3f3 e4f6
+<< info depth 10 seldepth 21 multipv 1 score cp 58 nodes 101447 nps 1014470 hashfull 25 tbhits 0 time 100 pv d5f4 c4c5 f4e2 g1h1 d6f4 b1b3 e2c3 b5b6 a7b6 d1c1 f4d2 f3d2 d8d4 c5b6 d3d2 c1c3 d2c3 b3c3
+<< bestmove d5f4 ponder c4c5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 5 multipv 1 score cp 124 nodes 256 nps 256000 hashfull 0 tbhits 0 time 1 pv h8g8 c5d6
+<< info depth 2 seldepth 5 multipv 1 score cp 37 nodes 1081 nps 1081000 hashfull 0 tbhits 0 time 1 pv d3g6 f3h4
+<< info depth 3 seldepth 10 multipv 1 score cp 33 nodes 2058 nps 2058000 hashfull 0 tbhits 0 time 1 pv d6c5 d4c5 d3g6 f3e1 d8d2 d1d2
+<< info depth 4 seldepth 10 multipv 1 score cp 34 nodes 3325 nps 1662500 hashfull 0 tbhits 0 time 2 pv h8g8 g1h1 g8g2
+<< info depth 5 seldepth 7 multipv 1 score cp 65 nodes 3765 nps 1882500 hashfull 0 tbhits 0 time 2 pv h8g8 g1h1 g8g2
+<< info depth 6 seldepth 14 multipv 1 score cp 33 nodes 24792 nps 1304842 hashfull 4 tbhits 0 time 19 pv d3g6 f3h4 f4h3 g1h1 g6g4 d1g4 h5g4 c5d6 h8h4 g2h3
+<< info depth 7 seldepth 14 multipv 1 score cp 33 nodes 26148 nps 1307400 hashfull 4 tbhits 0 time 20 pv d3g6 f3h4 f4h3 g1h1 g6g4 d1g4 h5g4 c5d6 h8h4 g2h3
+<< info depth 8 seldepth 14 multipv 1 score cp 34 nodes 53704 nps 1220545 hashfull 12 tbhits 0 time 44 pv d6c5 d4c5 d3g6 f3e1 f4g2 e1g2 h8g8
+<< info depth 9 seldepth 23 multipv 1 score cp 40 nodes 74165 nps 1196209 hashfull 17 tbhits 0 time 62 pv d6c5 d4c5 d3g6 f3h4 g6g5 b5b6 a7b6 d1a4 d8d2 a4a8 c8d7 a8h8 f4h3 g1h2 g5h4 g2h3 d2f2 f1f2 h4f2 h2h1
+<< info depth 9 seldepth 12 multipv 1 score cp 0 nodes 118112 nps 1181120 hashfull 30 tbhits 0 time 100 pv h8g8 g1h1
+<< bestmove h8g8 ponder g1h1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 6 multipv 1 score cp 49 nodes 440 nps 440000 hashfull 0 tbhits 0 time 1 pv g8g2 g1h1
+<< info depth 2 seldepth 4 multipv 1 score cp 64 nodes 1446 nps 1446000 hashfull 0 tbhits 0 time 1 pv d3f5
+<< info depth 3 seldepth 6 multipv 1 score cp 92 nodes 2812 nps 1406000 hashfull 0 tbhits 0 time 2 pv d3f5
+<< info depth 4 seldepth 5 multipv 1 score cp 140 nodes 3455 nps 1727500 hashfull 0 tbhits 0 time 2 pv g8g2 g1h1
+<< info depth 5 seldepth 8 multipv 1 score cp 176 nodes 5258 nps 1752666 hashfull 0 tbhits 0 time 3 pv g8g2 g1h1
+<< info depth 6 seldepth 7 multipv 1 score cp 241 nodes 7500 nps 1875000 hashfull 0 tbhits 0 time 4 pv g8g2 g1h1 d3f5
+<< info depth 7 seldepth 9 multipv 1 score cp 350 nodes 9993 nps 1998600 hashfull 0 tbhits 0 time 5 pv g8g2 g1h1 d3f5
+<< info depth 8 seldepth 14 multipv 1 score cp 294 nodes 13594 nps 1699250 hashfull 1 tbhits 0 time 8 pv g8g2 g1h1 d3f5 d6d7 d8d7 f3g1 g2g1 h1g1
+<< info depth 9 seldepth 10 multipv 1 score cp 419 nodes 21067 nps 1404466 hashfull 3 tbhits 0 time 15 pv g8g2 g1h1 d3f5 d6d7 c8d7 f3g1
+<< info depth 10 seldepth 14 multipv 1 score cp 583 nodes 29179 nps 1326318 hashfull 3 tbhits 0 time 22 pv g8g2 g1h1 d3f5 d6d7 c8d7 f3g1 g2g1 h1g1
+<< info depth 11 seldepth 14 multipv 1 score cp 543 nodes 41385 nps 1217205 hashfull 8 tbhits 0 time 34 pv g8g2 g1h1 d3f5 d6d7 c8d7 f3e5 f6e5 d1f3 g2g7 d2e4 e5d4
+<< info depth 12 seldepth 15 multipv 1 score cp 497 nodes 55633 nps 1159020 hashfull 12 tbhits 0 time 48 pv g8g2 g1h1 d3f5 d6d7 c8d7 f3e5 f6e5 d1f3 g2g7 d2e4 e5d4 e4c5 f5c5
+<< info depth 13 seldepth 17 multipv 1 score cp 544 nodes 72325 nps 1148015 hashfull 15 tbhits 0 time 63 pv g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5
+<< info depth 14 seldepth 18 multipv 1 score cp 549 nodes 91473 nps 1157886 hashfull 22 tbhits 0 time 79 pv g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 d8d6 b1b4 d6d8 d2e4 g5g8 e4c5 f5h3 f3h3 f4h3
+<< info depth 15 seldepth 21 multipv 1 score cp 498 nodes 112522 nps 1125220 hashfull 28 tbhits 0 time 100 pv g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f3a3 f5h3 a3h3 f4h3 h1h2 h3f4 b1b3 g5g4
+<< bestmove g8g2 ponder g1h1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 5 multipv 1 score cp 497 nodes 707 nps 707000 hashfull 0 tbhits 0 time 1 pv d3f5
+<< info depth 2 seldepth 4 multipv 1 score cp 497 nodes 1501 nps 1501000 hashfull 0 tbhits 0 time 1 pv d3f5 f3g5
+<< info depth 3 seldepth 4 multipv 1 score cp 497 nodes 2600 nps 2600000 hashfull 0 tbhits 0 time 1 pv d3f5 f3g5 g2g5
+<< info depth 4 seldepth 8 multipv 1 score cp 497 nodes 3797 nps 1898500 hashfull 0 tbhits 0 time 2 pv d3f5 f3g5 g2g5 d1f3
+<< info depth 5 seldepth 6 multipv 1 score cp 497 nodes 4910 nps 2455000 hashfull 0 tbhits 0 time 2 pv d3f5 f3g5 g2g5 d1f3 d8d6
+<< info depth 6 seldepth 10 multipv 1 score cp 497 nodes 6144 nps 2048000 hashfull 0 tbhits 0 time 3 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4
+<< info depth 7 seldepth 10 multipv 1 score cp 502 nodes 7600 nps 2533333 hashfull 0 tbhits 0 time 3 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 8 seldepth 10 multipv 1 score cp 502 nodes 9135 nps 2283750 hashfull 0 tbhits 0 time 4 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 9 seldepth 10 multipv 1 score cp 502 nodes 11234 nps 2246800 hashfull 0 tbhits 0 time 5 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 10 seldepth 16 multipv 1 score cp 461 nodes 13917 nps 1988142 hashfull 0 tbhits 0 time 7 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f1d1
+<< info depth 11 seldepth 16 multipv 1 score cp 500 nodes 20188 nps 1552923 hashfull 3 tbhits 0 time 13 pv d3f5 f3g5 g2g5 d1f3 f4h3 f3f5 g5f5
+<< info depth 12 seldepth 15 multipv 1 score cp 426 nodes 31945 nps 1331041 hashfull 6 tbhits 0 time 24 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f1d1 g5g4 f3a3
+<< info depth 13 seldepth 16 multipv 1 score cp 477 nodes 65344 nps 871253 hashfull 17 tbhits 0 time 75 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 b1d1
+<< info depth 14 seldepth 23 multipv 1 score cp 480 nodes 88036 nps 880360 hashfull 27 tbhits 0 time 100 pv d3f5 f3g5 g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f3a3 f4h3 b1b3 f5d5 f2f3
+<< bestmove d3f5 ponder f3g5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 5 multipv 1 score cp 480 nodes 205 nps 205000 hashfull 0 tbhits 0 time 1 pv g2g5
+<< info depth 2 seldepth 6 multipv 1 score cp 531 nodes 545 nps 545000 hashfull 0 tbhits 0 time 1 pv g2g5 d1f3 d8d6
+<< info depth 3 seldepth 4 multipv 1 score cp 531 nodes 866 nps 866000 hashfull 0 tbhits 0 time 1 pv g2g5 d1f3 d8d6
+<< info depth 4 seldepth 8 multipv 1 score cp 485 nodes 1382 nps 1382000 hashfull 0 tbhits 0 time 1 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 5 seldepth 8 multipv 1 score cp 485 nodes 1976 nps 1976000 hashfull 0 tbhits 0 time 1 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 6 seldepth 8 multipv 1 score cp 485 nodes 2747 nps 1373500 hashfull 0 tbhits 0 time 2 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 7 seldepth 8 multipv 1 score cp 485 nodes 3792 nps 1264000 hashfull 0 tbhits 0 time 3 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 8 seldepth 14 multipv 1 score cp 543 nodes 5372 nps 1343000 hashfull 0 tbhits 0 time 4 pv g2g5 d1f3 d8d6 b5b6 a7b6
+<< info depth 9 seldepth 14 multipv 1 score cp 481 nodes 8827 nps 1103375 hashfull 1 tbhits 0 time 8 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f3a3 g5g4 a3f8 d4d8
+<< info depth 10 seldepth 16 multipv 1 score cp 488 nodes 17405 nps 916052 hashfull 5 tbhits 0 time 19 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 f3a3 d4d3
+<< info depth 11 seldepth 19 multipv 1 score cp 513 nodes 29057 nps 908031 hashfull 9 tbhits 0 time 32 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 b1d1
+<< info depth 12 seldepth 20 multipv 1 score cp 541 nodes 50219 nps 881035 hashfull 16 tbhits 0 time 57 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 d4d1 f1d1 f4h3 b3a3 h3f2 h1g2 f2d1
+<< info depth 13 seldepth 23 multipv 1 score cp 529 nodes 74671 nps 899650 hashfull 24 tbhits 0 time 83 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 b5b6 a7b6 b1d1 d4d5 d1d5 f5d5 f3d5 e6d5
+<< info depth 14 seldepth 22 multipv 1 score cp 534 nodes 88867 nps 888670 hashfull 33 tbhits 0 time 100 pv g2g5 d1f3 d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3 b3a3 d3f2 h1g2 g4h3 g2g1 d4d1 f1d1 f2d1 a3f8 c8d7
+<< bestmove g2g5 ponder d1f3
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 9 multipv 1 score cp 532 nodes 229 nps 229000 hashfull 0 tbhits 0 time 1 pv d8d6
+<< info depth 2 seldepth 6 multipv 1 score cp 532 nodes 545 nps 545000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4
+<< info depth 3 seldepth 5 multipv 1 score cp 532 nodes 893 nps 893000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4
+<< info depth 4 seldepth 6 multipv 1 score cp 532 nodes 1337 nps 1337000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5
+<< info depth 5 seldepth 6 multipv 1 score cp 532 nodes 1880 nps 1880000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 6 seldepth 10 multipv 1 score cp 532 nodes 2622 nps 1311000 hashfull 1 tbhits 0 time 2 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1
+<< info depth 7 seldepth 9 multipv 1 score cp 532 nodes 3132 nps 1044000 hashfull 1 tbhits 0 time 3 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4
+<< info depth 8 seldepth 10 multipv 1 score cp 532 nodes 4208 nps 1402666 hashfull 1 tbhits 0 time 3 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3
+<< info depth 9 seldepth 10 multipv 1 score cp 532 nodes 8282 nps 1035250 hashfull 2 tbhits 0 time 8 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3
+<< info depth 10 seldepth 16 multipv 1 score cp 532 nodes 12437 nps 1036416 hashfull 4 tbhits 0 time 12 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3 b3a3
+<< info depth 11 seldepth 16 multipv 1 score cp 532 nodes 26939 nps 897966 hashfull 9 tbhits 0 time 30 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3 b3a3 d3f2 h1g2 g4h3 g2g1
+<< info depth 12 seldepth 16 multipv 1 score cp 532 nodes 49365 nps 914166 hashfull 17 tbhits 0 time 54 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3 b3a3 d3f2 h1g2 g4h3 g2g1
+<< info depth 13 seldepth 16 multipv 1 score cp 532 nodes 75487 nps 943587 hashfull 24 tbhits 0 time 80 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1d1 g5g4 f3b3 f4d3 b3a3 d3f2 h1g2 g4h3 g2g1
+<< info depth 13 seldepth 9 multipv 1 score cp 0 nodes 95883 nps 958830 hashfull 29 tbhits 0 time 100 pv f4d3 f3f5
+<< bestmove f4d3 ponder f3f5
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 7 multipv 1 score cp 209 nodes 641 nps 641000 hashfull 0 tbhits 0 time 1 pv d3f4
+<< info depth 2 seldepth 4 multipv 1 score cp 36 nodes 2179 nps 2179000 hashfull 0 tbhits 0 time 1 pv d3f4 d2e4
+<< info depth 3 seldepth 7 multipv 1 score cp 44 nodes 3932 nps 1966000 hashfull 0 tbhits 0 time 2 pv d3f4 d2e4
+<< info depth 4 seldepth 5 multipv 1 score cp 48 nodes 4490 nps 2245000 hashfull 0 tbhits 0 time 2 pv d3f4 d2e4
+<< info depth 5 seldepth 10 multipv 1 score cp 47 nodes 6848 nps 2282666 hashfull 0 tbhits 0 time 3 pv f5f3 d2f3 d3f4 f3g5
+<< info depth 6 seldepth 8 multipv 1 score cp 15 nodes 9182 nps 1836400 hashfull 0 tbhits 0 time 5 pv d3f4 d2e4 g5g4 h3g4 h5g4
+<< info depth 7 seldepth 11 multipv 1 score cp 7 nodes 11802 nps 1967000 hashfull 0 tbhits 0 time 6 pv d3f4 d2e4 g5g4 h3g4 h5g4 f3e3 d8h8 h1g1
+<< info depth 8 seldepth 12 multipv 1 score cp 15 nodes 18363 nps 1836300 hashfull 1 tbhits 0 time 10 pv d3f4 d2e4 c7d6 b5b6 a7b6 f1b1 f4d5 e4g5 f6g5 f3f5 e6f5
+<< info depth 9 seldepth 12 multipv 1 score cp 15 nodes 24877 nps 1776928 hashfull 3 tbhits 0 time 14 pv d3f4 d2e4 c7d6 b5b6 a7b6 f1b1 f4d5 e4g5 f6g5 f3f5 e6f5
+<< info depth 10 seldepth 12 multipv 1 score cp 16 nodes 32039 nps 1601950 hashfull 4 tbhits 0 time 20 pv d3f4 d2e4 c7d6 b5b6 a7b6 f1b1 f4d5 e4g5 f6g5 f3f5 e6f5
+<< info depth 11 seldepth 22 multipv 1 score cp 39 nodes 50296 nps 1479294 hashfull 10 tbhits 0 time 34 pv d3f4 d2e4 c7d6 b5b6 a7b6 e4g5 f6g5 b3b6 f5h3 f3h3 f4h3
+<< info depth 12 seldepth 20 multipv 1 score cp 27 nodes 89026 nps 1253887 hashfull 19 tbhits 0 time 71 pv d3f4 d2e4 c7d6 f1c1 c8b8 e4g5 f6g5 f3c3 f4d5 c3c2 f5c2 c1c2
+<< info depth 13 seldepth 33 multipv 1 score cp 11 upperbound nodes 119912 nps 1199120 hashfull 28 tbhits 0 time 100 pv d3f4 d2e4
+<< bestmove d3f4 ponder d2e4
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 8 multipv 1 score cp 527 nodes 211 nps 211000 hashfull 0 tbhits 0 time 1 pv d8d6
+<< info depth 2 seldepth 6 multipv 1 score cp 527 nodes 458 nps 458000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4
+<< info depth 3 seldepth 5 multipv 1 score cp 527 nodes 705 nps 705000 hashfull 0 tbhits 0 time 1 pv d8d6 b1b4
+<< info depth 4 seldepth 11 multipv 1 score cp 527 nodes 945 nps 945000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4
+<< info depth 5 seldepth 6 multipv 1 score cp 527 nodes 1211 nps 1211000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5
+<< info depth 6 seldepth 10 multipv 1 score cp 527 nodes 1701 nps 1701000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1
+<< info depth 7 seldepth 9 multipv 1 score cp 527 nodes 2215 nps 2215000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4
+<< info depth 8 seldepth 10 multipv 1 score cp 527 nodes 3075 nps 3075000 hashfull 0 tbhits 0 time 1 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 f7f6
+<< info depth 9 seldepth 13 multipv 1 score cp 527 nodes 5408 nps 1802666 hashfull 0 tbhits 0 time 3 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4 f3a3 f5d5 f2f3 b7b6 a3a7
+<< info depth 10 seldepth 12 multipv 1 score cp 527 nodes 10562 nps 1508857 hashfull 1 tbhits 0 time 7 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4 f3a3 f5d5 f2f3
+<< info depth 11 seldepth 13 multipv 1 score cp 527 nodes 14854 nps 1485400 hashfull 2 tbhits 0 time 10 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4 f3a3 f5d5 f2f3 b7b6
+<< info depth 12 seldepth 13 multipv 1 score cp 527 nodes 28242 nps 1283727 hashfull 7 tbhits 0 time 22 pv d8d6 d2e4 d6d4 e4g5 f6g5 b1e1 g5g4 f3a3 f5d5 f2f3 b7b6 a3a7
+<< info depth 12 seldepth 21 multipv 1 score cp 306 nodes 104087 nps 1040870 hashfull 34 tbhits 0 time 100 pv f4h3 b1b3 h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 g1f1 f4d5 d6c7 d8d7 b5b6 a7b6
+<< bestmove f4h3 ponder b1b3
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1 f4h3 b1b3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 7 multipv 1 score cp 305 nodes 281 nps 281000 hashfull 0 tbhits 0 time 1 pv h3f4
+<< info depth 2 seldepth 3 multipv 1 score cp 305 nodes 994 nps 994000 hashfull 0 tbhits 0 time 1 pv h3f4 d2e4
+<< info depth 3 seldepth 4 multipv 1 score cp 305 nodes 1660 nps 1660000 hashfull 0 tbhits 0 time 1 pv h3f4 d2e4 g5g4
+<< info depth 4 seldepth 5 multipv 1 score cp 305 nodes 2330 nps 2330000 hashfull 0 tbhits 0 time 1 pv h3f4 d2e4 g5g4 f1c1
+<< info depth 5 seldepth 7 multipv 1 score cp 305 nodes 3183 nps 1591500 hashfull 0 tbhits 0 time 2 pv h3f4 d2e4 g5g4 f1c1 d8g8
+<< info depth 6 seldepth 11 multipv 1 score cp 305 nodes 4023 nps 2011500 hashfull 0 tbhits 0 time 2 pv h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 g1f1 f4d5
+<< info depth 7 seldepth 9 multipv 1 score cp 305 nodes 5863 nps 1954333 hashfull 0 tbhits 0 time 3 pv h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 g1f1
+<< info depth 8 seldepth 9 multipv 1 score cp 287 nodes 12322 nps 1540250 hashfull 1 tbhits 0 time 8 pv h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 g1f1
+<< info depth 9 seldepth 11 multipv 1 score cp 305 nodes 16221 nps 1351750 hashfull 2 tbhits 0 time 12 pv h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 f3g3
+<< info depth 10 seldepth 18 multipv 1 score cp 325 nodes 30879 nps 1102821 hashfull 7 tbhits 0 time 28 pv f5f4 b3c3 d8d6 d2e4 h3f2 e4f2 f4h4 f3h3
+<< info depth 11 seldepth 18 multipv 1 score cp 337 nodes 45976 nps 999478 hashfull 10 tbhits 0 time 46 pv f5f4 b3c3 d8d6 d2e4 h3f2 e4f2 f4h4 f3h3 h4d4 h3d3 d4h4 d3h3 h4f4 c3f3 f4c4 f3f6
+<< info depth 12 seldepth 33 multipv 1 score cp 376 nodes 93774 nps 937740 hashfull 25 tbhits 0 time 100 pv h3f4 d2e4 g5g4 f1c1 g4h4 h1g1 f5g6 g1f1 f4d5 b5b6 a7b6 b3a3 c7c6 c1c6 c8b8 c6c4 g6e4 f3e4 h4e4 a3a8 b8a8
+<< bestmove h3f4 ponder d2e4
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1 f4h3 b1b3 h3f4 d6c7
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 5 multipv 1 score cp 381 nodes 167 nps 167000 hashfull 0 tbhits 0 time 1 pv d8d4
+<< info depth 2 seldepth 5 multipv 1 score cp 415 nodes 520 nps 520000 hashfull 0 tbhits 0 time 1 pv d8d4 f1c1
+<< info depth 3 seldepth 6 multipv 1 score cp 388 nodes 991 nps 991000 hashfull 0 tbhits 0 time 1 pv d8d4 f1c1 f4d3
+<< info depth 4 seldepth 9 multipv 1 score cp 393 nodes 1562 nps 1562000 hashfull 0 tbhits 0 time 1 pv d8d4 f1c1 f4d3 b5b6 a7b6
+<< info depth 5 seldepth 7 multipv 1 score cp 398 nodes 1942 nps 1942000 hashfull 0 tbhits 0 time 1 pv d8d4 f1c1 f4d3 b5b6 a7b6
+<< info depth 6 seldepth 9 multipv 1 score cp 404 nodes 2530 nps 1265000 hashfull 0 tbhits 0 time 2 pv d8d4 f1c1 f4d3 b5b6 a7b6 b3d3 f5d3
+<< info depth 7 seldepth 11 multipv 1 score cp 433 nodes 3951 nps 987750 hashfull 0 tbhits 0 time 4 pv d8d4 b5b6 a7b6 b3a3 f4d3 f3f5 g5f5
+<< info depth 8 seldepth 10 multipv 1 score cp 547 nodes 8042 nps 1005250 hashfull 1 tbhits 0 time 8 pv d8d4 b5b6 a7b6 b3a3 f4d3 f3f5 g5f5 d2f3
+<< info depth 9 seldepth 11 multipv 1 score cp 704 nodes 17897 nps 941947 hashfull 4 tbhits 0 time 19 pv d8d4 b5b6 a7b6 f3e3 f5d5 d2f3 d4d1
+<< info depth 10 seldepth 12 multipv 1 score cp 599 nodes 21459 nps 975409 hashfull 4 tbhits 0 time 22 pv d8d4 b5b6 a7b6 b3a3 f4d3 a3a8 c8c7 f1c1 d3c5 f3f5 g5f5
+<< info depth 11 seldepth 12 multipv 1 score cp 603 nodes 26243 nps 971962 hashfull 5 tbhits 0 time 27 pv d8d4 b5b6 a7b6 b3a3 f4d3 a3a8 c8c7 f1c1 d3c5 f3f5 g5f5
+<< info depth 12 seldepth 14 multipv 1 score cp 643 nodes 31884 nps 996375 hashfull 6 tbhits 0 time 32 pv d8d4 b5b6 a7b6 b3a3 f4d3 a3a8 c8c7 f1c1 d3c5 f3f5 g5f5 d2f3
+<< info depth 13 seldepth 26 multipv 1 score cp 451 nodes 90188 nps 959446 hashfull 29 tbhits 0 time 94 pv d8d4 b5b6 a7b6 f1c1 f5d5 b3a3 d5f3 d2f3 g5c5 a3a8 c8c7 c1c5 b6c5 f3d4 c5d4 a8f8 d4d3 f8f7 c7d6 f7f6 d6e5
+<< info depth 14 seldepth 23 multipv 1 score cp 238 nodes 94901 nps 949010 hashfull 30 tbhits 0 time 100 pv d8d7 f1c1 f4d5 d2e4 g5g4 f3f5 e6f5 b5b6 a7b6
+<< bestmove d8d7 ponder f1c1
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1 f4h3 b1b3 h3f4 d6c7 d8d7 b3c3
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 4 multipv 1 score cp 376 nodes 155 nps 155000 hashfull 0 tbhits 0 time 1 pv g5g4
+<< info depth 2 seldepth 4 multipv 1 score cp 451 nodes 371 nps 371000 hashfull 0 tbhits 0 time 1 pv d7d4 b5b6 a7b6
+<< info depth 3 seldepth 4 multipv 1 score cp 451 nodes 749 nps 749000 hashfull 0 tbhits 0 time 1 pv d7d4 b5b6 a7b6
+<< info depth 4 seldepth 9 multipv 1 score cp 511 nodes 1143 nps 1143000 hashfull 0 tbhits 0 time 1 pv g5g4 f1c1 g4h4 h1g1
+<< info depth 5 seldepth 7 multipv 1 score cp 524 nodes 1793 nps 896500 hashfull 0 tbhits 0 time 2 pv f5g4 f3g3 f4d5 g3g4 g5g4
+<< info depth 6 seldepth 15 multipv 1 score cp 519 nodes 3029 nps 1009666 hashfull 1 tbhits 0 time 3 pv g5g4 d2e4 f5b5 f1c1 g4h4 h1g1 f4e2 f3e2 b5e2 c3g3 h4g4
+<< info depth 7 seldepth 10 multipv 1 score cp 519 nodes 4345 nps 1086250 hashfull 1 tbhits 0 time 4 pv g5g4 d2e4 f5b5 f1c1 g4h4 h1g1 f4e2 f3e2
+<< info depth 8 seldepth 11 multipv 1 score cp 511 nodes 6181 nps 1030166 hashfull 2 tbhits 0 time 6 pv f5g4 f3g4 g5g4 d2f3 f4d5 c3a3
+<< info depth 9 seldepth 13 multipv 1 score cp 540 nodes 9187 nps 1020777 hashfull 3 tbhits 0 time 9 pv g5g4 b5b6 g4h4 h1g1 f5g5 f3g3 f4e2 g1g2
+<< info depth 10 seldepth 13 multipv 1 score cp 550 nodes 14522 nps 1037285 hashfull 4 tbhits 0 time 14 pv f5g4 f3g4 h5g4 f1e1 g5h5 h1g1
+<< info depth 11 seldepth 17 multipv 1 score cp 552 nodes 18625 nps 931250 hashfull 5 tbhits 0 time 20 pv d7d4 b5b6 a7b6 c3c4 d4c4 d2c4 c8c7
+<< info depth 12 seldepth 14 multipv 1 score cp 533 nodes 35936 nps 764595 hashfull 11 tbhits 0 time 47 pv d7d4 b5b6 a7b6 d2e4 f5e4 f3e4 d4e4 f1d1 f4d5
+<< info depth 13 seldepth 22 multipv 1 score cp 447 nodes 91601 nps 944340 hashfull 31 tbhits 0 time 97 pv f4d5 c3a3 f5f3 d2f3 g5g4 a3a7 d7c7 a7a8 c8d7 a8b8
+<< info depth 13 seldepth 4 multipv 1 score cp 0 nodes 94860 nps 948600 hashfull 32 tbhits 0 time 100 pv d7d4
+<< bestmove d7d4 ponder f3b7
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1 f4h3 b1b3 h3f4 d6c7 d8d7 b3c3 d7d4 f3b7
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 4 multipv 1 score cp -357 nodes 20 nps 20000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6
+<< info depth 2 seldepth 4 multipv 1 score cp -357 nodes 35 nps 35000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6
+<< info depth 3 seldepth 4 multipv 1 score cp -357 nodes 47 nps 47000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6
+<< info depth 4 seldepth 7 multipv 1 score mate -2 nodes 114 nps 114000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 5 seldepth 5 multipv 1 score mate -2 nodes 153 nps 153000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 6 seldepth 5 multipv 1 score mate -2 nodes 209 nps 209000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 7 seldepth 5 multipv 1 score mate -2 nodes 282 nps 282000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 8 seldepth 5 multipv 1 score mate -2 nodes 378 nps 378000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 9 seldepth 5 multipv 1 score mate -2 nodes 504 nps 504000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 10 seldepth 5 multipv 1 score mate -2 nodes 630 nps 630000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 11 seldepth 5 multipv 1 score mate -2 nodes 756 nps 756000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 12 seldepth 5 multipv 1 score mate -2 nodes 895 nps 895000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 13 seldepth 5 multipv 1 score mate -2 nodes 1022 nps 1022000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 14 seldepth 5 multipv 1 score mate -2 nodes 1144 nps 1144000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 15 seldepth 5 multipv 1 score mate -2 nodes 1276 nps 1276000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 16 seldepth 5 multipv 1 score mate -2 nodes 1421 nps 1421000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 17 seldepth 5 multipv 1 score mate -2 nodes 1562 nps 1562000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 18 seldepth 5 multipv 1 score mate -2 nodes 1708 nps 1708000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 19 seldepth 5 multipv 1 score mate -2 nodes 1854 nps 1854000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 20 seldepth 5 multipv 1 score mate -2 nodes 1999 nps 1999000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 21 seldepth 5 multipv 1 score mate -2 nodes 2149 nps 2149000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 22 seldepth 5 multipv 1 score mate -2 nodes 2301 nps 2301000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 23 seldepth 5 multipv 1 score mate -2 nodes 2452 nps 2452000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 24 seldepth 5 multipv 1 score mate -2 nodes 2600 nps 2600000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 25 seldepth 5 multipv 1 score mate -2 nodes 2753 nps 2753000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 26 seldepth 5 multipv 1 score mate -2 nodes 2899 nps 2899000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 27 seldepth 5 multipv 1 score mate -2 nodes 3050 nps 3050000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 28 seldepth 5 multipv 1 score mate -2 nodes 3206 nps 3206000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 29 seldepth 5 multipv 1 score mate -2 nodes 3356 nps 3356000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 30 seldepth 5 multipv 1 score mate -2 nodes 3508 nps 3508000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 31 seldepth 5 multipv 1 score mate -2 nodes 3655 nps 3655000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 32 seldepth 5 multipv 1 score mate -2 nodes 3805 nps 3805000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 33 seldepth 5 multipv 1 score mate -2 nodes 3960 nps 3960000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 34 seldepth 5 multipv 1 score mate -2 nodes 4110 nps 4110000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 35 seldepth 5 multipv 1 score mate -2 nodes 4261 nps 4261000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 36 seldepth 5 multipv 1 score mate -2 nodes 4417 nps 4417000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 37 seldepth 5 multipv 1 score mate -2 nodes 4565 nps 4565000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 38 seldepth 5 multipv 1 score mate -2 nodes 4716 nps 4716000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 39 seldepth 5 multipv 1 score mate -2 nodes 4873 nps 4873000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 40 seldepth 5 multipv 1 score mate -2 nodes 5021 nps 5021000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 41 seldepth 5 multipv 1 score mate -2 nodes 5178 nps 5178000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 42 seldepth 5 multipv 1 score mate -2 nodes 5331 nps 5331000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 43 seldepth 5 multipv 1 score mate -2 nodes 5489 nps 5489000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 44 seldepth 5 multipv 1 score mate -2 nodes 5641 nps 5641000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 45 seldepth 5 multipv 1 score mate -2 nodes 5799 nps 5799000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 46 seldepth 5 multipv 1 score mate -2 nodes 5946 nps 5946000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 47 seldepth 5 multipv 1 score mate -2 nodes 6104 nps 6104000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 48 seldepth 5 multipv 1 score mate -2 nodes 6259 nps 6259000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 49 seldepth 5 multipv 1 score mate -2 nodes 6417 nps 6417000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 50 seldepth 5 multipv 1 score mate -2 nodes 6570 nps 6570000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 51 seldepth 5 multipv 1 score mate -2 nodes 6728 nps 6728000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 52 seldepth 5 multipv 1 score mate -2 nodes 6881 nps 6881000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 53 seldepth 5 multipv 1 score mate -2 nodes 7039 nps 7039000 hashfull 0 tbhits 0 time 1 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 54 seldepth 5 multipv 1 score mate -2 nodes 7189 nps 3594500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 55 seldepth 5 multipv 1 score mate -2 nodes 7347 nps 3673500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 56 seldepth 5 multipv 1 score mate -2 nodes 7505 nps 3752500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 57 seldepth 5 multipv 1 score mate -2 nodes 7658 nps 3829000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 58 seldepth 5 multipv 1 score mate -2 nodes 7815 nps 3907500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 59 seldepth 5 multipv 1 score mate -2 nodes 7967 nps 3983500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 60 seldepth 5 multipv 1 score mate -2 nodes 8125 nps 4062500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 61 seldepth 5 multipv 1 score mate -2 nodes 8283 nps 4141500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 62 seldepth 5 multipv 1 score mate -2 nodes 8438 nps 4219000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 63 seldepth 5 multipv 1 score mate -2 nodes 8596 nps 4298000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 64 seldepth 5 multipv 1 score mate -2 nodes 8754 nps 4377000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 65 seldepth 5 multipv 1 score mate -2 nodes 8908 nps 4454000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 66 seldepth 5 multipv 1 score mate -2 nodes 9066 nps 4533000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 67 seldepth 5 multipv 1 score mate -2 nodes 9215 nps 4607500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 68 seldepth 5 multipv 1 score mate -2 nodes 9373 nps 4686500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 69 seldepth 5 multipv 1 score mate -2 nodes 9531 nps 4765500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 70 seldepth 5 multipv 1 score mate -2 nodes 9683 nps 4841500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 71 seldepth 5 multipv 1 score mate -2 nodes 9841 nps 4920500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 72 seldepth 5 multipv 1 score mate -2 nodes 9999 nps 4999500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 73 seldepth 5 multipv 1 score mate -2 nodes 10157 nps 5078500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 74 seldepth 5 multipv 1 score mate -2 nodes 10311 nps 5155500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 75 seldepth 5 multipv 1 score mate -2 nodes 10469 nps 5234500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 76 seldepth 5 multipv 1 score mate -2 nodes 10627 nps 5313500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 77 seldepth 5 multipv 1 score mate -2 nodes 10776 nps 5388000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 78 seldepth 5 multipv 1 score mate -2 nodes 10934 nps 5467000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 79 seldepth 5 multipv 1 score mate -2 nodes 11092 nps 5546000 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 80 seldepth 5 multipv 1 score mate -2 nodes 11245 nps 5622500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 81 seldepth 5 multipv 1 score mate -2 nodes 11403 nps 5701500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 82 seldepth 5 multipv 1 score mate -2 nodes 11561 nps 5780500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 83 seldepth 5 multipv 1 score mate -2 nodes 11719 nps 5859500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 84 seldepth 5 multipv 1 score mate -2 nodes 11871 nps 5935500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 85 seldepth 5 multipv 1 score mate -2 nodes 12029 nps 6014500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 86 seldepth 5 multipv 1 score mate -2 nodes 12187 nps 6093500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 87 seldepth 5 multipv 1 score mate -2 nodes 12345 nps 6172500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 88 seldepth 5 multipv 1 score mate -2 nodes 12495 nps 6247500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 89 seldepth 5 multipv 1 score mate -2 nodes 12653 nps 6326500 hashfull 0 tbhits 0 time 2 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 90 seldepth 5 multipv 1 score mate -2 nodes 12811 nps 4270333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 91 seldepth 5 multipv 1 score mate -2 nodes 12969 nps 4323000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 92 seldepth 5 multipv 1 score mate -2 nodes 13120 nps 4373333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 93 seldepth 5 multipv 1 score mate -2 nodes 13278 nps 4426000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 94 seldepth 5 multipv 1 score mate -2 nodes 13436 nps 4478666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 95 seldepth 5 multipv 1 score mate -2 nodes 13594 nps 4531333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 96 seldepth 5 multipv 1 score mate -2 nodes 13748 nps 4582666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 97 seldepth 5 multipv 1 score mate -2 nodes 13905 nps 4635000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 98 seldepth 5 multipv 1 score mate -2 nodes 14063 nps 4687666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 99 seldepth 5 multipv 1 score mate -2 nodes 14221 nps 4740333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 100 seldepth 5 multipv 1 score mate -2 nodes 14371 nps 4790333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 101 seldepth 5 multipv 1 score mate -2 nodes 14528 nps 4842666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 102 seldepth 5 multipv 1 score mate -2 nodes 14685 nps 4895000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 103 seldepth 5 multipv 1 score mate -2 nodes 14843 nps 4947666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 104 seldepth 5 multipv 1 score mate -2 nodes 15001 nps 5000333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 105 seldepth 5 multipv 1 score mate -2 nodes 15154 nps 5051333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 106 seldepth 5 multipv 1 score mate -2 nodes 15312 nps 5104000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 107 seldepth 5 multipv 1 score mate -2 nodes 15470 nps 5156666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 108 seldepth 5 multipv 1 score mate -2 nodes 15628 nps 5209333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 109 seldepth 5 multipv 1 score mate -2 nodes 15780 nps 5260000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 110 seldepth 5 multipv 1 score mate -2 nodes 15938 nps 5312666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 111 seldepth 5 multipv 1 score mate -2 nodes 16096 nps 5365333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 112 seldepth 5 multipv 1 score mate -2 nodes 16254 nps 5418000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 113 seldepth 5 multipv 1 score mate -2 nodes 16412 nps 5470666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 114 seldepth 5 multipv 1 score mate -2 nodes 16566 nps 5522000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 115 seldepth 5 multipv 1 score mate -2 nodes 16724 nps 5574666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 116 seldepth 5 multipv 1 score mate -2 nodes 16882 nps 5627333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 117 seldepth 5 multipv 1 score mate -2 nodes 17040 nps 5680000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 118 seldepth 5 multipv 1 score mate -2 nodes 17198 nps 5732666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 119 seldepth 5 multipv 1 score mate -2 nodes 17349 nps 5783000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 120 seldepth 5 multipv 1 score mate -2 nodes 17507 nps 5835666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 121 seldepth 5 multipv 1 score mate -2 nodes 17665 nps 5888333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 122 seldepth 5 multipv 1 score mate -2 nodes 17823 nps 5941000 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 123 seldepth 5 multipv 1 score mate -2 nodes 17981 nps 5993666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 124 seldepth 5 multipv 1 score mate -2 nodes 18139 nps 6046333 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 125 seldepth 5 multipv 1 score mate -2 nodes 18293 nps 6097666 hashfull 0 tbhits 0 time 3 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 126 seldepth 5 multipv 1 score mate -2 nodes 18450 nps 4612500 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 127 seldepth 5 multipv 1 score mate -2 nodes 18607 nps 4651750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 128 seldepth 5 multipv 1 score mate -2 nodes 18764 nps 4691000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 129 seldepth 5 multipv 1 score mate -2 nodes 18922 nps 4730500 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 130 seldepth 5 multipv 1 score mate -2 nodes 19071 nps 4767750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 131 seldepth 5 multipv 1 score mate -2 nodes 19229 nps 4807250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 132 seldepth 5 multipv 1 score mate -2 nodes 19387 nps 4846750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 133 seldepth 5 multipv 1 score mate -2 nodes 19545 nps 4886250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 134 seldepth 5 multipv 1 score mate -2 nodes 19703 nps 4925750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 135 seldepth 5 multipv 1 score mate -2 nodes 19861 nps 4965250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 136 seldepth 5 multipv 1 score mate -2 nodes 20011 nps 5002750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 137 seldepth 5 multipv 1 score mate -2 nodes 20168 nps 5042000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 138 seldepth 5 multipv 1 score mate -2 nodes 20325 nps 5081250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 139 seldepth 5 multipv 1 score mate -2 nodes 20483 nps 5120750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 140 seldepth 5 multipv 1 score mate -2 nodes 20641 nps 5160250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 141 seldepth 5 multipv 1 score mate -2 nodes 20799 nps 5199750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 142 seldepth 5 multipv 1 score mate -2 nodes 20952 nps 5238000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 143 seldepth 5 multipv 1 score mate -2 nodes 21110 nps 5277500 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 144 seldepth 5 multipv 1 score mate -2 nodes 21268 nps 5317000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 145 seldepth 5 multipv 1 score mate -2 nodes 21426 nps 5356500 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 146 seldepth 5 multipv 1 score mate -2 nodes 21584 nps 5396000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 147 seldepth 5 multipv 1 score mate -2 nodes 21742 nps 5435500 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 148 seldepth 5 multipv 1 score mate -2 nodes 21900 nps 5475000 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 149 seldepth 5 multipv 1 score mate -2 nodes 22053 nps 5513250 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 150 seldepth 5 multipv 1 score mate -2 nodes 22211 nps 5552750 hashfull 0 tbhits 0 time 4 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 151 seldepth 5 multipv 1 score mate -2 nodes 22369 nps 4473800 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 152 seldepth 5 multipv 1 score mate -2 nodes 22527 nps 4505400 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 153 seldepth 5 multipv 1 score mate -2 nodes 22685 nps 4537000 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 154 seldepth 5 multipv 1 score mate -2 nodes 22843 nps 4568600 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 155 seldepth 5 multipv 1 score mate -2 nodes 22994 nps 4598800 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 156 seldepth 5 multipv 1 score mate -2 nodes 23152 nps 4630400 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 157 seldepth 5 multipv 1 score mate -2 nodes 23310 nps 4662000 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 158 seldepth 5 multipv 1 score mate -2 nodes 23468 nps 4693600 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 159 seldepth 5 multipv 1 score mate -2 nodes 23626 nps 4725200 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 160 seldepth 5 multipv 1 score mate -2 nodes 23784 nps 4756800 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 161 seldepth 5 multipv 1 score mate -2 nodes 23942 nps 4788400 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 162 seldepth 5 multipv 1 score mate -2 nodes 24095 nps 4819000 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 163 seldepth 5 multipv 1 score mate -2 nodes 24253 nps 4850600 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 164 seldepth 5 multipv 1 score mate -2 nodes 24411 nps 4882200 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 165 seldepth 5 multipv 1 score mate -2 nodes 24569 nps 4913800 hashfull 0 tbhits 0 time 5 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 166 seldepth 5 multipv 1 score mate -2 nodes 24727 nps 4121166 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 167 seldepth 5 multipv 1 score mate -2 nodes 24885 nps 4147500 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 168 seldepth 5 multipv 1 score mate -2 nodes 25043 nps 4173833 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 169 seldepth 5 multipv 1 score mate -2 nodes 25201 nps 4200166 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 170 seldepth 5 multipv 1 score mate -2 nodes 25353 nps 4225500 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 171 seldepth 5 multipv 1 score mate -2 nodes 25511 nps 4251833 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 172 seldepth 5 multipv 1 score mate -2 nodes 25669 nps 4278166 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 173 seldepth 5 multipv 1 score mate -2 nodes 25827 nps 4304500 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 174 seldepth 5 multipv 1 score mate -2 nodes 25985 nps 4330833 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 175 seldepth 5 multipv 1 score mate -2 nodes 26143 nps 4357166 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 176 seldepth 5 multipv 1 score mate -2 nodes 26301 nps 4383500 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 177 seldepth 5 multipv 1 score mate -2 nodes 26450 nps 4408333 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 178 seldepth 5 multipv 1 score mate -2 nodes 26608 nps 4434666 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 179 seldepth 5 multipv 1 score mate -2 nodes 26766 nps 4461000 hashfull 0 tbhits 0 time 6 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 180 seldepth 5 multipv 1 score mate -2 nodes 26924 nps 3846285 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 181 seldepth 5 multipv 1 score mate -2 nodes 27082 nps 3868857 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 182 seldepth 5 multipv 1 score mate -2 nodes 27240 nps 3891428 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 183 seldepth 5 multipv 1 score mate -2 nodes 27398 nps 3914000 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 184 seldepth 5 multipv 1 score mate -2 nodes 27556 nps 3936571 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 185 seldepth 5 multipv 1 score mate -2 nodes 27709 nps 3958428 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 186 seldepth 5 multipv 1 score mate -2 nodes 27867 nps 3981000 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 187 seldepth 5 multipv 1 score mate -2 nodes 28025 nps 4003571 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 188 seldepth 5 multipv 1 score mate -2 nodes 28183 nps 4026142 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 189 seldepth 5 multipv 1 score mate -2 nodes 28341 nps 4048714 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 190 seldepth 5 multipv 1 score mate -2 nodes 28499 nps 4071285 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 191 seldepth 5 multipv 1 score mate -2 nodes 28657 nps 4093857 hashfull 0 tbhits 0 time 7 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 192 seldepth 5 multipv 1 score mate -2 nodes 28815 nps 3601875 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 193 seldepth 5 multipv 1 score mate -2 nodes 28973 nps 3621625 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 194 seldepth 5 multipv 1 score mate -2 nodes 29127 nps 3640875 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 195 seldepth 5 multipv 1 score mate -2 nodes 29285 nps 3660625 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 196 seldepth 5 multipv 1 score mate -2 nodes 29443 nps 3680375 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 197 seldepth 5 multipv 1 score mate -2 nodes 29601 nps 3700125 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 198 seldepth 5 multipv 1 score mate -2 nodes 29759 nps 3719875 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 199 seldepth 5 multipv 1 score mate -2 nodes 29917 nps 3739625 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 200 seldepth 5 multipv 1 score mate -2 nodes 30075 nps 3759375 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 201 seldepth 5 multipv 1 score mate -2 nodes 30233 nps 3779125 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 202 seldepth 5 multipv 1 score mate -2 nodes 30391 nps 3798875 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 203 seldepth 5 multipv 1 score mate -2 nodes 30544 nps 3818000 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 204 seldepth 5 multipv 1 score mate -2 nodes 30702 nps 3837750 hashfull 0 tbhits 0 time 8 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 205 seldepth 5 multipv 1 score mate -2 nodes 30860 nps 3428888 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 206 seldepth 5 multipv 1 score mate -2 nodes 31018 nps 3446444 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 207 seldepth 5 multipv 1 score mate -2 nodes 31176 nps 3464000 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 208 seldepth 5 multipv 1 score mate -2 nodes 31334 nps 3481555 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 209 seldepth 5 multipv 1 score mate -2 nodes 31492 nps 3499111 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 210 seldepth 5 multipv 1 score mate -2 nodes 31650 nps 3516666 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 211 seldepth 5 multipv 1 score mate -2 nodes 31808 nps 3534222 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 212 seldepth 5 multipv 1 score mate -2 nodes 31961 nps 3551222 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 213 seldepth 5 multipv 1 score mate -2 nodes 32119 nps 3568777 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 214 seldepth 5 multipv 1 score mate -2 nodes 32277 nps 3586333 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 215 seldepth 5 multipv 1 score mate -2 nodes 32435 nps 3603888 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 216 seldepth 5 multipv 1 score mate -2 nodes 32593 nps 3621444 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 217 seldepth 5 multipv 1 score mate -2 nodes 32751 nps 3639000 hashfull 0 tbhits 0 time 9 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 218 seldepth 5 multipv 1 score mate -2 nodes 32909 nps 3290900 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 219 seldepth 5 multipv 1 score mate -2 nodes 33067 nps 3306700 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 220 seldepth 5 multipv 1 score mate -2 nodes 33225 nps 3322500 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 221 seldepth 5 multipv 1 score mate -2 nodes 33376 nps 3337600 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 222 seldepth 5 multipv 1 score mate -2 nodes 33534 nps 3353400 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 223 seldepth 5 multipv 1 score mate -2 nodes 33692 nps 3369200 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 224 seldepth 5 multipv 1 score mate -2 nodes 33850 nps 3385000 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 225 seldepth 5 multipv 1 score mate -2 nodes 34008 nps 3400800 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 226 seldepth 5 multipv 1 score mate -2 nodes 34166 nps 3416600 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 227 seldepth 5 multipv 1 score mate -2 nodes 34324 nps 3432400 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 228 seldepth 5 multipv 1 score mate -2 nodes 34482 nps 3448200 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 229 seldepth 5 multipv 1 score mate -2 nodes 34640 nps 3464000 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 230 seldepth 5 multipv 1 score mate -2 nodes 34798 nps 3479800 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 231 seldepth 5 multipv 1 score mate -2 nodes 34952 nps 3495200 hashfull 0 tbhits 0 time 10 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 232 seldepth 5 multipv 1 score mate -2 nodes 35110 nps 3191818 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 233 seldepth 5 multipv 1 score mate -2 nodes 35268 nps 3206181 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 234 seldepth 5 multipv 1 score mate -2 nodes 35426 nps 3220545 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 235 seldepth 5 multipv 1 score mate -2 nodes 35584 nps 3234909 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 236 seldepth 5 multipv 1 score mate -2 nodes 35742 nps 3249272 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 237 seldepth 5 multipv 1 score mate -2 nodes 35900 nps 3263636 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 238 seldepth 5 multipv 1 score mate -2 nodes 36058 nps 3278000 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 239 seldepth 5 multipv 1 score mate -2 nodes 36216 nps 3292363 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 240 seldepth 5 multipv 1 score mate -2 nodes 36374 nps 3306727 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 241 seldepth 5 multipv 1 score mate -2 nodes 36532 nps 3321090 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 242 seldepth 5 multipv 1 score mate -2 nodes 36683 nps 3334818 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 243 seldepth 5 multipv 1 score mate -2 nodes 36841 nps 3349181 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 244 seldepth 5 multipv 1 score mate -2 nodes 36999 nps 3363545 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< info depth 245 seldepth 5 multipv 1 score mate -2 nodes 37156 nps 3377818 hashfull 0 tbhits 0 time 11 pv c8b7 c7c8q b7b6 c8a6
+<< bestmove c8d7 ponder c7c8q
+>> position startpos moves e2e4 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 c8f5 f1e2 e7e6 c1g5 h7h6 g5f6 g7f6 e1g1 d5e4 e2d3 e4g4 h2h3 g4h5 d3f5 h5f5 b1d2 b8c6 c2c3 h6h5 b2b4 e8c8 a1b1 c6e7 b4b5 e7d5 f3h4 f5d3 h4f3 f8d6 c3c4 d5f4 c4c5 h8g8 c5d6 g8g2 g1h1 d3f5 f3g5 g2g5 d1f3 f4d3 b1b3 d3f4 b3b1 f4h3 b1b3 h3f4 d6c7 d8d7 b3c3 d7d4 f3b7 c8d7 c7c8q
+>> go movetime 100
+<< info string Available processors: 0-15
+<< info string Using 1 thread
+<< info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
+<< info string Network replica 1: Shared memory.
+<< info depth 1 seldepth 3 multipv 1 score mate -1 nodes 2 nps 2000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 2 seldepth 3 multipv 1 score mate -1 nodes 4 nps 4000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 3 seldepth 3 multipv 1 score mate -1 nodes 6 nps 6000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 4 seldepth 3 multipv 1 score mate -1 nodes 8 nps 8000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 5 seldepth 3 multipv 1 score mate -1 nodes 10 nps 10000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 6 seldepth 3 multipv 1 score mate -1 nodes 12 nps 12000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 7 seldepth 3 multipv 1 score mate -1 nodes 14 nps 14000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 8 seldepth 3 multipv 1 score mate -1 nodes 16 nps 16000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 9 seldepth 3 multipv 1 score mate -1 nodes 18 nps 18000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 10 seldepth 3 multipv 1 score mate -1 nodes 20 nps 20000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 11 seldepth 3 multipv 1 score mate -1 nodes 22 nps 22000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 12 seldepth 3 multipv 1 score mate -1 nodes 24 nps 24000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 13 seldepth 3 multipv 1 score mate -1 nodes 26 nps 26000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 14 seldepth 3 multipv 1 score mate -1 nodes 28 nps 28000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 15 seldepth 3 multipv 1 score mate -1 nodes 30 nps 30000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 16 seldepth 3 multipv 1 score mate -1 nodes 32 nps 32000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 17 seldepth 3 multipv 1 score mate -1 nodes 34 nps 34000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 18 seldepth 3 multipv 1 score mate -1 nodes 36 nps 36000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 19 seldepth 3 multipv 1 score mate -1 nodes 38 nps 38000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 20 seldepth 3 multipv 1 score mate -1 nodes 40 nps 40000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 21 seldepth 3 multipv 1 score mate -1 nodes 42 nps 42000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 22 seldepth 3 multipv 1 score mate -1 nodes 44 nps 44000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 23 seldepth 3 multipv 1 score mate -1 nodes 46 nps 46000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 24 seldepth 3 multipv 1 score mate -1 nodes 48 nps 48000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 25 seldepth 3 multipv 1 score mate -1 nodes 50 nps 50000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 26 seldepth 3 multipv 1 score mate -1 nodes 52 nps 52000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 27 seldepth 3 multipv 1 score mate -1 nodes 54 nps 54000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 28 seldepth 3 multipv 1 score mate -1 nodes 56 nps 56000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 29 seldepth 3 multipv 1 score mate -1 nodes 58 nps 58000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 30 seldepth 3 multipv 1 score mate -1 nodes 60 nps 60000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 31 seldepth 3 multipv 1 score mate -1 nodes 62 nps 62000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 32 seldepth 3 multipv 1 score mate -1 nodes 64 nps 64000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 33 seldepth 3 multipv 1 score mate -1 nodes 66 nps 66000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 34 seldepth 3 multipv 1 score mate -1 nodes 68 nps 68000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 35 seldepth 3 multipv 1 score mate -1 nodes 70 nps 70000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 36 seldepth 3 multipv 1 score mate -1 nodes 72 nps 72000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 37 seldepth 3 multipv 1 score mate -1 nodes 74 nps 74000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 38 seldepth 3 multipv 1 score mate -1 nodes 76 nps 76000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 39 seldepth 3 multipv 1 score mate -1 nodes 78 nps 78000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 40 seldepth 3 multipv 1 score mate -1 nodes 80 nps 80000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 41 seldepth 3 multipv 1 score mate -1 nodes 82 nps 82000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 42 seldepth 3 multipv 1 score mate -1 nodes 84 nps 84000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 43 seldepth 3 multipv 1 score mate -1 nodes 86 nps 86000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 44 seldepth 3 multipv 1 score mate -1 nodes 88 nps 88000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 45 seldepth 3 multipv 1 score mate -1 nodes 90 nps 90000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 46 seldepth 3 multipv 1 score mate -1 nodes 92 nps 92000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 47 seldepth 3 multipv 1 score mate -1 nodes 94 nps 94000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 48 seldepth 3 multipv 1 score mate -1 nodes 96 nps 96000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 49 seldepth 3 multipv 1 score mate -1 nodes 98 nps 98000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 50 seldepth 3 multipv 1 score mate -1 nodes 100 nps 100000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 51 seldepth 3 multipv 1 score mate -1 nodes 102 nps 102000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 52 seldepth 3 multipv 1 score mate -1 nodes 104 nps 104000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 53 seldepth 3 multipv 1 score mate -1 nodes 106 nps 106000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 54 seldepth 3 multipv 1 score mate -1 nodes 108 nps 108000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 55 seldepth 3 multipv 1 score mate -1 nodes 110 nps 110000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 56 seldepth 3 multipv 1 score mate -1 nodes 112 nps 112000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 57 seldepth 3 multipv 1 score mate -1 nodes 114 nps 114000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 58 seldepth 3 multipv 1 score mate -1 nodes 116 nps 116000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 59 seldepth 3 multipv 1 score mate -1 nodes 118 nps 118000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 60 seldepth 3 multipv 1 score mate -1 nodes 120 nps 120000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 61 seldepth 3 multipv 1 score mate -1 nodes 122 nps 122000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 62 seldepth 3 multipv 1 score mate -1 nodes 124 nps 124000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 63 seldepth 3 multipv 1 score mate -1 nodes 126 nps 126000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 64 seldepth 3 multipv 1 score mate -1 nodes 128 nps 128000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 65 seldepth 3 multipv 1 score mate -1 nodes 130 nps 130000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 66 seldepth 3 multipv 1 score mate -1 nodes 132 nps 132000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 67 seldepth 3 multipv 1 score mate -1 nodes 134 nps 134000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 68 seldepth 3 multipv 1 score mate -1 nodes 136 nps 136000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 69 seldepth 3 multipv 1 score mate -1 nodes 138 nps 138000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 70 seldepth 3 multipv 1 score mate -1 nodes 140 nps 140000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 71 seldepth 3 multipv 1 score mate -1 nodes 142 nps 142000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 72 seldepth 3 multipv 1 score mate -1 nodes 144 nps 144000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 73 seldepth 3 multipv 1 score mate -1 nodes 146 nps 146000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 74 seldepth 3 multipv 1 score mate -1 nodes 148 nps 148000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 75 seldepth 3 multipv 1 score mate -1 nodes 150 nps 150000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 76 seldepth 3 multipv 1 score mate -1 nodes 152 nps 152000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 77 seldepth 3 multipv 1 score mate -1 nodes 154 nps 154000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 78 seldepth 3 multipv 1 score mate -1 nodes 156 nps 156000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 79 seldepth 3 multipv 1 score mate -1 nodes 158 nps 158000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 80 seldepth 3 multipv 1 score mate -1 nodes 160 nps 160000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 81 seldepth 3 multipv 1 score mate -1 nodes 162 nps 162000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 82 seldepth 3 multipv 1 score mate -1 nodes 164 nps 164000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 83 seldepth 3 multipv 1 score mate -1 nodes 166 nps 166000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 84 seldepth 3 multipv 1 score mate -1 nodes 168 nps 168000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 85 seldepth 3 multipv 1 score mate -1 nodes 170 nps 170000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 86 seldepth 3 multipv 1 score mate -1 nodes 172 nps 172000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 87 seldepth 3 multipv 1 score mate -1 nodes 174 nps 174000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 88 seldepth 3 multipv 1 score mate -1 nodes 176 nps 176000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 89 seldepth 3 multipv 1 score mate -1 nodes 178 nps 178000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 90 seldepth 3 multipv 1 score mate -1 nodes 180 nps 180000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 91 seldepth 3 multipv 1 score mate -1 nodes 182 nps 182000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 92 seldepth 3 multipv 1 score mate -1 nodes 184 nps 184000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 93 seldepth 3 multipv 1 score mate -1 nodes 186 nps 186000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 94 seldepth 3 multipv 1 score mate -1 nodes 188 nps 188000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 95 seldepth 3 multipv 1 score mate -1 nodes 190 nps 190000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 96 seldepth 3 multipv 1 score mate -1 nodes 192 nps 192000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 97 seldepth 3 multipv 1 score mate -1 nodes 194 nps 194000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 98 seldepth 3 multipv 1 score mate -1 nodes 196 nps 196000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 99 seldepth 3 multipv 1 score mate -1 nodes 198 nps 198000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 100 seldepth 3 multipv 1 score mate -1 nodes 200 nps 200000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 101 seldepth 3 multipv 1 score mate -1 nodes 202 nps 202000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 102 seldepth 3 multipv 1 score mate -1 nodes 204 nps 204000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 103 seldepth 3 multipv 1 score mate -1 nodes 206 nps 206000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 104 seldepth 3 multipv 1 score mate -1 nodes 208 nps 208000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 105 seldepth 3 multipv 1 score mate -1 nodes 210 nps 210000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 106 seldepth 3 multipv 1 score mate -1 nodes 212 nps 212000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 107 seldepth 3 multipv 1 score mate -1 nodes 214 nps 214000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 108 seldepth 3 multipv 1 score mate -1 nodes 216 nps 216000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 109 seldepth 3 multipv 1 score mate -1 nodes 218 nps 218000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 110 seldepth 3 multipv 1 score mate -1 nodes 220 nps 220000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 111 seldepth 3 multipv 1 score mate -1 nodes 222 nps 222000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 112 seldepth 3 multipv 1 score mate -1 nodes 224 nps 224000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 113 seldepth 3 multipv 1 score mate -1 nodes 226 nps 226000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 114 seldepth 3 multipv 1 score mate -1 nodes 228 nps 228000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 115 seldepth 3 multipv 1 score mate -1 nodes 230 nps 230000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 116 seldepth 3 multipv 1 score mate -1 nodes 232 nps 232000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 117 seldepth 3 multipv 1 score mate -1 nodes 234 nps 234000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 118 seldepth 3 multipv 1 score mate -1 nodes 236 nps 236000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 119 seldepth 3 multipv 1 score mate -1 nodes 238 nps 238000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 120 seldepth 3 multipv 1 score mate -1 nodes 240 nps 240000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 121 seldepth 3 multipv 1 score mate -1 nodes 242 nps 242000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 122 seldepth 3 multipv 1 score mate -1 nodes 244 nps 244000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 123 seldepth 3 multipv 1 score mate -1 nodes 246 nps 246000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 124 seldepth 3 multipv 1 score mate -1 nodes 248 nps 248000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 125 seldepth 3 multipv 1 score mate -1 nodes 250 nps 250000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 126 seldepth 3 multipv 1 score mate -1 nodes 252 nps 252000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 127 seldepth 3 multipv 1 score mate -1 nodes 254 nps 254000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 128 seldepth 3 multipv 1 score mate -1 nodes 256 nps 256000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 129 seldepth 3 multipv 1 score mate -1 nodes 258 nps 258000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 130 seldepth 3 multipv 1 score mate -1 nodes 260 nps 260000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 131 seldepth 3 multipv 1 score mate -1 nodes 262 nps 262000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 132 seldepth 3 multipv 1 score mate -1 nodes 264 nps 264000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 133 seldepth 3 multipv 1 score mate -1 nodes 266 nps 266000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 134 seldepth 3 multipv 1 score mate -1 nodes 268 nps 268000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 135 seldepth 3 multipv 1 score mate -1 nodes 270 nps 270000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 136 seldepth 3 multipv 1 score mate -1 nodes 272 nps 272000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 137 seldepth 3 multipv 1 score mate -1 nodes 274 nps 274000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 138 seldepth 3 multipv 1 score mate -1 nodes 276 nps 276000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 139 seldepth 3 multipv 1 score mate -1 nodes 278 nps 278000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 140 seldepth 3 multipv 1 score mate -1 nodes 280 nps 280000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 141 seldepth 3 multipv 1 score mate -1 nodes 282 nps 282000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 142 seldepth 3 multipv 1 score mate -1 nodes 284 nps 284000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 143 seldepth 3 multipv 1 score mate -1 nodes 286 nps 286000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 144 seldepth 3 multipv 1 score mate -1 nodes 288 nps 288000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 145 seldepth 3 multipv 1 score mate -1 nodes 290 nps 290000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 146 seldepth 3 multipv 1 score mate -1 nodes 292 nps 292000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 147 seldepth 3 multipv 1 score mate -1 nodes 294 nps 294000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 148 seldepth 3 multipv 1 score mate -1 nodes 296 nps 296000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 149 seldepth 3 multipv 1 score mate -1 nodes 298 nps 298000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 150 seldepth 3 multipv 1 score mate -1 nodes 300 nps 300000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 151 seldepth 3 multipv 1 score mate -1 nodes 302 nps 302000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 152 seldepth 3 multipv 1 score mate -1 nodes 304 nps 304000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 153 seldepth 3 multipv 1 score mate -1 nodes 306 nps 306000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 154 seldepth 3 multipv 1 score mate -1 nodes 308 nps 308000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 155 seldepth 3 multipv 1 score mate -1 nodes 310 nps 310000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 156 seldepth 3 multipv 1 score mate -1 nodes 312 nps 312000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 157 seldepth 3 multipv 1 score mate -1 nodes 314 nps 314000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 158 seldepth 3 multipv 1 score mate -1 nodes 316 nps 316000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 159 seldepth 3 multipv 1 score mate -1 nodes 318 nps 318000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 160 seldepth 3 multipv 1 score mate -1 nodes 320 nps 320000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 161 seldepth 3 multipv 1 score mate -1 nodes 322 nps 322000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 162 seldepth 3 multipv 1 score mate -1 nodes 324 nps 324000 hashfull 0 tbhits 0 time 1 pv d7d6 c8c7
+<< info depth 163 seldepth 3 multipv 1 score mate -1 nodes 326 nps 163000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 164 seldepth 3 multipv 1 score mate -1 nodes 328 nps 164000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 165 seldepth 3 multipv 1 score mate -1 nodes 330 nps 165000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 166 seldepth 3 multipv 1 score mate -1 nodes 332 nps 166000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 167 seldepth 3 multipv 1 score mate -1 nodes 334 nps 167000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 168 seldepth 3 multipv 1 score mate -1 nodes 336 nps 168000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 169 seldepth 3 multipv 1 score mate -1 nodes 338 nps 169000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 170 seldepth 3 multipv 1 score mate -1 nodes 340 nps 170000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 171 seldepth 3 multipv 1 score mate -1 nodes 342 nps 171000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 172 seldepth 3 multipv 1 score mate -1 nodes 344 nps 172000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 173 seldepth 3 multipv 1 score mate -1 nodes 346 nps 173000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 174 seldepth 3 multipv 1 score mate -1 nodes 348 nps 174000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 175 seldepth 3 multipv 1 score mate -1 nodes 350 nps 175000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 176 seldepth 3 multipv 1 score mate -1 nodes 352 nps 176000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 177 seldepth 3 multipv 1 score mate -1 nodes 354 nps 177000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 178 seldepth 3 multipv 1 score mate -1 nodes 356 nps 178000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 179 seldepth 3 multipv 1 score mate -1 nodes 358 nps 179000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 180 seldepth 3 multipv 1 score mate -1 nodes 360 nps 180000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 181 seldepth 3 multipv 1 score mate -1 nodes 362 nps 181000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 182 seldepth 3 multipv 1 score mate -1 nodes 364 nps 182000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 183 seldepth 3 multipv 1 score mate -1 nodes 366 nps 183000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 184 seldepth 3 multipv 1 score mate -1 nodes 368 nps 184000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 185 seldepth 3 multipv 1 score mate -1 nodes 370 nps 185000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 186 seldepth 3 multipv 1 score mate -1 nodes 372 nps 186000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 187 seldepth 3 multipv 1 score mate -1 nodes 374 nps 187000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 188 seldepth 3 multipv 1 score mate -1 nodes 376 nps 188000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 189 seldepth 3 multipv 1 score mate -1 nodes 378 nps 189000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 190 seldepth 3 multipv 1 score mate -1 nodes 380 nps 190000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 191 seldepth 3 multipv 1 score mate -1 nodes 382 nps 191000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 192 seldepth 3 multipv 1 score mate -1 nodes 384 nps 192000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 193 seldepth 3 multipv 1 score mate -1 nodes 386 nps 193000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 194 seldepth 3 multipv 1 score mate -1 nodes 388 nps 194000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 195 seldepth 3 multipv 1 score mate -1 nodes 390 nps 195000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 196 seldepth 3 multipv 1 score mate -1 nodes 392 nps 196000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 197 seldepth 3 multipv 1 score mate -1 nodes 394 nps 197000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 198 seldepth 3 multipv 1 score mate -1 nodes 396 nps 198000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 199 seldepth 3 multipv 1 score mate -1 nodes 398 nps 199000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 200 seldepth 3 multipv 1 score mate -1 nodes 400 nps 200000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 201 seldepth 3 multipv 1 score mate -1 nodes 402 nps 201000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 202 seldepth 3 multipv 1 score mate -1 nodes 404 nps 202000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 203 seldepth 3 multipv 1 score mate -1 nodes 406 nps 203000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 204 seldepth 3 multipv 1 score mate -1 nodes 408 nps 204000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 205 seldepth 3 multipv 1 score mate -1 nodes 410 nps 205000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 206 seldepth 3 multipv 1 score mate -1 nodes 412 nps 206000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 207 seldepth 3 multipv 1 score mate -1 nodes 414 nps 207000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 208 seldepth 3 multipv 1 score mate -1 nodes 416 nps 208000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 209 seldepth 3 multipv 1 score mate -1 nodes 418 nps 209000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 210 seldepth 3 multipv 1 score mate -1 nodes 420 nps 210000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 211 seldepth 3 multipv 1 score mate -1 nodes 422 nps 211000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 212 seldepth 3 multipv 1 score mate -1 nodes 424 nps 212000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 213 seldepth 3 multipv 1 score mate -1 nodes 426 nps 213000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 214 seldepth 3 multipv 1 score mate -1 nodes 428 nps 214000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 215 seldepth 3 multipv 1 score mate -1 nodes 430 nps 215000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 216 seldepth 3 multipv 1 score mate -1 nodes 432 nps 216000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 217 seldepth 3 multipv 1 score mate -1 nodes 434 nps 217000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 218 seldepth 3 multipv 1 score mate -1 nodes 436 nps 218000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 219 seldepth 3 multipv 1 score mate -1 nodes 438 nps 219000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 220 seldepth 3 multipv 1 score mate -1 nodes 440 nps 220000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 221 seldepth 3 multipv 1 score mate -1 nodes 442 nps 221000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 222 seldepth 3 multipv 1 score mate -1 nodes 444 nps 222000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 223 seldepth 3 multipv 1 score mate -1 nodes 446 nps 223000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 224 seldepth 3 multipv 1 score mate -1 nodes 448 nps 224000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 225 seldepth 3 multipv 1 score mate -1 nodes 450 nps 225000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 226 seldepth 3 multipv 1 score mate -1 nodes 452 nps 226000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 227 seldepth 3 multipv 1 score mate -1 nodes 454 nps 227000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 228 seldepth 3 multipv 1 score mate -1 nodes 456 nps 228000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 229 seldepth 3 multipv 1 score mate -1 nodes 458 nps 229000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 230 seldepth 3 multipv 1 score mate -1 nodes 460 nps 230000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 231 seldepth 3 multipv 1 score mate -1 nodes 462 nps 231000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 232 seldepth 3 multipv 1 score mate -1 nodes 464 nps 232000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 233 seldepth 3 multipv 1 score mate -1 nodes 466 nps 233000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 234 seldepth 3 multipv 1 score mate -1 nodes 468 nps 234000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 235 seldepth 3 multipv 1 score mate -1 nodes 470 nps 235000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 236 seldepth 3 multipv 1 score mate -1 nodes 472 nps 236000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 237 seldepth 3 multipv 1 score mate -1 nodes 474 nps 237000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 238 seldepth 3 multipv 1 score mate -1 nodes 476 nps 238000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 239 seldepth 3 multipv 1 score mate -1 nodes 478 nps 239000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 240 seldepth 3 multipv 1 score mate -1 nodes 480 nps 240000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 241 seldepth 3 multipv 1 score mate -1 nodes 482 nps 241000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 242 seldepth 3 multipv 1 score mate -1 nodes 484 nps 242000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 243 seldepth 3 multipv 1 score mate -1 nodes 486 nps 243000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 244 seldepth 3 multipv 1 score mate -1 nodes 488 nps 244000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< info depth 245 seldepth 3 multipv 1 score mate -1 nodes 490 nps 245000 hashfull 0 tbhits 0 time 2 pv d7d6 c8c7
+<< bestmove d7d6 ponder c8c7
+>> quit

@@ -1,0 +1,38 @@
+# Phase 5 calibration check: calibrated h32 (T=1.913) vs uncalibrated h32.
+engine:
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase5/models_calibrated/h32/model_export.npz", "--second-model", "", "--no-style", "--name", "nz_h32_cal"]
+
+time_control:
+  mode: movetime
+  movetime_ms: 25
+
+sprt:
+  elo0: -15.0
+  elo1: 15.0
+  alpha: 0.05
+  beta: 0.05
+
+games:
+  max_games_per_opponent: 24
+  max_plies: 100
+
+openings:
+  - "e2e4 e7e5 g1f3 b8c6 f1b5"
+  - "e2e4 e7e5 g1f3 b8c6 f1c4"
+  - "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6"
+  - "e2e4 e7e6 d2d4 d7d5"
+  - "e2e4 c7c6 d2d4 d7d5"
+  - "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6"
+  - "d2d4 d7d5 c2c4 d5c4"
+  - "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7"
+  - "c2c4 e7e5 b1c3 g8f6"
+  - "g1f3 d7d5 c2c4"
+  - "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5"
+
+opponents:
+  - name: nz_h32_uncal
+    command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase5/models/h32/model_export.npz", "--second-model", "", "--no-style", "--name", "nz_h32_uncal"]
+
+output: artifacts/phase5/calib_match.json
+pgn: artifacts/phase5/calib_match.pgn

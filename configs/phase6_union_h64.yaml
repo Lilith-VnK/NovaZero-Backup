@@ -1,0 +1,28 @@
+# Phase 6 union candidate: H64/H64 on leakage-cleaned v4 + GM-vs-GM v3 (407k train rows).
+seed: 202606
+device: auto
+data:
+  out_dir: artifacts/phase6/union_v3
+  prepared: true
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 4096
+  checkpoint_every: 50
+  epochs: 6
+  grad_clip: 1.0
+  log_every: 20
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase6/models/union_h64
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_weight: 1.0
+  weight_decay: 0.0001

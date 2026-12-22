@@ -1,0 +1,126 @@
+{
+ "name": "NovaZero NNUE-style evaluator (Phase 1)",
+ "architecture": {
+  "type": "half-king sparse EmbeddingBag + MLP",
+  "features": 41600,
+  "hidden": 64,
+  "hidden2": 64,
+  "heads": {
+   "wdl": 3,
+   "policy": 1858
+  }
+ },
+ "data": {
+  "dataset": "Lichess/standard-chess-games",
+  "revision": "nova-gm-cc0-v4",
+  "data_manifest_sha256": "859a9676ee04322096b4c5bfdc3671b6a7c75d15dc1fa1af21f75402073281f9",
+  "source_sha256": {
+   "data/year=2024/month=01/train-00000-of-00421.parquet": "a631f3155f9a08b2b4046952c8b8e21ee7bf5eda38a581552991c4d5b115da0b",
+   "data/year=2024/month=01/train-00001-of-00421.parquet": "6e57a127499df553e739217988ebc9db6290be567d54f93d28bcb32c642f1055",
+   "data/year=2024/month=01/train-00002-of-00421.parquet": "6ce098f4dfc6a9c5db80f82c5336cbece706576eb4bd755e558b1953d788862e",
+   "data/year=2024/month=02/train-00000-of-00388.parquet": "7b272ea248053d081cf981bf574ac1157c019f74dfeb72d53ec84497d64e21c3"
+  },
+  "splits": {
+   "train": {
+    "rows": 169057,
+    "clusters": 169055,
+    "sha256": "a172580891d24c0671e8a99392d94751d826360e3c6e345ab4b8111c263fac89",
+    "mean_wdl": [
+     0.46475449204444885,
+     0.0746079757809639,
+     0.46063753962516785
+    ],
+    "by_speed": {
+     "bullet": 136824,
+     "blitz": 30943,
+     "rapid": 1122,
+     "classical": 168
+    },
+    "by_tier": {
+     "gm_gm": 160,
+     "gm_strong": 4315,
+     "titled_titled": 3769,
+     "titled_strong": 42443,
+     "strong_2400": 115820,
+     "strong_2200": 2550
+    },
+    "unique_games": 4184
+   },
+   "val": {
+    "rows": 7117,
+    "clusters": 7117,
+    "sha256": "bb87193f873235bc5b37f00b7d7cbbc5912eee5cb317b43eece53c4ab88f37d6",
+    "mean_wdl": [
+     0.4569340944290161,
+     0.090347059071064,
+     0.4527188539505005
+    ],
+    "by_speed": {
+     "bullet": 5867,
+     "blitz": 1235,
+     "rapid": 15
+    },
+    "by_tier": {
+     "gm_strong": 254,
+     "titled_titled": 345,
+     "titled_strong": 1339,
+     "strong_2400": 5058,
+     "strong_2200": 121
+    },
+    "unique_games": 175
+   },
+   "test": {
+    "rows": 7064,
+    "clusters": 7064,
+    "sha256": "950ae4aff465ead401082dc992686349b5b6e31c717ab095319ea189f2cd32e3",
+    "mean_wdl": [
+     0.4733861982822418,
+     0.05549263954162598,
+     0.4711211919784546
+    ],
+    "by_speed": {
+     "bullet": 6002,
+     "blitz": 937,
+     "rapid": 125
+    },
+    "by_tier": {
+     "gm_strong": 332,
+     "titled_titled": 222,
+     "titled_strong": 1961,
+     "strong_2400": 4499,
+     "strong_2200": 50
+    },
+    "unique_games": 176
+   }
+  }
+ },
+ "training": {
+  "seed": 202606,
+  "steps": 252,
+  "best_val": {
+   "key": 0.9193247089865705,
+   "metrics": {
+    "n": 7117,
+    "wdl_logloss": 0.9193247089865705,
+    "wdl_brier": 0.5611801329700233,
+    "wdl_accuracy": 0.5346353800758746,
+    "policy_ce": 3.050175169269004,
+    "policy_top1": 0.17071799915694816,
+    "policy_top3": 0.33764226499929745
+   },
+   "epoch": 1,
+   "step": 84
+  },
+  "final_val": {
+   "n": 7117,
+   "wdl_logloss": 0.9193247089865705,
+   "wdl_brier": 0.5611801329700233,
+   "wdl_accuracy": 0.5346353800758746,
+   "policy_ce": 3.050175169269004,
+   "policy_top1": 0.17071799915694816,
+   "policy_top3": 0.33764226499929745
+  }
+ },
+ "weights_sha256": "fd09d34e62897fd6146561de46238de0d3dfb892f9823e629c90e6fdf1c921bd",
+ "usage": "numpy inference via novazero.model_eval.ModelEvaluator; not a human-move model"
+}

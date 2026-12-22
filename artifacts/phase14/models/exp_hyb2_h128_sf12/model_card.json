@@ -1,0 +1,197 @@
+{
+ "name": "exp_hyb2_h128_sf12",
+ "arch": "hyb2",
+ "in_size": 14016,
+ "hidden": 128,
+ "hidden2": 32,
+ "scale": 100.0,
+ "config": {
+  "model": {
+   "name": "exp_hyb2_h128_sf12",
+   "arch": "hyb2",
+   "hidden": 128,
+   "hidden2": 32,
+   "scale": 100.0
+  },
+  "data": {
+   "train": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+   "train_cp_key": "cp",
+   "train_wdl_key": "wdl",
+   "val": "artifacts/phase14/datasets/frozen_deep/val.npz",
+   "val_cp_key": "cp",
+   "val_wdl_key": "wdl",
+   "clip_cp": 2000,
+   "test": [
+    "artifacts/phase14/datasets/frozen_deep/test_v4.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b3.npz",
+    "artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz"
+   ]
+  },
+  "train": {
+   "epochs": 12,
+   "batch": 4096,
+   "lr": 0.002,
+   "weight_decay": 1e-05,
+   "huber_beta": 2.0,
+   "wdl_weight": 0.0,
+   "seed": 14,
+   "threads": 12
+  },
+  "out_dir": "artifacts/phase14/models/exp_hyb2_h128_sf12"
+ },
+ "config_path": "configs/phase14_e3_hyb2_h128_sf12.yaml",
+ "best_epoch": 6,
+ "best_val": {
+  "n": 18871,
+  "mae_cp": 160.74,
+  "rmse_cp": 265.94,
+  "bias_cp": -17.54,
+  "pearson": 0.6102,
+  "sign_accuracy": 0.7147,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 68.86,
+    "pearson": 0.5219,
+    "sign_accuracy": 0.7408
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 175.11,
+    "pearson": 0.6175,
+    "sign_accuracy": 0.6983
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 206.89,
+    "pearson": 0.6154,
+    "sign_accuracy": 0.7194
+   }
+  }
+ },
+ "val_metrics": {
+  "n": 18871,
+  "mae_cp": 160.74,
+  "rmse_cp": 265.94,
+  "bias_cp": -17.54,
+  "pearson": 0.6102,
+  "sign_accuracy": 0.7147,
+  "phases": {
+   "opening": {
+    "n": 4340,
+    "mae_cp": 68.86,
+    "pearson": 0.5219,
+    "sign_accuracy": 0.7408
+   },
+   "middlegame": {
+    "n": 8551,
+    "mae_cp": 175.11,
+    "pearson": 0.6175,
+    "sign_accuracy": 0.6983
+   },
+   "endgame": {
+    "n": 5980,
+    "mae_cp": 206.89,
+    "pearson": 0.6154,
+    "sign_accuracy": 0.7194
+   }
+  }
+ },
+ "test_metrics": {
+  "test_v4": {
+   "n": 7064,
+   "mae_cp": 177.12,
+   "rmse_cp": 305.78,
+   "bias_cp": -26.62,
+   "pearson": 0.6501,
+   "sign_accuracy": 0.7466,
+   "phases": {
+    "opening": {
+     "n": 2588,
+     "mae_cp": 73.61,
+     "pearson": 0.5596,
+     "sign_accuracy": 0.7566
+    },
+    "middlegame": {
+     "n": 3713,
+     "mae_cp": 230.54,
+     "pearson": 0.6222,
+     "sign_accuracy": 0.725
+    },
+    "endgame": {
+     "n": 763,
+     "mae_cp": 268.23,
+     "pearson": 0.7385,
+     "sign_accuracy": 0.8178
+    }
+   }
+  },
+  "test_b3": {
+   "n": 7774,
+   "mae_cp": 142.9,
+   "rmse_cp": 221.07,
+   "bias_cp": -14.85,
+   "pearson": 0.5595,
+   "sign_accuracy": 0.7032,
+   "phases": {
+    "opening": {
+     "n": 1258,
+     "mae_cp": 34.19,
+     "pearson": 0.4821,
+     "sign_accuracy": 0.7631
+    },
+    "middlegame": {
+     "n": 3260,
+     "mae_cp": 134.72,
+     "pearson": 0.4946,
+     "sign_accuracy": 0.662
+    },
+    "endgame": {
+     "n": 3256,
+     "mae_cp": 193.1,
+     "pearson": 0.589,
+     "sign_accuracy": 0.7214
+    }
+   }
+  },
+  "test_b4_clean": {
+   "n": 8510,
+   "mae_cp": 151.87,
+   "rmse_cp": 241.5,
+   "bias_cp": -9.07,
+   "pearson": 0.5656,
+   "sign_accuracy": 0.6905,
+   "phases": {
+    "opening": {
+     "n": 1159,
+     "mae_cp": 36.0,
+     "pearson": 0.4899,
+     "sign_accuracy": 0.7317
+    },
+    "middlegame": {
+     "n": 3665,
+     "mae_cp": 143.78,
+     "pearson": 0.4383,
+     "sign_accuracy": 0.6486
+    },
+    "endgame": {
+     "n": 3686,
+     "mae_cp": 196.35,
+     "pearson": 0.6182,
+     "sign_accuracy": 0.7192
+    }
+   }
+  }
+ },
+ "train_rows": 734709,
+ "train_source": "artifacts/phase14/datasets/sf12_wdl/train.npz",
+ "train_source_sha256": "5e63e8e7f3142bb01ed10faac6ac3e7e986b8a463b69248215cb89115926389b",
+ "val_source": "artifacts/phase14/datasets/frozen_deep/val.npz",
+ "val_source_sha256": "275d4837fe38012cf8f8e99c908b6a9bd9d2c28a6eb2aafc0a765eb446dba33f",
+ "nnue_sha256": "9c593e09784347cd5dcae89d90e750fedb3c817b6a94701db998175c67383fb5",
+ "model_pt_sha256": "46ac9d129faa2f064507a833014698561f0723450cc5245cce8beda8b70ef3c5",
+ "seed": 14,
+ "epochs": 12,
+ "elapsed_s": 94.4,
+ "created_utc": "2026-12-20T06:25:44Z"
+}

@@ -1,0 +1,28 @@
+# Controlled ablation: WDL-only H64 trained on the same GM-v2 split/seed as configs/phase6_gm_h64.yaml.
+seed: 202606
+device: auto
+data:
+  out_dir: artifacts/phase6/gm_broadcast_v2
+  prepared: true
+model:
+  features: 41601
+  H: 64
+  H2: 64
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 1024
+  checkpoint_every: 50
+  epochs: 12
+  grad_clip: 1.0
+  log_every: 20
+  lr: 0.0015
+  max_steps: 0
+  out_dir: artifacts/phase6/models/gm_h64_wdl_only
+  policy_weight: 0.0
+  train_policy: false
+  warmup_frac: 0.03
+  wdl_weight: 1.0
+  weight_decay: 0.0001

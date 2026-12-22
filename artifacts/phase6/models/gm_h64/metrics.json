@@ -1,0 +1,796 @@
+{
+ "config_path": "configs/phase6_gm_h64.yaml",
+ "config": {
+  "seed": 202606,
+  "device": "auto",
+  "data": {
+   "out_dir": "artifacts/phase6/gm_broadcast_v2",
+   "prepared": true
+  },
+  "model": {
+   "features": 41601,
+   "H": 64,
+   "H2": 64,
+   "bias_init": 0.25,
+   "init_scale": 0.05,
+   "sparse_grad": false
+  },
+  "train": {
+   "amp": true,
+   "batch_size": 1024,
+   "checkpoint_every": 50,
+   "epochs": 12,
+   "grad_clip": 1.0,
+   "log_every": 20,
+   "lr": 0.0015,
+   "max_steps": 0,
+   "out_dir": "artifacts/phase6/models/gm_h64",
+   "policy_weight": 1.0,
+   "train_policy": true,
+   "warmup_frac": 0.03,
+   "wdl_weight": 1.0,
+   "weight_decay": 0.0001
+  }
+ },
+ "seed": 202606,
+ "device": "cpu",
+ "resumed_from": null,
+ "amp_requested": true,
+ "amp_active": false,
+ "torch_version": "2.16.0+cpu",
+ "params": 2787717,
+ "steps": 1008,
+ "epochs": 12,
+ "train_rows": 85917,
+ "val_rows": 4023,
+ "elapsed_sec": 18.17,
+ "best_val": {
+  "key": 4.115492556896964,
+  "metrics": {
+   "n": 4023,
+   "wdl_logloss": 1.0403012800299645,
+   "wdl_brier": 0.6259782844712241,
+   "wdl_accuracy": 0.47651006711409394,
+   "policy_ce": 3.0751912768669993,
+   "policy_top1": 0.13074819786229183,
+   "policy_top3": 0.2985334327616207
+  },
+  "epoch": 0,
+  "step": 84
+ },
+ "final_val": {
+  "n": 4023,
+  "wdl_logloss": 1.0403012800299645,
+  "wdl_brier": 0.6259782844712241,
+  "wdl_accuracy": 0.47651006711409394,
+  "policy_ce": 3.0751912768669993,
+  "policy_top1": 0.13074819786229183,
+  "policy_top3": 0.2985334327616207
+ },
+ "data_manifest": {
+  "revision": "nova-gm-broadcast-v2",
+  "config": {
+   "revision": "nova-gm-broadcast-v2",
+   "out_dir": "artifacts/phase6/gm_broadcast_v2",
+   "workers": 8,
+   "immutable": true,
+   "dataset": {
+    "id": "Lichess/tournament-chess-games",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Lichess Broadcasts Dataset",
+    "revision": "03e83b60448d1e648f84186c08a2763bac628cdd",
+    "source_glob": "/vercel/sandbox/data/broadcasts/*.parquet"
+   },
+   "filters": {
+    "require_standard": true,
+    "min_plies": 20,
+    "max_plies": 200,
+    "allowed_results": [
+     "1-0",
+     "0-1",
+     "1/2-1/2"
+    ],
+    "excluded_terminations": [
+     "Unplayed",
+     "Unterminated",
+     "Abandoned"
+    ]
+   },
+   "selection": {
+    "seed": 202601,
+    "max_games": 3200,
+    "max_positions": 210000,
+    "max_plies_per_game": 140,
+    "class_caps": {
+     "classical": 1000,
+     "rapid": 900,
+     "blitz": 900,
+     "bullet": 20,
+     "unspecified": 380
+    }
+   },
+   "splits": {
+    "val_frac": 0.15,
+    "test_frac": 0.15
+   }
+  },
+  "config_sha256": "475221bd49ac066fd5387c010e8cb98dde26e12c9d037f27b99aeef3a3adf0cd",
+  "created_utc": "2026-12-18T04:54:21Z",
+  "elapsed_sec": 122.64,
+  "dataset": {
+   "id": "Lichess/tournament-chess-games",
+   "license": "CC-BY-SA-4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Lichess Broadcasts Dataset",
+   "revision": "03e83b60448d1e648f84186c08a2763bac628cdd",
+   "source_glob": "/vercel/sandbox/data/broadcasts/*.parquet"
+  },
+  "sources": {
+   "files": [
+    {
+     "file": "data__year=2020__month=01__train-00000-of-00001.parquet",
+     "bytes": 1374302,
+     "sha256": "19248ebc0bbbd29433eb879114aa1b8a2f9edcdcec8510352b96a70b036ad210",
+     "rows_scanned": 952,
+     "gm_gm_standard": 23
+    },
+    {
+     "file": "data__year=2020__month=02__train-00000-of-00001.parquet",
+     "bytes": 1728236,
+     "sha256": "6a6505a2ecafd6c3cfbbdc2baca012423ba246e5d4cfb9e1db8407479f2601a1",
+     "rows_scanned": 1236,
+     "gm_gm_standard": 25
+    },
+    {
+     "file": "data__year=2020__month=03__train-00000-of-00001.parquet",
+     "bytes": 297674,
+     "sha256": "579b6e8dfc16df7307987fde613910fc3e1c3ec30b1498dabb9b22f9679cfa52",
+     "rows_scanned": 196,
+     "gm_gm_standard": 20
+    },
+    {
+     "file": "data__year=2020__month=04__train-00000-of-00001.parquet",
+     "bytes": 111437,
+     "sha256": "3aff42371911726c2fc8f4d39a085a97348cbe7d5990a11619ca37296b70e619",
+     "rows_scanned": 79,
+     "gm_gm_standard": 79
+    },
+    {
+     "file": "data__year=2020__month=05__train-00000-of-00001.parquet",
+     "bytes": 708221,
+     "sha256": "edda866b933555328df264051bd75accf6e185f45e0ecbc557c16622d01fe116",
+     "rows_scanned": 554,
+     "gm_gm_standard": 489
+    },
+    {
+     "file": "data__year=2020__month=06__train-00000-of-00001.parquet",
+     "bytes": 470979,
+     "sha256": "061eaa2abad708e1735df57200d3bfd77365537bbf80b616f23bcce7e1fbf04b",
+     "rows_scanned": 382,
+     "gm_gm_standard": 234
+    },
+    {
+     "file": "data__year=2020__month=07__train-00000-of-00001.parquet",
+     "bytes": 650057,
+     "sha256": "12c8488e4a549b1a8b6de21f1424fa6aaf669cc50b9b5c10eb2ad25e5ef94146",
+     "rows_scanned": 468,
+     "gm_gm_standard": 311
+    },
+    {
+     "file": "data__year=2020__month=08__train-00000-of-00001.parquet",
+     "bytes": 434967,
+     "sha256": "7198987a58974a26117809196a0848431392be1e6ab1fa52128d526301b212a2",
+     "rows_scanned": 319,
+     "gm_gm_standard": 36
+    },
+    {
+     "file": "data__year=2020__month=09__train-00000-of-00001.parquet",
+     "bytes": 693923,
+     "sha256": "e3e39fb2e2d5a88abaaadf6384876c6be02e42e81a987b639d60b7b383e24a30",
+     "rows_scanned": 543,
+     "gm_gm_standard": 267
+    },
+    {
+     "file": "data__year=2020__month=10__train-00000-of-00001.parquet",
+     "bytes": 994779,
+     "sha256": "b878e3879fb19f995e9647edc393967b0b6665dfa65982effbb34b70bc09930a",
+     "rows_scanned": 730,
+     "gm_gm_standard": 175
+    },
+    {
+     "file": "data__year=2020__month=11__train-00000-of-00001.parquet",
+     "bytes": 529760,
+     "sha256": "c2650548eb193744189a5383f247d0e7d945e07cf23ef05f309158db06fc1463",
+     "rows_scanned": 488,
+     "gm_gm_standard": 29
+    },
+    {
+     "file": "data__year=2020__month=12__train-00000-of-00001.parquet",
+     "bytes": 1632335,
+     "sha256": "e82ff44791b8e8f70178adb7991dbb6f23e70d104c68db6be991c2ff3a9f7dd9",
+     "rows_scanned": 1789,
+     "gm_gm_standard": 56
+    },
+    {
+     "file": "data__year=2021__month=01__train-00000-of-00001.parquet",
+     "bytes": 802649,
+     "sha256": "6ee584320bb473190338a9955bf5b5772187604985b98f2e4dda532c1c91d185",
+     "rows_scanned": 908,
+     "gm_gm_standard": 119
+    },
+    {
+     "file": "data__year=2021__month=02__train-00000-of-00001.parquet",
+     "bytes": 510782,
+     "sha256": "0304b00dd9e356e3811f23ff0fc6e822fdb58a7f95835be55a7bc219b0e1b08f",
+     "rows_scanned": 492,
+     "gm_gm_standard": 63
+    },
+    {
+     "file": "data__year=2021__month=03__train-00000-of-00001.parquet",
+     "bytes": 899256,
+     "sha256": "d9e7e3cef580736522ef314b8bd1e92948a08e2dfa3c6732c6cd03cb35cbc88b",
+     "rows_scanned": 875,
+     "gm_gm_standard": 38
+    },
+    {
+     "file": "data__year=2021__month=04__train-00000-of-00001.parquet",
+     "bytes": 924289,
+     "sha256": "af41612875c511ae7eb7b38911458574acf488e8806bdd24646469635370ce9a",
+     "rows_scanned": 926,
+     "gm_gm_standard": 51
+    },
+    {
+     "file": "data__year=2021__month=05__train-00000-of-00001.parquet",
+     "bytes": 6276360,
+     "sha256": "5041d1a3088fb818b4de2c33d6fbe262db22cd897b7ecbc503141f5b7a36a636",
+     "rows_scanned": 4752,
+     "gm_gm_standard": 912
+    },
+    {
+     "file": "data__year=2021__month=06__train-00000-of-00001.parquet",
+     "bytes": 7103539,
+     "sha256": "e2c604ca112f4a0bedb8781a5a24891059bf46280088b7121f7f2eb200e06544",
+     "rows_scanned": 6629,
+     "gm_gm_standard": 203
+    },
+    {
+     "file": "data__year=2021__month=07__train-00000-of-00001.parquet",
+     "bytes": 11853716,
+     "sha256": "41282c9de5bd4089ad8c39f982578ce6e65163bd909e5ea09c805549b7364514",
+     "rows_scanned": 12899,
+     "gm_gm_standard": 532
+    },
+    {
+     "file": "data__year=2021__month=08__train-00000-of-00001.parquet",
+     "bytes": 27481744,
+     "sha256": "2cd1a281aec9cdd375609012e6adbbcde49b33b6ad6f8bb454dfe4d1113be09c",
+     "rows_scanned": 21478,
+     "gm_gm_standard": 361
+    },
+    {
+     "file": "data__year=2021__month=09__train-00000-of-00001.parquet",
+     "bytes": 11885863,
+     "sha256": "cc9afb66c559c64e39609aadb154bb32d16de8ab09954418f1bc35f827601a49",
+     "rows_scanned": 9896,
+     "gm_gm_standard": 523
+    },
+    {
+     "file": "data__year=2021__month=10__train-00000-of-00001.parquet",
+     "bytes": 12794201,
+     "sha256": "c5493ae1730b783dfe28b173ce7fabc9638acba5aed127649a21d50a41be549a",
+     "rows_scanned": 10930,
+     "gm_gm_standard": 382
+    },
+    {
+     "file": "data__year=2021__month=11__train-00000-of-00001.parquet",
+     "bytes": 16260408,
+     "sha256": "33e990d955aea6fb106cce945e49d062899487220e87e8776053b0945def3bdb",
+     "rows_scanned": 12226,
+     "gm_gm_standard": 85
+    },
+    {
+     "file": "data__year=2021__month=12__train-00000-of-00001.parquet",
+     "bytes": 13196779,
+     "sha256": "d27b44e14bada38c4c7633ae5fe5ad28a7d74980bd68c9725809598e9629192e",
+     "rows_scanned": 10334,
+     "gm_gm_standard": 492
+    },
+    {
+     "file": "data__year=2022__month=01__train-00000-of-00001.parquet",
+     "bytes": 4052799,
+     "sha256": "f507c5e5169ef455baa4e83946a4f0afde3199bad51fcc03a7e94df96c677675",
+     "rows_scanned": 2889,
+     "gm_gm_standard": 210
+    },
+    {
+     "file": "data__year=2022__month=02__train-00000-of-00001.parquet",
+     "bytes": 5004045,
+     "sha256": "ef8d3bc869e7bd368f6ac2bba1afb1e8ae1f0079666a121b9de628c101e98691",
+     "rows_scanned": 3698,
+     "gm_gm_standard": 158
+    },
+    {
+     "file": "data__year=2022__month=03__train-00000-of-00001.parquet",
+     "bytes": 6281220,
+     "sha256": "1f7e88e41a4412a3d66f51c1b3a5e6e462c48e109a5e0ac3332bac673dc49fdb",
+     "rows_scanned": 4709,
+     "gm_gm_standard": 257
+    },
+    {
+     "file": "data__year=2022__month=04__train-00000-of-00001.parquet",
+     "bytes": 9484695,
+     "sha256": "b8da44c9e63e9d2d3967a4dcde1aa38d592945fdaaee902ad926f11ac25dcc45",
+     "rows_scanned": 7149,
+     "gm_gm_standard": 180
+    },
+    {
+     "file": "data__year=2022__month=05__train-00000-of-00001.parquet",
+     "bytes": 8017304,
+     "sha256": "ed5e2b37387e2ee245fff7cb8128b43f74f0bf96cec1b11e7085b102fa1c5051",
+     "rows_scanned": 5695,
+     "gm_gm_standard": 594
+    },
+    {
+     "file": "data__year=2022__month=06__train-00000-of-00001.parquet",
+     "bytes": 9285552,
+     "sha256": "1e14c6db9a2a1fc113e57a992ac72c70f3df2b69276ec43002619bbda7713b11",
+     "rows_scanned": 7588,
+     "gm_gm_standard": 534
+    },
+    {
+     "file": "data__year=2022__month=07__train-00000-of-00001.parquet",
+     "bytes": 18592513,
+     "sha256": "f0390063faf83ca34373963d0a34b9e13e124f2a79455f770df3ad0cf1ed0377",
+     "rows_scanned": 15810,
+     "gm_gm_standard": 393
+    },
+    {
+     "file": "data__year=2022__month=08__train-00000-of-00001.parquet",
+     "bytes": 26183578,
+     "sha256": "866bc506c7d65d25288e8a5507121695d1e4836406b6e3bdc9dd3be79bc19479",
+     "rows_scanned": 19030,
+     "gm_gm_standard": 379
+    },
+    {
+     "file": "data__year=2022__month=09__train-00000-of-00001.parquet",
+     "bytes": 10201172,
+     "sha256": "f908fa15b4ee5681fcb37f8e12bd585ff6f8e115f5578d5a4d4a7bde0219f407",
+     "rows_scanned": 7522,
+     "gm_gm_standard": 249
+    },
+    {
+     "file": "data__year=2022__month=10__train-00000-of-00001.parquet",
+     "bytes": 11702848,
+     "sha256": "fd6340046144befbe37c21abd01ea82eb76b3eb69ac53c66c81c51927cd5cc73",
+     "rows_scanned": 9138,
+     "gm_gm_standard": 331
+    },
+    {
+     "file": "data__year=2022__month=11__train-00000-of-00001.parquet",
+     "bytes": 5338010,
+     "sha256": "d1190dd957513dd834a7ebf097bc0f153f94756058e8b826158c78338569da85",
+     "rows_scanned": 4664,
+     "gm_gm_standard": 565
+    },
+    {
+     "file": "data__year=2022__month=12__train-00000-of-00001.parquet",
+     "bytes": 19332136,
+     "sha256": "0d6a656ff78c461a394ab8992411f1739197cf1458587117d53c30679395e4b0",
+     "rows_scanned": 15158,
+     "gm_gm_standard": 1324
+    },
+    {
+     "file": "data__year=2023__month=01__train-00000-of-00001.parquet",
+     "bytes": 6821084,
+     "sha256": "541caa1f757afef7cd4ece8cc00e9b8d6ad37b95cab10a4a6c432bc72cc5a89c",
+     "rows_scanned": 6673,
+     "gm_gm_standard": 111
+    },
+    {
+     "file": "data__year=2023__month=02__train-00000-of-00001.parquet",
+     "bytes": 8145836,
+     "sha256": "375dacb60510f11c962f114d78d257c6d766e4b8ddedd3087f6355ee53a9f268",
+     "rows_scanned": 7132,
+     "gm_gm_standard": 1063
+    },
+    {
+     "file": "data__year=2023__month=03__train-00000-of-00001.parquet",
+     "bytes": 9458475,
+     "sha256": "446cfd5843e9f32a31e835efc0fb320f747adbe645dd630be7a8307f2c5d471f",
+     "rows_scanned": 6849,
+     "gm_gm_standard": 386
+    },
+    {
+     "file": "data__year=2023__month=04__train-00000-of-00001.parquet",
+     "bytes": 12793508,
+     "sha256": "d7c995d06908f956e33677fe5409002e4ddc8510d6c75d83b9b1e062a242784d",
+     "rows_scanned": 10889,
+     "gm_gm_standard": 388
+    },
+    {
+     "file": "data__year=2023__month=05__train-00000-of-00001.parquet",
+     "bytes": 10845795,
+     "sha256": "7b971096fe0f8868c71e444dd746ca0c8b938f18cee443d08bac464af51028b5",
+     "rows_scanned": 8655,
+     "gm_gm_standard": 372
+    },
+    {
+     "file": "data__year=2023__month=06__train-00000-of-00001.parquet",
+     "bytes": 23077102,
+     "sha256": "262c0104d799a25a68d5947737092b2a7147e987b64f627bc6b292368e922a67",
+     "rows_scanned": 18415,
+     "gm_gm_standard": 1361
+    },
+    {
+     "file": "data__year=2023__month=07__train-00000-of-00001.parquet",
+     "bytes": 32308426,
+     "sha256": "0f54cb5437a50c34d6167921af3217152d2f027db1f27bfaa8fa754c712d7c01",
+     "rows_scanned": 25568,
+     "gm_gm_standard": 334
+    },
+    {
+     "file": "data__year=2023__month=08__train-00000-of-00001.parquet",
+     "bytes": 18457918,
+     "sha256": "0732d648e70bcca85837b063e786f5738109eb1cc13043e7a9b514e1daad48d5",
+     "rows_scanned": 14820,
+     "gm_gm_standard": 432
+    },
+    {
+     "file": "data__year=2023__month=09__train-00000-of-00001.parquet",
+     "bytes": 15119194,
+     "sha256": "a78aeff2a68ddea19d670df4272060feb330f28c34e3a8eb2572c8c869b47b53",
+     "rows_scanned": 12132,
+     "gm_gm_standard": 760
+    },
+    {
+     "file": "data__year=2023__month=10__train-00000-of-00001.parquet",
+     "bytes": 22858428,
+     "sha256": "e636a19f3e854a84a1e3c420387e454e40a490689bced6b48f47813e38f2ad54",
+     "rows_scanned": 18013,
+     "gm_gm_standard": 956
+    },
+    {
+     "file": "data__year=2023__month=11__train-00000-of-00001.parquet",
+     "bytes": 18117538,
+     "sha256": "d65565233d6fffaef4945472ffb8383e104c22493920817b383be2899b9e7055",
+     "rows_scanned": 12397,
+     "gm_gm_standard": 1004
+    },
+    {
+     "file": "data__year=2023__month=12__train-00000-of-00001.parquet",
+     "bytes": 25174973,
+     "sha256": "6df618540ebd502e6b784b5f5e3af96cb618840fea172f5f54e0be117114fe82",
+     "rows_scanned": 17783,
+     "gm_gm_standard": 2460
+    },
+    {
+     "file": "data__year=2024__month=01__train-00000-of-00001.parquet",
+     "bytes": 18274382,
+     "sha256": "ab5ce2c5d4385c70ab171d045afc04d0d23224b8e934c38cd7af35791a8d9c6b",
+     "rows_scanned": 14421,
+     "gm_gm_standard": 391
+    },
+    {
+     "file": "data__year=2024__month=02__train-00000-of-00001.parquet",
+     "bytes": 15216802,
+     "sha256": "884b765acf0058529d6804c4308b49b7c132259cf77ec408e5d0dab2d0f7b44d",
+     "rows_scanned": 12767,
+     "gm_gm_standard": 787
+    },
+    {
+     "file": "data__year=2024__month=03__train-00000-of-00001.parquet",
+     "bytes": 23080910,
+     "sha256": "3f82f1f1c77c2edd2f0d012de60482bc36d7089e86d6edf47176fe62525a77bb",
+     "rows_scanned": 17381,
+     "gm_gm_standard": 542
+    },
+    {
+     "file": "data__year=2024__month=04__train-00000-of-00001.parquet",
+     "bytes": 19269768,
+     "sha256": "79c4fe2dda72b276100d376c052ebc1e17ce3c28bb83aa415cc964f9dcfb3a24",
+     "rows_scanned": 14523,
+     "gm_gm_standard": 515
+    },
+    {
+     "file": "data__year=2024__month=05__train-00000-of-00001.parquet",
+     "bytes": 29758996,
+     "sha256": "7a63bc4dd09cae20dde857c2355fc8633a4a414277c4ca8a522950345caf1510",
+     "rows_scanned": 22611,
+     "gm_gm_standard": 1040
+    },
+    {
+     "file": "data__year=2024__month=06__train-00000-of-00001.parquet",
+     "bytes": 31585051,
+     "sha256": "3bbc62aaacd3d750778bbf5819e0730cb3b04e024c8985020afe115f99dc3723",
+     "rows_scanned": 23580,
+     "gm_gm_standard": 943
+    },
+    {
+     "file": "data__year=2024__month=07__train-00000-of-00001.parquet",
+     "bytes": 45460381,
+     "sha256": "b9cfbe4459b46d048fa2cd126356b49d4e63185996f9c467c2cc8c077ad43684",
+     "rows_scanned": 32778,
+     "gm_gm_standard": 1155
+    },
+    {
+     "file": "data__year=2024__month=08__train-00000-of-00001.parquet",
+     "bytes": 48918154,
+     "sha256": "4b50e571ce5f2e44dcfff4f12783fea4c5f30ecb979bd1a7c23fae26f843a9b8",
+     "rows_scanned": 33225,
+     "gm_gm_standard": 1074
+    },
+    {
+     "file": "data__year=2024__month=09__train-00000-of-00001.parquet",
+     "bytes": 30510856,
+     "sha256": "81796acc16ae48f9e5b5591903df76bbf066fd4ebe769766a585d98731cbace2",
+     "rows_scanned": 21737,
+     "gm_gm_standard": 1029
+    },
+    {
+     "file": "data__year=2024__month=10__train-00000-of-00001.parquet",
+     "bytes": 25515849,
+     "sha256": "036e9a07def22ed1063e070921ea6afb87fce6128d1d7f9f2340df6ddb453cde",
+     "rows_scanned": 19322,
+     "gm_gm_standard": 1112
+    },
+    {
+     "file": "data__year=2024__month=11__train-00000-of-00001.parquet",
+     "bytes": 28871218,
+     "sha256": "ae97d622cdac5410003f98edde768d7d4abe76b4290cc2d6a8b58a577c45f20d",
+     "rows_scanned": 19447,
+     "gm_gm_standard": 972
+    },
+    {
+     "file": "data__year=2024__month=12__train-00000-of-00001.parquet",
+     "bytes": 42980973,
+     "sha256": "c5b636b4c02ac788c9c8a642431495efc909b1ffd7fc578255033af681588b36",
+     "rows_scanned": 30573,
+     "gm_gm_standard": 2327
+    },
+    {
+     "file": "data__year=2025__month=01__train-00000-of-00001.parquet",
+     "bytes": 26067004,
+     "sha256": "3a16238811789f0b7ed91cba78653662b33f1c757065f6f21329d51c6b486f9e",
+     "rows_scanned": 22851,
+     "gm_gm_standard": 514
+    },
+    {
+     "file": "data__year=2025__month=02__train-00000-of-00001.parquet",
+     "bytes": 23587554,
+     "sha256": "193c0f50a9f14fb797a096964332166384290e40d37c47eae253ae34a260cbbf",
+     "rows_scanned": 18834,
+     "gm_gm_standard": 1437
+    },
+    {
+     "file": "data__year=2025__month=03__train-00000-of-00001.parquet",
+     "bytes": 21785519,
+     "sha256": "81a38d13bd8ac6c4896a172d7ecf628231d977139c08a0da8886ee840af9ebfe",
+     "rows_scanned": 16525,
+     "gm_gm_standard": 625
+    },
+    {
+     "file": "data__year=2025__month=04__train-00000-of-00001.parquet",
+     "bytes": 37186604,
+     "sha256": "a743af22f0f54e09bcb6ec3329a5fe7478d8f627bbbdd76d56bbdfdd58227ac9",
+     "rows_scanned": 26464,
+     "gm_gm_standard": 717
+    },
+    {
+     "file": "data__year=2025__month=05__train-00000-of-00001.parquet",
+     "bytes": 32347016,
+     "sha256": "6b79a9f018b3c1e693f36c2c4163bdff37675953d258c3535c1a02386944852d",
+     "rows_scanned": 23738,
+     "gm_gm_standard": 1957
+    },
+    {
+     "file": "data__year=2025__month=06__train-00000-of-00001.parquet",
+     "bytes": 41362893,
+     "sha256": "f99e324f2be539640283cbb058044c1306d2581c5dbf82c0f01462c0db7fc8ff",
+     "rows_scanned": 30185,
+     "gm_gm_standard": 1319
+    },
+    {
+     "file": "data__year=2025__month=07__train-00000-of-00001.parquet",
+     "bytes": 52235587,
+     "sha256": "a28de4486d84294792f47d707f9f7719e2025bf9e60a184b889c2da91ec923a0",
+     "rows_scanned": 38308,
+     "gm_gm_standard": 1111
+    },
+    {
+     "file": "data__year=2025__month=08__train-00000-of-00001.parquet",
+     "bytes": 63410665,
+     "sha256": "77f805f6e72f0ce14e925352b5b05cb18f7acc30aa1437ef537349e57da9f5cf",
+     "rows_scanned": 45335,
+     "gm_gm_standard": 1270
+    },
+    {
+     "file": "data__year=2025__month=09__train-00000-of-00001.parquet",
+     "bytes": 35238499,
+     "sha256": "2ab520bcbad6d7ba18d4f98bae57dcd7d4ff3b5369accca5f58bf6658dd88e98",
+     "rows_scanned": 28536,
+     "gm_gm_standard": 1196
+    },
+    {
+     "file": "data__year=2025__month=10__train-00000-of-00001.parquet",
+     "bytes": 38624571,
+     "sha256": "424fba6c4a3bbf1419dc191a35dc193e80e925528343ed348f7d37555d473079",
+     "rows_scanned": 29670,
+     "gm_gm_standard": 845
+    },
+    {
+     "file": "data__year=2025__month=11__train-00000-of-00001.parquet",
+     "bytes": 34567283,
+     "sha256": "42744c48804a5ea72627ceaf0717ac10ba7c091786ee497f830a192d03b0cff4",
+     "rows_scanned": 25753,
+     "gm_gm_standard": 1454
+    }
+   ],
+   "file_count": 71,
+   "total_bytes": 1222126940
+  },
+  "stats": {
+   "rows_scanned": 931021,
+   "gm_gm_standard_rows": 44638,
+   "audited_games": 44638,
+   "audit_quality_ok": 43742,
+   "fide_both_present": 30035,
+   "titles_gm_both": 44638,
+   "time_class_classical": 6745,
+   "time_class_unspecified": 26540,
+   "time_class_blitz": 5192,
+   "audit_quality_pgn_errors": 303,
+   "time_class_rapid": 6151,
+   "audit_quality_empty": 585,
+   "audit_quality_empty_movetext": 3,
+   "audit_quality_result_mismatch": 5,
+   "time_class_bullet": 10,
+   "dropped_too_long": 581,
+   "dropped_too_short": 759,
+   "dropped_pgn_errors:IllegalMoveError": 303,
+   "dropped_duplicate_game": 286,
+   "dropped_empty": 585,
+   "dropped_result": 316,
+   "dropped_missing_date": 1848,
+   "dropped_empty_movetext": 3,
+   "dropped_result_mismatch": 5,
+   "dropped_termination": 116,
+   "quality_candidates": 39836,
+   "selected_by_class": {
+    "classical": 1000,
+    "rapid": 900,
+    "blitz": 900,
+    "bullet": 9,
+    "unspecified": 380
+   },
+   "selected_games": 2253,
+   "estimated_positions": 199410,
+   "dropped_player_split_conflict": 1047,
+   "selected_after_player_split": 1206,
+   "extraction_errors": 0,
+   "dropped_duplicate_position": 9624,
+   "dropped_cluster_split": 2211
+  },
+  "verification": {
+   "criteria": "WhiteTitle==GM and BlackTitle==GM at game time in Lichess Broadcast PGN header; standard variant; legal PGN parse; result consistency; FIDE ID recorded when present",
+   "titles_gm_both_audited": 44638,
+   "fide_both_present_audited": 30035,
+   "pgn_quality_ok_audited": 43742,
+   "note": "Titles are from the broadcast PGN headers at game time; FIDE IDs are recorded when provided by the broadcast. Games without FIDE IDs remain verified by GM title headers and legal PGN."
+  },
+  "splits": {
+   "train": {
+    "rows": 85917,
+    "unique_games": 1103,
+    "clusters": 85916,
+    "sha256": "cf7ca22a2e21672098179017191b5c954e2f8aea9de0e736e3e8d3ff6394e5e3",
+    "mean_wdl": [
+     0.32142648100852966,
+     0.359870582818985,
+     0.31870293617248535
+    ],
+    "by_time_class": {
+     "classical": 27189,
+     "blitz": 24963,
+     "rapid": 24113,
+     "unspecified": 9564,
+     "bullet": 88
+    },
+    "purpose_counts": {
+     "positional": 36333,
+     "tactical": 26971,
+     "strategic": 26165,
+     "gm_style": 85917,
+     "policy": 85917,
+     "wdl": 85917
+    },
+    "opening_rows": 7328,
+    "endgame_rows": 33133
+   },
+   "val": {
+    "rows": 4023,
+    "unique_games": 53,
+    "clusters": 4023,
+    "sha256": "b74aeeac2acda6411ce1bb7dadd6e8f28780f1d1bb7ecae6cce2cfcda289fe58",
+    "mean_wdl": [
+     0.29281631112098694,
+     0.4153616726398468,
+     0.29182201623916626
+    ],
+    "by_time_class": {
+     "rapid": 1246,
+     "classical": 1024,
+     "unspecified": 516,
+     "blitz": 1237
+    },
+    "purpose_counts": {
+     "positional": 1719,
+     "tactical": 1233,
+     "strategic": 1225,
+     "gm_style": 4023,
+     "policy": 4023,
+     "wdl": 4023
+    },
+    "opening_rows": 313,
+    "endgame_rows": 1562
+   },
+   "test": {
+    "rows": 3567,
+    "unique_games": 47,
+    "clusters": 3567,
+    "sha256": "919f4468c37f8a4cc322737a34bb19cfcc4f5212a6b4d1f86419a863c6bc1d98",
+    "mean_wdl": [
+     0.2811886668205261,
+     0.4409868121147156,
+     0.2778244912624359
+    ],
+    "by_time_class": {
+     "classical": 2006,
+     "rapid": 539,
+     "unspecified": 629,
+     "blitz": 393
+    },
+    "purpose_counts": {
+     "positional": 1516,
+     "tactical": 1109,
+     "strategic": 1152,
+     "gm_style": 3567,
+     "policy": 3567,
+     "wdl": 3567
+    },
+    "opening_rows": 305,
+    "endgame_rows": 1347
+   }
+  },
+  "leakage_check": {
+   "player_overlap": 0,
+   "cluster_overlap": 0,
+   "game_hash_overlap": 0,
+   "fen_overlap": 0,
+   "player_split_unit": "FIDE ID when present else normalized player name",
+   "cluster_key": "first two EPD fields (piece placement + side to move)"
+  },
+  "purpose_legend": {
+   "positional": 1,
+   "tactical": 2,
+   "strategic": 4,
+   "gm_style": 8,
+   "policy": 16,
+   "wdl": 32
+  },
+  "outputs": {
+   "games_selected.jsonl": {
+    "sha256": "aed50e89204176f91fb623dac7023c511ceb333a251413251941a03664601029"
+   },
+   "gm_games_inventory.parquet": {
+    "sha256": "d31fd7bffe830cff1a02640c08bdf16fa14d8612ac46d82d8a9853f1e7f28c9b"
+   }
+  },
+  "attribution": "Derived from the Lichess Broadcasts Dataset (Lichess/tournament-chess-games), licensed CC-BY-SA-4.0. Attribution: Lichess.",
+  "notes": "Purpose masks are deterministic heuristic curriculum tags: tactical = check/capture/checking last move/winning capture/eval swing>=1 pawn; positional/strategic = quiet non-endgame positions; gm_style/policy/wdl = all verified GM-vs-GM positions."
+ },
+ "checkpoint_sha256": "04ae888c95d85210a2fe3db05ffc9c4f06f83ec88424fd7ce41b6ee5d8b46c95",
+ "export_sha256": "a56f185e420e6d887d3948e4c9f1a364823c795e3e2bf23e6c66587c046c0a16",
+ "export_path": "artifacts/phase6/models/gm_h64/model_export.npz",
+ "metrics_jsonl": "artifacts/phase6/models/gm_h64/metrics.jsonl"
+}

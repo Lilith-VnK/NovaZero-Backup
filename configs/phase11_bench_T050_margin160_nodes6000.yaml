@@ -1,0 +1,16 @@
+# Phase 11 E11-3: sharp T=0.5 with ObjectiveMarginCp=160 (candidate width widened toward Phase 5), 6000 nodes.
+engine:
+  name: NovaZero-Phase11-T050-m160
+  command: ["python3", "-m", "novazero.uci", "--model", "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--opt", "ObjectiveMarginCp=160", "--name", "NovaZero-Phase11-T050-m160"]
+time_control:
+  mode: nodes
+  nodes: 6000
+games:
+  max_games_per_opponent: 96
+  max_plies: 120
+sprt: null
+opponents:
+  - name: phase5_release
+    command: ["python3", "-m", "novazero.uci", "--model", "release/NovaZero2_GMStyle/weights/nnue_primary.npz", "--second-model", "release/NovaZero2_GMStyle/weights/nnue_secondary.npz", "--style", "release/NovaZero2_GMStyle/weights/style_head.npz", "--name", "NovaZero-Phase5"]
+output: artifacts/phase11/benchmarks/T050_margin160_nodes6000.json
+pgn: artifacts/phase11/benchmarks/T050_margin160_nodes6000.pgn

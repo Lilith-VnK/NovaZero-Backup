@@ -1,0 +1,26 @@
+{
+ "phase": 10,
+ "experiment_id": "E10-4",
+ "created_utc": "2026-12-19T05:42:00Z",
+ "registered_before_run": true,
+ "prior_evidence": {
+  "E10-2_6000_nodes_vs_phase5": {
+   "T=0.5": {"wdl": "28-64-4", "score": 0.625, "elo": 88.7, "ci95": 38.6, "source": "artifacts/phase10/benchmarks/sweep_T050_nodes6000.json"},
+   "T=0.75": {"wdl": "36-48-12", "score": 0.625, "elo": 88.7, "ci95": 49.0, "source": "artifacts/phase10/benchmarks/sweep_T075_nodes6000.json"},
+   "T=1.0_raw": {"wdl": "20-72-4", "score": 0.5833, "elo": 58.5, "ci95": 33.7, "source": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes6000.json"},
+   "T=2.5093": {"wdl": "8-68-20", "score": 0.4375, "elo": -43.7, "ci95": 37.1, "source": "artifacts/phase10/benchmarks/cal_gate_draw05_nodes6000.json"},
+   "T=4.0": {"wdl": "12-60-24", "score": 0.4375, "elo": -43.7, "ci95": 42.3, "source": "artifacts/phase10/benchmarks/sweep_T400_nodes6000.json"}
+  },
+  "phase9_raw_higher_budget": {
+   "12000_nodes": {"wdl": "19-61-16", "score": 0.5156, "elo": 10.9, "ci95": 42.0, "source": "artifacts/phase9/benchmarks/p9_gate_draw05_nodes12000.json"},
+   "100ms_clean": {"wdl": "21-37-38", "score": 0.4115, "elo": -62.2, "ci95": 54.8, "source": "artifacts/phase9/benchmarks/p9_gate_draw05_movetime100_clean.json"}
+  }
+ },
+ "models": {
+  "T050": "artifacts/phase10/models_scale_sweep/gate_draw05_T050/model_export.npz",
+  "T075": "artifacts/phase10/models_scale_sweep/gate_draw05_T075/model_export.npz"
+ },
+ "hypothesis": "If the evaluation-scale mismatch explains the candidate's budget decay, then WDL-sharpened p9_gate_draw05 (T=0.5 or 0.75) will remain positive vs Phase 5 at 12000 nodes and 100 ms/move, unlike raw T=1.0 which decays to +10.9 and -62.2 Elo.",
+ "protocol": "96 matched games per cell (same 12 openings, colour-swapped pairs, max_plies 120, phase5_release opponent, same secondary model and style head, OMP_NUM_THREADS=1) at 12000 nodes and movetime 100 ms.",
+ "decision_rule": "A candidate is confirmed at a budget only if its 95% Elo CI lower bound vs Phase 5 is > 0. Promotion additionally requires positive/consistent confirmation at both budgets and review of all Phase 9/10 checks; no promotion from a single cell."
+}

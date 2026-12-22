@@ -1,0 +1,331 @@
+{
+ "config_path": "configs/phase5_ablate_h64.yaml",
+ "config": {
+  "data": {
+   "out_dir": "artifacts/phase5/data_gm_v2",
+   "prepared": true
+  },
+  "device": "auto",
+  "model": {
+   "H": 64,
+   "H2": 64,
+   "bias_init": 0.25,
+   "init_scale": 0.05,
+   "sparse_grad": false
+  },
+  "num_threads": 4,
+  "seed": 202502,
+  "train": {
+   "amp": true,
+   "batch_size": 512,
+   "checkpoint_every": 0,
+   "epochs": 8,
+   "grad_clip": 1.0,
+   "log_every": 100,
+   "lr": 0.002,
+   "max_steps": 0,
+   "out_dir": "artifacts/phase5/ablations/h64",
+   "policy_weight": 1.0,
+   "train_policy": true,
+   "warmup_frac": 0.05,
+   "wdl_weight": 1.0,
+   "weight_decay": 0.0001
+  }
+ },
+ "seed": 202502,
+ "device": "cpu",
+ "amp_requested": true,
+ "amp_active": false,
+ "torch_version": "2.16.0+cpu",
+ "params": 2746757,
+ "steps": 2648,
+ "epochs": 8,
+ "train_rows": 169057,
+ "val_rows": 7117,
+ "elapsed_sec": 76.74,
+ "best_val": {
+  "key": 3.889199138307431,
+  "metrics": {
+   "n": 7117,
+   "wdl_logloss": 1.0323241355631214,
+   "wdl_brier": 0.6072938958463231,
+   "wdl_accuracy": 0.5110299283405929,
+   "policy_ce": 2.8568750027443093,
+   "policy_top1": 0.22017704088801462,
+   "policy_top3": 0.3986230153154419
+  },
+  "epoch": 1,
+  "step": 662
+ },
+ "final_val": {
+  "n": 7117,
+  "wdl_logloss": 1.0323241355631214,
+  "wdl_brier": 0.6072938958463231,
+  "wdl_accuracy": 0.5110299283405929,
+  "policy_ce": 2.8568750027443093,
+  "policy_top1": 0.22017704088801462,
+  "policy_top3": 0.3986230153154419
+ },
+ "data_manifest": {
+  "config": {
+   "seed": 202501,
+   "revision": "nova-gm-cc0-v2",
+   "out_dir": "artifacts/phase5/data_gm_v2",
+   "immutable": true,
+   "workers": 8,
+   "dataset": {
+    "id": "Lichess/standard-chess-games",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "hf_revision": "de4e636eddf568a9394cc01fb0b9e1da04a6babf",
+    "shards": [
+     {
+      "path": "/vercel/sandbox/data/lichess_2024_01_part0.parquet",
+      "source": "data/year=2024/month=01/train-00000-of-00421.parquet",
+      "sha256": "a631f3155f9a08b2b4046952c8b8e21ee7bf5eda38a581552991c4d5b115da0b"
+     },
+     {
+      "path": "/vercel/sandbox/data/lichess_2024_01_part1.parquet",
+      "source": "data/year=2024/month=01/train-00001-of-00421.parquet",
+      "sha256": "6e57a127499df553e739217988ebc9db6290be567d54f93d28bcb32c642f1055"
+     },
+     {
+      "path": "/vercel/sandbox/data/lichess_2024_01_part2.parquet",
+      "source": "data/year=2024/month=01/train-00002-of-00421.parquet",
+      "sha256": "6ce098f4dfc6a9c5db80f82c5336cbece706576eb4bd755e558b1953d788862e"
+     },
+     {
+      "path": "/vercel/sandbox/data/lichess_2024_02_part0.parquet",
+      "source": "data/year=2024/month=02/train-00000-of-00388.parquet",
+      "sha256": "7b272ea248053d081cf981bf574ac1157c019f74dfeb72d53ec84497d64e21c3"
+     }
+    ]
+   },
+   "filters": {
+    "exclude_bots": true,
+    "allowed_terminations": [
+     "Normal"
+    ],
+    "excluded_events": [
+     "Rated Correspondence game",
+     "Rated UltraBullet game"
+    ],
+    "allowed_speeds": [
+     "classical",
+     "rapid",
+     "blitz",
+     "bullet"
+    ],
+    "titles": [
+     "GM",
+     "IM",
+     "FM",
+     "WGM",
+     "WIM",
+     "WFM",
+     "CM",
+     "NM",
+     "WNM"
+    ],
+    "min_elo_both": 2400,
+    "fallback_min_elo_both": 2200,
+    "fallback_speeds": [
+     "classical"
+    ],
+    "max_games_per_speed": {
+     "classical": 500,
+     "rapid": 2000,
+     "blitz": 6000,
+     "bullet": 6000
+    },
+    "max_games": 12000,
+    "min_plies": 8,
+    "max_plies": 60
+   },
+   "split": {
+    "val_frac": 0.15,
+    "test_frac": 0.15
+   }
+  },
+  "config_sha256": "43aa4cfe95ee15ee7a975279906008527ce6b6c07004a6038e07ce7b1351e9e9",
+  "revision": "nova-gm-cc0-v2",
+  "created_utc": "2026-12-18T02:48:18Z",
+  "elapsed_sec": 25.94,
+  "dataset": {
+   "id": "Lichess/standard-chess-games",
+   "hf_revision": "de4e636eddf568a9394cc01fb0b9e1da04a6babf",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sources": [
+    {
+     "path": "/vercel/sandbox/data/lichess_2024_01_part0.parquet",
+     "source": "data/year=2024/month=01/train-00000-of-00421.parquet",
+     "sha256": "a631f3155f9a08b2b4046952c8b8e21ee7bf5eda38a581552991c4d5b115da0b",
+     "bytes": 168167168
+    },
+    {
+     "path": "/vercel/sandbox/data/lichess_2024_01_part1.parquet",
+     "source": "data/year=2024/month=01/train-00001-of-00421.parquet",
+     "sha256": "6e57a127499df553e739217988ebc9db6290be567d54f93d28bcb32c642f1055",
+     "bytes": 168319725
+    },
+    {
+     "path": "/vercel/sandbox/data/lichess_2024_01_part2.parquet",
+     "source": "data/year=2024/month=01/train-00002-of-00421.parquet",
+     "sha256": "6ce098f4dfc6a9c5db80f82c5336cbece706576eb4bd755e558b1953d788862e",
+     "bytes": 170108350
+    },
+    {
+     "path": "/vercel/sandbox/data/lichess_2024_02_part0.parquet",
+     "source": "data/year=2024/month=02/train-00000-of-00388.parquet",
+     "sha256": "7b272ea248053d081cf981bf574ac1157c019f74dfeb72d53ec84497d64e21c3",
+     "bytes": 170324630
+    }
+   ]
+  },
+  "selection": {
+   "rows_scanned": 941426,
+   "excluded_strength": 600528,
+   "excluded_termination": 325134,
+   "eligible_raw": 10322,
+   "excluded_event": 1534,
+   "excluded_bot": 2847,
+   "excluded_speed": 1061,
+   "selected_games": 8828,
+   "dropped_speed_cap": 1494,
+   "selected_by_speed": {
+    "bullet": 6000,
+    "blitz": 2697,
+    "rapid": 113,
+    "classical": 18
+   },
+   "selected_by_tier": {
+    "gm_gm": 3,
+    "gm_strong": 262,
+    "titled_titled": 258,
+    "titled_strong": 2225,
+    "strong_2400": 5446,
+    "strong_2200": 634
+   }
+  },
+  "game_stats": {
+   "dropped_player_split": 3885,
+   "positions_kept": 183238,
+   "dropped_duplicate_position": 34938,
+   "dropped_cluster_split": 5444
+  },
+  "parse_errors": {
+   "too_short": 309
+  },
+  "splits": {
+   "train": {
+    "rows": 169057,
+    "clusters": 169055,
+    "sha256": "bf63245824e0fe7624e8efcdae8e1d929af412b93c29b7ee6459f9de1c6ec3fc",
+    "mean_wdl": [
+     0.46475449204444885,
+     0.0746079757809639,
+     0.46063753962516785
+    ],
+    "by_speed": {
+     "bullet": 136824,
+     "blitz": 30943,
+     "rapid": 1122,
+     "classical": 168
+    },
+    "by_tier": {
+     "gm_gm": 160,
+     "gm_strong": 4315,
+     "titled_titled": 3769,
+     "titled_strong": 42443,
+     "strong_2400": 115820,
+     "strong_2200": 2550
+    },
+    "unique_games": 4184
+   },
+   "val": {
+    "rows": 7117,
+    "clusters": 7117,
+    "sha256": "7ef18a3183fbec04f9e658ee569ac36fd710de09a41daa0514c835f04131650a",
+    "mean_wdl": [
+     0.4569340944290161,
+     0.090347059071064,
+     0.4527188539505005
+    ],
+    "by_speed": {
+     "bullet": 5867,
+     "blitz": 1235,
+     "rapid": 15
+    },
+    "by_tier": {
+     "gm_strong": 254,
+     "titled_titled": 345,
+     "titled_strong": 1339,
+     "strong_2400": 5058,
+     "strong_2200": 121
+    },
+    "unique_games": 175
+   },
+   "test": {
+    "rows": 7064,
+    "clusters": 7064,
+    "sha256": "0a9466d2b48ca2bb2225608ded06fa088dd26f56030fe6e795dcd7b4f3348712",
+    "mean_wdl": [
+     0.4733861982822418,
+     0.05549263954162598,
+     0.4711211919784546
+    ],
+    "by_speed": {
+     "bullet": 6002,
+     "blitz": 937,
+     "rapid": 125
+    },
+    "by_tier": {
+     "gm_strong": 332,
+     "titled_titled": 222,
+     "titled_strong": 1961,
+     "strong_2400": 4499,
+     "strong_2200": 50
+    },
+    "unique_games": 176
+   }
+  },
+  "leakage_check": {
+   "shared_players": 0,
+   "shared_position_clusters": 0,
+   "player_overlap_verified": true,
+   "cluster_overlap_verified": true,
+   "split_unit": "player-disjoint games; cluster = piece placement + side to move; exact EPD dedup",
+   "assignment": "md5(seed:player) + tier-priority first-game cluster ownership",
+   "players_per_split": {
+    "train": 2068,
+    "val": 176,
+    "test": 168
+   },
+   "games_per_split": {
+    "train": 4562,
+    "val": 192,
+    "test": 189
+   },
+   "dates_per_split": {
+    "train": {
+     "2024-02-01": 1226,
+     "2024-01-01": 3336
+    },
+    "val": {
+     "2024-01-01": 140,
+     "2024-02-01": 52
+    },
+    "test": {
+     "2024-01-01": 146,
+     "2024-02-01": 43
+    }
+   }
+  },
+  "notes": "Direct GM-vs-GM games are scarce in random CC0 shards; they are included first (tier 0), then GM-vs-strong (tier 1), titled games (tier 2/3) and 2400+ games (tier 4). WDL is from the side-to-move perspective; policy is one-hot on the played legal move. Titles and ratings are the Lichess dataset fields; no ChessFENS rows are used."
+ },
+ "checkpoint_sha256": "8d894740af1a18faf3397bfa14e0c2f7d1d16226347e6c6db169290deca56dba",
+ "export_sha256": "8967dd0ddb97b4a81fe1ce0b77e75b1dd2f3a0b4469ff16af9a041a8b905219f",
+ "export_path": "artifacts/phase5/ablations/h64/model_export.npz",
+ "metrics_jsonl": "artifacts/phase5/ablations/h64/metrics.jsonl"
+}

@@ -1,0 +1,31 @@
+# Phase 6 validation smoke derived from configs/phase5_train_gpu.yaml.
+# Same model/data/shape hyperparameters; reduced steps and a separate out_dir so
+# Phase 5 artifacts are preserved. Run on CPU-only workspace; full GPU recipe is
+# configs/phase5_train_gpu.yaml (1x A100 80GB, ~minutes) or configs/phase6_train_h128_cpu.yaml.
+seed: 202503
+device: auto
+data:
+  out_dir: artifacts/phase5/data_gm_v4
+  prepared: true
+model:
+  features: 41601
+  H: 128
+  H2: 128
+  bias_init: 0.25
+  init_scale: 0.05
+  sparse_grad: false
+train:
+  amp: true
+  batch_size: 8192
+  checkpoint_every: 6
+  epochs: 1
+  grad_clip: 1.0
+  log_every: 1
+  lr: 0.0015
+  max_steps: 12
+  out_dir: artifacts/phase6/gpu_smoke
+  policy_weight: 1.0
+  train_policy: true
+  warmup_frac: 0.03
+  wdl_weight: 1.0
+  weight_decay: 0.0001

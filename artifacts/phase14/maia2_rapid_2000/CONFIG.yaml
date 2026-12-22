@@ -1,0 +1,135 @@
+benchmark: novazero_phase14_vs_maia2_rapid_2000
+created_utc: '2026-12-20T16:17:52.036783+00:00'
+hypothesis: Among distinct Phase 14 NNUE checkpoints, clean SF12/WDL candidates outscore
+  superseded pre-fix checkpoints against Maia-2 Rapid conditioned at 2000 under a
+  fixed 10+0 clock; the primary metric is NovaZero score percentage.
+stopping_rule: Fixed 200 games per model (100 White + 100 Black over 100 paired openings);
+  no optional stopping or peeking.
+maia2:
+  model: Maia-2 Rapid
+  asset: models/rapid_model.pt
+  sha256: 65aae8465eed5e65df66a24ea7370715579f9e5435098d06fe18bdb1e267e997
+  size_bytes: 279704570
+  elo_self: 2000
+  elo_oppo: 2000
+  rating_bucket: '>=2000'
+  sampling_method: deterministic argmax over official legal-move-masked policy distribution
+    (temperature 0.0)
+  temperature: 0.0
+  legal_move_masking: maia2.inference.inference_each (_masked_softmax over legal moves)
+  search: none (pure Maia-2 policy; no Stockfish/alpha-beta/other evaluator)
+  seed: 0
+  package_version: 0.11.0
+  model_source: https://huggingface.co/shermansiu/maia2-rapid (original/model.pt,
+    hash verified against official CSSLab asset rapid_model.pt)
+time_control:
+  name: 10+0
+  initial_ms: 600000
+  increment_ms: 0
+  white_clock_ms: 600000
+  black_clock_ms: 600000
+  uci_go_template: go wtime {wtime} btime {btime} winc 0 binc 0
+  nova_soft_budget_policy: clock-proportional UCI stop at max(100 ms, remaining_ms*0.0015);
+    hard forfeit when elapsed exceeds remaining clock; no fixed movetime/nodes
+  soft_fraction: 0.0015
+  soft_min_ms: 100
+  time_forfeit_enforced: true
+engine:
+  binary: experimental/phase14/engine/nz14
+  binary_sha256: 469a917bd000bfdc3bd88d57c145ba0ac4b0e40d9ee41c9ec604ad0a5ded0042
+  options:
+    Hash: 64
+    EvalFile: per-model verified nnue.nz14
+  identity_verification:
+    fen: r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+    check: engine NNUE eval must equal round(python reference eval) within 1 cp
+    per_game: true
+  search_configuration_identical_all_candidates: true
+  time_management_policy_identical_all_candidates: true
+protocol:
+  openings_file: openings/openings_100.json
+  openings_sha256: 0fe18959bb426b66b979330b0dcbb66f7fc06de8fed6ff6c1330765c23ec34e2
+  openings_count: 100
+  games_per_model: 200
+  games_as_white: 100
+  games_as_black: 100
+  pairing: 'for each opening index: one game NovaZero White vs Maia2 Black, one game
+    NovaZero Black vs Maia2 White'
+  stages:
+    smoke:
+      openings: 2
+      games_per_model: 4
+    screening:
+      openings: 10
+      games_per_model: 20
+    full:
+      openings: 100
+      games_per_model: 200
+  workers_default: 16
+  max_plies: 400
+  max_plies_rule: draw adjudication only if no chess termination before 400 plies;
+    recorded explicitly
+  record_seed: 20261220
+statistics:
+  primary_metric: paired score percentage vs Maia-2 (points / games)
+  paired_unit: opening index (two color-reversed games clustered per opening)
+  elo_estimate: -400*log10(1/score - 1)
+  ci_method: 95% percentile bootstrap over opening clusters (10000 resamples, seed
+    20261220)
+  significance: two-sided paired cluster z-test vs score 0.5; color imbalance paired
+    z-test
+  bootstrap_seed: 20261220
+  bootstrap_resamples: 10000
+environment:
+  python: 3.11.2
+  platform: Linux-4.19.0-gvisor-x86_64-with-glibc2.36
+  cpu_count: 16
+  torch: 2.16.0+cpu
+  python_chess: 1.11.2
+  numpy: 2.4.6
+models:
+- model_id: clean_exp_hyb2_h128_sf12
+  nnue_path: artifacts/phase14/models_clean/exp_hyb2_h128_sf12/nnue.nz14
+  sha256: 879b489f0112cd25baa3b87a874f80ab7a0a1d440cde6b2039ce8b47beb7ccdf
+  provenance_class: clean_candidate
+  evaluable: true
+- model_id: clean_exp_hyb_h128_sf12
+  nnue_path: artifacts/phase14/models_clean/exp_hyb_h128_sf12/nnue.nz14
+  sha256: 137d02c662c1e306d4497ceef167428b98564beb82cf4216bdf167f54428d93a
+  provenance_class: clean_candidate
+  evaluable: true
+- model_id: clean_exp_hyb_h128_sf12_wdl
+  nnue_path: artifacts/phase14/models_clean/exp_hyb_h128_sf12_wdl/nnue.nz14
+  sha256: 24b15536d0fa5246078bf2127ef176c95447f6c7d06ded9852e53e3a283c8b12
+  provenance_class: clean_candidate
+  evaluable: true
+- model_id: exp_hyb2_h128_sf10
+  nnue_path: artifacts/phase14/models/exp_hyb2_h128_sf10/nnue.nz14
+  sha256: 599ffd18a5c4ee249dc8a673a90f1b310243ebabbc8490311976a47100713713
+  provenance_class: superseded_pre_fix
+  evaluable: true
+- model_id: exp_hyb2_h128_sf12
+  nnue_path: artifacts/phase14/models/exp_hyb2_h128_sf12/nnue.nz14
+  sha256: 9c593e09784347cd5dcae89d90e750fedb3c817b6a94701db998175c67383fb5
+  provenance_class: superseded_pre_fix
+  evaluable: true
+- model_id: exp_hyb_h128_sf12
+  nnue_path: artifacts/phase14/models/exp_hyb_h128_sf12/nnue.nz14
+  sha256: 9ccb937e65cc5d44a6348b56b96d0ccce2fd0cf8384f962d3b628d8c401baeba
+  provenance_class: superseded_pre_fix
+  evaluable: true
+- model_id: exp_hyb_h128_sf12_wdl
+  nnue_path: artifacts/phase14/models/exp_hyb_h128_sf12_wdl/nnue.nz14
+  sha256: d51513e4eb23d479e93ed9370616129561ab52a8a4e3935559bbee71e8f5351a
+  provenance_class: superseded_pre_fix
+  evaluable: true
+- model_id: smoke_hyb2
+  nnue_path: artifacts/phase14/models/smoke_hyb2/nnue.nz14
+  sha256: 422999065bf1a0a96d5fb98d8d20045976adaa4470b5d6a90c1e9efbad20de57
+  provenance_class: smoke_test
+  evaluable: true
+- model_id: smoke_hybrid
+  nnue_path: artifacts/phase14/models/smoke_hybrid/nnue.nz14
+  sha256: 5204fa858ea87f987000b8a2fdee76bf45c0be1ad44abba4b8e67eda7edc4e9e
+  provenance_class: smoke_test
+  evaluable: true

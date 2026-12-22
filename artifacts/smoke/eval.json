@@ -1,0 +1,74 @@
+{
+ "split": "test (frozen; not read by training)",
+ "n_test": 2800,
+ "config": "configs/smoke.yaml",
+ "model_export_sha256": "76ccb89b7c24faeda0e7eda1af4ecb90a9bdcd27e7167612a469757557946e20",
+ "model_metrics": {
+  "n": 2800,
+  "wdl_logloss": 1.0803703308105468,
+  "wdl_brier": 0.23994529587881905,
+  "wdl_accuracy": 0.5475,
+  "policy_ce": 3.062145821707589,
+  "policy_top1": 0.13071428571428573,
+  "policy_top3": 0.2985714285714286
+ },
+ "baselines": {
+  "constant_prior": {
+   "prior": [
+    0.2703571319580078,
+    0.4296073317527771,
+    0.30003607273101807
+   ],
+   "wdl_logloss": 1.0796270370483398,
+   "wdl_brier": 0.2393418699502945,
+   "wdl_accuracy": 0.55
+  },
+  "uniform_policy": {
+   "policy_ce": 3.1544899940490723,
+   "policy_top1": 0.06739204736202455,
+   "policy_top3": 0.17735471351464507
+  },
+  "classical_eval": {
+   "logistic_logloss_vs_expected_score": 0.6198220181433095
+  }
+ },
+ "delta_vs_constant_prior": {
+  "wdl_logloss": 0.0007432937622069424,
+  "wdl_brier": 0.0006034259285245536
+ },
+ "delta_vs_uniform_policy": {
+  "policy_ce": -0.09234417234148307,
+  "policy_top1": 0.06332223835226118
+ },
+ "eval_metrics_vs_val": {
+  "final_val": {
+   "n": 2881,
+   "wdl_logloss": 1.0781156572357147,
+   "wdl_brier": 0.2521976045915047,
+   "wdl_accuracy": 0.5501561957653592,
+   "policy_ce": 3.0162640577883657,
+   "policy_top1": 0.14543561263450192,
+   "policy_top3": 0.3123915307185005
+  }
+ },
+ "ablation_wdl_only_vs_joint": {
+  "hypothesis": "H3: joint policy+WDL training does not hurt WDL metrics vs WDL-only",
+  "joint": {
+   "wdl_logloss": 1.0803703308105468,
+   "wdl_brier": 0.23994529587881905,
+   "wdl_accuracy": 0.5475,
+   "policy_top1": 0.13071428571428573
+  },
+  "wdl_only": {
+   "wdl_logloss": 1.0722267285935874,
+   "wdl_brier": 0.24726341748063824,
+   "wdl_accuracy": 0.5282887886150642
+  },
+  "note": "wdl_only uses its own model.pt; metrics recomputed on its val split in that run",
+  "wdl_only_test": {
+   "wdl_logloss": 1.0781306566510882,
+   "wdl_brier": 0.2369786058153425,
+   "wdl_accuracy": 0.5264285714285715
+  }
+ }
+}

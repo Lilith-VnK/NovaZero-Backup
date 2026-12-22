@@ -1,0 +1,31 @@
+# NovaZero Phase 14: Stockfish relabeling (deeper cp + WDL labels).
+teacher:
+  binary: tools/stockfish/stockfish/stockfish-linux-x86-64-universal
+  threads_per_worker: 1
+  hash_mb: 32
+  workers: 8
+  show_wdl: true
+  clip_cp: 2000
+  chunk_size: 2000
+  seed: 14
+datasets:
+  - name: sf12_wdl_train
+    source: artifacts/phase13/datasets/expanded_sf10/train.npz
+    out: artifacts/phase14/datasets/sf12_wdl/train.npz
+    depth: 12
+  - name: frozen_deep_val
+    source: artifacts/phase12/datasets/nnue_sf10/val.npz
+    out: artifacts/phase14/datasets/frozen_deep/val.npz
+    depth: 14
+  - name: frozen_deep_test_v4
+    source: artifacts/phase12/datasets/nnue_sf10/test_v4.npz
+    out: artifacts/phase14/datasets/frozen_deep/test_v4.npz
+    depth: 14
+  - name: frozen_deep_test_b3
+    source: artifacts/phase12/datasets/nnue_sf10/test_b3.npz
+    out: artifacts/phase14/datasets/frozen_deep/test_b3.npz
+    depth: 14
+  - name: frozen_deep_test_b4_clean
+    source: artifacts/phase13/datasets/test_b4_clean.npz
+    out: artifacts/phase14/datasets/frozen_deep/test_b4_clean.npz
+    depth: 14

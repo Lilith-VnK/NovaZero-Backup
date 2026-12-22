@@ -1,0 +1,37 @@
+# Isolated copy of configs/maia_bench.yaml for the three legacy series that were
+# never run (phase1_classical, phase5_official, phase7_candidate).
+# Identical protocol parameters (100 games/level, movetime 100 ms, max_plies 120,
+# frozen 50-opening bank, seed 20261218, all five Maia levels). Only out_dir is
+# changed so the canonical benchmarks/maia/results Phase 13 artifacts stay intact.
+out_dir: artifacts/phase13/h128_vs_h256_large_gauntlet/maia_legacy/results
+lc0: tools/lc0/lc0
+weights_dir: benchmarks/maia/weights
+seed: 20261218
+matches:
+  - series: phase1_classical
+    version: NovaZero1_GMStyle
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - release/NovaZero1_GMStyle/NovaZero1_GMStyle
+    nova_options: {}
+  - series: phase5_official
+    version: NovaZero2_GMStyle
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - release/NovaZero2_GMStyle/NovaZero2_GMStyle
+    nova_options: {}
+  - series: phase7_candidate
+    version: NovaZero-Phase7-union_h64_draw05
+    checkpoint_sha256: manifest_recorded
+    games: 100
+    movetime_ms: 100
+    max_plies: 120
+    nova_command:
+      - artifacts/phase13/h128_vs_h256_large_gauntlet/maia_legacy/run_phase7_uci.sh
+    nova_options: {}
