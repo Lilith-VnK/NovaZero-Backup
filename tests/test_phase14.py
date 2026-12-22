@@ -352,3 +352,339 @@ def test_uci_cand_analyse_sends_go_prefix(tmp_path):
         assert mv == "a2a3" and info["nodes"] == 5 and info["depth"] == 1
     finally:
         cand.close()
+
+
+_FAKE_TOURNAMENT_ENGINE = r'''#!{python}
+import sys
+import threading
+
+import chess
+
+lock = threading.Lock()
+board = chess.Board()
+best = None
+timer = None
+
+
+def pick_move():
+    for m in board.legal_moves:
+        return m.uci()
+    return "0000"
+
+
+def finish():
+    global best, timer
+    with lock:
+        if best is None:
+            return
+        mv = best
+        best = None
+        timer = None
+    print("info depth 1 nodes 10 score cp 0 pv " + mv, flush=True)
+    print("bestmove " + mv, flush=True)
+
+
+while True:
+    line = sys.stdin.readline()
+    if not line:
+        break
+    line = line.strip()
+    if line == "uci":
+        print("uciok", flush=True)
+    elif line == "isready":
+        print("readyok", flush=True)
+    elif line.startswith("position fen "):
+        board = chess.Board(line[len("position fen "):])
+    elif line.startswith("position startpos"):
+        board = chess.Board()
+        parts = line.split(" moves ")
+        if len(parts) > 1:
+            for u in parts[1].split():
+                board.push(chess.Move.from_uci(u))
+    elif line == "eval":
+        print("NNUE eval 50", flush=True)
+    elif line.startswith("go "):
+        with lock:
+            best = pick_move()
+            timer = threading.Timer(5.0, finish)
+            timer.daemon = True
+            timer.start()
+    elif line == "stop":
+        with lock:
+            if timer is not None:
+                timer.cancel()
+                timer = None
+        finish()
+    elif line == "quit":
+        break
+'''
+
+
+def _read_events(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text().splitlines():
+        if line.strip():
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+
+def test_all_vs_all_runner_pause_resume_requeues_aborted_games(tmp_path):
+    """Regression: pausing mid-game must requeue aborted games, not finalize an empty pairing."""
+    import yaml
+
+    data_dir = tmp_path / "tournament"
+    (data_dir / "configs").mkdir(parents=True)
+    engine = tmp_path / "fake_engine.py"
+    engine.write_text(_FAKE_TOURNAMENT_ENGINE.replace("{python}", sys.executable))
+    engine.chmod(0o755)
+    model_a = tmp_path / "model_a.nnue"
+    model_b = tmp_path / "model_b.nnue"
+    model_a.write_bytes(b"fake-model-a")
+    model_b.write_bytes(b"fake-model-b")
+    openings = [{
+        "index": 0, "name": "Test opening", "family": "1.e4",
+        "moves": ["e2e4", "e7e5"], "source": "test_fixture",
+    }]
+    openings_path = data_dir / "configs/openings_test.json"
+    openings_path.write_text(json.dumps(openings))
+    verify_fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    config = {
+        "schema_version": 1,
+        "mode": "test",
+        "data_dir": str(data_dir),
+        "engine": {
+            "binary": str(engine),
+            "binary_sha256": sha256_file(engine),
+            "uci_options": {"Hash": 16, "Threads": 1},
+            "identity_verification": {"fen": verify_fen, "tolerance_cp": 1, "per_game": True},
+        },
+        "time_control": {
+            "label": "test", "initial_ms": 600000, "increment_ms": 0,
+            "soft_fraction": 0.00001, "soft_min_ms": 20, "hard_forfeit": True, "max_plies": 80,
+        },
+        "openings": {
+            "file": "configs/openings_test.json",
+            "sha256": sha256_file(openings_path),
+            "base_opening_indices": [0],
+            "extension_opening_indices": [],
+            "base_games_per_pairing": 2,
+            "extended_games_per_pairing": 2,
+        },
+        "tournament": {
+            "protocol": "round_robin_all_vs_all", "registered_models": 2,
+            "pairings_expected": 1, "base_games_expected": 2, "max_games_expected": 2,
+            "workers": 2, "settings_identical_all_candidates": True,
+        },
+        "adaptive_extension": {
+            "enabled": False, "trigger_ci_includes_zero": True, "trigger_abs_elo_below": 35.0,
+            "trigger_elo_ci_width_above": 100.0, "bootstrap_resamples": 100,
+            "bootstrap_seed": 7, "alpha": 0.05,
+        },
+        "statistics": {
+            "confidence": 0.95, "alpha": 0.05,
+            "bootstrap_resamples_pairwise": 100, "bootstrap_resamples_bradley_terry": 100,
+            "bootstrap_resamples_live": 100, "bootstrap_seed": 7,
+            "multiple_comparison": "holm_bonferroni", "elo_scale": 400.0,
+            "paired_unit": "opening (two color-reversed games)",
+        },
+        "models": [
+            {"model_id": mid, "nnue_path": str(path), "sha256": sha256_file(path),
+             "eligibility": "CLEAN", "arch": "hybrid", "in_size": 1728, "hidden": 128,
+             "hidden2": 32, "parameter_count": 1, "expected_eval_cp": 50}
+            for mid, path in (("model_a", model_a), ("model_b", model_b))
+        ],
+        "pairings": [{
+            "pairing_id": "p01",
+            "pairing_dir": "p01__model_a__vs__model_b",
+            "model_a": "model_a",
+            "model_b": "model_b",
+        }],
+    }
+    cfg_path = data_dir / "configs/tournament_config.yaml"
+    cfg_path.write_text(yaml.safe_dump(config, sort_keys=False))
+    events_path = data_dir / "events/events.jsonl"
+    state_path = data_dir / "tournament_state.json"
+    cmd_path = data_dir / "control/command.json"
+
+    runner = REPO / "experimental/phase14/tools/all_vs_all_runner.py"
+    proc = subprocess.Popen(
+        [sys.executable, str(runner), "--config", str(cfg_path)],
+        cwd=str(REPO), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    )
+    try:
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            if any(e.get("type") == "move_played" for e in _read_events(events_path)):
+                break
+            assert proc.poll() is None, proc.stdout.read() if proc.stdout else ""
+            time.sleep(0.02)
+        else:
+            pytest.fail("runner never played a move before pause")
+
+        cmd_path.parent.mkdir(parents=True, exist_ok=True)
+        cmd_path.write_text(json.dumps({
+            "cmd_seq": 1, "action": "pause", "ts_ms": int(time.time() * 1000), "source": "test",
+        }))
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            st = json.loads(state_path.read_text()) if state_path.exists() else {}
+            if st.get("status") == "paused":
+                break
+            assert proc.poll() is None, proc.stdout.read() if proc.stdout else ""
+            time.sleep(0.02)
+        else:
+            pytest.fail("runner did not reach paused state")
+
+        cmd_path.write_text(json.dumps({
+            "cmd_seq": 2, "action": "resume", "ts_ms": int(time.time() * 1000), "source": "test",
+        }))
+        try:
+            out, _ = proc.communicate(timeout=60)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            out, _ = proc.communicate()
+            pytest.fail(f"runner did not complete after resume:\n{out}")
+        assert proc.returncode == 0, out
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+
+    st = json.loads(state_path.read_text())
+    assert st["status"] == "completed"
+    index = [json.loads(l) for l in (data_dir / "statistics/games_index.jsonl").read_text().splitlines() if l.strip()]
+    assert {g["game_id"] for g in index} == {"p01__o000__wA", "p01__o000__wB"}
+    for g in index:
+        assert g["result"] in ("1-0", "0-1", "1/2-1/2")
+        pgn = data_dir / g["pgn_path"]
+        assert pgn.exists() and "[Result " in pgn.read_text()
+        rec = json.loads((data_dir / g["game_path"]).read_text())
+        assert len(rec["moves"]) == rec["plies"] - 2 and rec["plies"] >= 3
+    events = [e.get("type") for e in _read_events(events_path)]
+    for needed in ("game_aborted", "tournament_paused", "tournament_resumed", "tournament_completed"):
+        assert needed in events, f"missing {needed}"
+    pairing = json.loads((data_dir / "matches/p01__model_a__vs__model_b/pairing.json").read_text())
+    assert pairing["status"] == "completed"
+    assert pairing["games_completed"] == 2
+
+
+def _analyze_fixture():
+    strength = {"model_a": 3, "model_b": 2, "model_c": 1}
+    edges = [("model_a", "model_b"), ("model_a", "model_c"), ("model_b", "model_c")]
+    games = []
+    for pi, (mi, mj) in enumerate(edges, 1):
+        for oi in range(4):
+            for tag in ("wA", "wB"):
+                white_is_a = tag == "wA"
+                white, black = (mi, mj) if white_is_a else (mj, mi)
+                if oi == 3:
+                    result = "1/2-1/2"
+                else:
+                    result = "1-0" if strength[white] > strength[black] else "0-1"
+                games.append({
+                    "game_id": f"p{pi:02d}__o{oi:03d}__{tag}", "pairing_id": f"p{pi:02d}",
+                    "pairing_dir": f"p{pi:02d}__{mi}__vs__{mj}", "model_a": mi, "model_b": mj,
+                    "white": white, "black": black, "white_is_a": white_is_a, "color_tag": tag,
+                    "opening_idx": oi, "result": result,
+                    "termination": "checkmate" if result != "1/2-1/2" else "max_plies",
+                    "winner": "white" if result == "1-0" else ("black" if result == "0-1" else None),
+                    "plies": 60, "engine_plies": 58, "duration_s": 50.0,
+                    "illegal_by": None, "crash_by": None, "time_forfeit_by": None,
+                    "summary": {
+                        "white_think_ms": 25000.0, "black_think_ms": 25000.0,
+                        "white_move_count": 29, "black_move_count": 29,
+                        "white_avg_move_ms": 862.1, "black_avg_move_ms": 862.1,
+                        "white_nodes": 2900000, "black_nodes": 2900000,
+                        "white_nodes_move_count": 29, "black_nodes_move_count": 29,
+                        "white_avg_nodes": 100000.0, "black_avg_nodes": 100000.0,
+                    },
+                })
+    model_meta = {
+        "model_a": {"eligibility": "CLEAN", "arch": "hybrid", "sha256": "a"},
+        "model_b": {"eligibility": "CLEAN", "arch": "hybrid", "sha256": "b"},
+        "model_c": {"eligibility": "EXPERIMENTAL", "arch": "hybrid", "sha256": "c"},
+    }
+    config = {
+        "models": [{"model_id": m, "eligibility": model_meta[m]["eligibility"],
+                    "arch": "hybrid"} for m in ("model_a", "model_b", "model_c")],
+        "engine": {"binary": "experimental/phase14/engine/nz14", "binary_sha256": "e",
+                   "uci_options": {"Hash": 64, "Threads": 1}},
+        "openings": {"sha256": "o"},
+        "time_control": {"label": "10+0", "initial_ms": 600000, "increment_ms": 0,
+                         "soft_fraction": 0.0015, "soft_min_ms": 100, "max_plies": 400},
+        "tournament": {"settings_identical_all_candidates": True},
+        "statistics": {
+            "alpha": 0.05, "bootstrap_seed": 123,
+            "bootstrap_resamples_pairwise": 200, "bootstrap_resamples_bradley_terry": 200,
+            "multiple_comparison": "holm_bonferroni",
+        },
+    }
+    return games, config, model_meta
+
+
+def test_all_vs_all_analysis_statistics_and_reports(tmp_path):
+    from experimental.phase14.tools import all_vs_all_analyze as ava
+
+    games, config, model_meta = _analyze_fixture()
+    stats = ava.compute_statistics(games, config, model_meta, openings_count=4,
+                                   provisional=False)
+    assert stats["games_completed"] == 24
+    order = [r["model_id"] for r in stats["leaderboard"]]
+    assert order == ["model_a", "model_b", "model_c"]
+    assert stats["leaderboard"][0]["elo"] > stats["leaderboard"][1]["elo"] > stats["leaderboard"][2]["elo"]
+    assert abs(sum(stats["bradley_terry"]["ratings"].values())) < 1e-6
+    ab = stats["pairwise"]["model_a|model_b"]
+    assert ab["games"] == 8
+    assert (ab["wins_a"], ab["draws"], ab["losses_a"]) == (6, 2, 0)
+    assert ab["score_pct_a"] == 87.5
+    assert ab["stronger"] == "model_a"
+    assert ab["significant_after_holm"] is True
+    assert ab["score_diff_ci95"][0] > 0
+    top = stats["leaderboard"][0]
+    assert 0 < top["score_ci95_low"] < top["score_ci95_high"] <= 100
+    assert top["significantly_beats"] == ["model_b", "model_c"]
+    assert stats["leaderboard"][2]["significantly_loses_to"] == ["model_a", "model_b"]
+    rs = stats["ranking_summary"]
+    assert rs["observed_strongest"] == "model_a"
+    assert rs["statistically_established_best"] is True
+    assert rs["strongest_clean"] == "model_a"
+    assert rs["weakest_valid"] == "model_c"
+    assert rs["top_group_not_significantly_beaten_by_leader"] == ["model_a"]
+    assert stats["methods"]["bootstrap_seed"] == 123
+    assert stats["provisional"] is False
+
+    data_dir = tmp_path / "all_vs_all"
+    (data_dir / "statistics").mkdir(parents=True)
+    audit = {
+        "passed": True, "failures": [], "data_dir": "artifacts/phase14/all_vs_all",
+        "checks": {"demo_check": {"ok": True}},
+        "summary": {
+            "pairings": 3, "extended_pairings": 0,
+            "preservation": {
+                "release": {"baseline": {"sha256": "r"}, "now": {"sha256": "r"}},
+                "backup": {"baseline": {"sha256": "b"}, "now": {"sha256": "b"}},
+                "artifacts_phase14_existing": {"baseline": {"sha256": "p"}, "now": {"sha256": "p"}},
+                "stable_model_sha256": {"baseline": "s", "now": "s"},
+                "maia2_benchmark_results_sha256": {"baseline": "m", "now": "m"},
+            },
+        },
+    }
+    manifest = {"config_sha256": "cfg"}
+    written = ava.write_outputs(data_dir, stats, audit, config, manifest, provisional=False)
+    for name in ("STATISTICS.json", "RANKING.csv", "PAIRWISE_MATRIX.csv",
+                 "PAIRWISE_COMPARISONS.csv", "PROTOCOL_AUDIT.json", "FINAL_REPORT.md"):
+        assert (data_dir / name).exists(), name
+    assert (data_dir / "reports/FINAL_REPORT.html").exists()
+    assert (data_dir / "statistics/STATISTICS.json").exists()
+    assert not any(k.endswith("reports/phase14_all_vs_all.html") for k in written)
+    parsed = json.loads((data_dir / "STATISTICS.json").read_text())
+    assert parsed["provisional"] is False
+    csv_text = (data_dir / "RANKING.csv").read_text().splitlines()
+    assert csv_text[0].startswith("rank,model_id,eligibility")
+    assert len(csv_text) == 4
+    report = (data_dir / "FINAL_REPORT.md").read_text()
+    assert "model_a" in report and "Statistically established as best" in report

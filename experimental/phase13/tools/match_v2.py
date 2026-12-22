@@ -41,7 +41,14 @@ def parse_tc(text: str) -> dict:
         return {"kind": "nodes", "nodes": int(val)}
     if kind == "movetime":
         return {"kind": "movetime", "movetime_ms": float(val)}
-    raise SystemExit(f"unknown time control {text!r} (use nodes:N or movetime:MS)")
+    if kind == "clock":
+        init_s, _, inc_s = val.partition("+")
+        initial_ms = int(round(float(init_s) * 1000))
+        increment_ms = int(round(float(inc_s) * 1000)) if inc_s else 0
+        if initial_ms <= 0:
+            raise SystemExit(f"clock time control needs a positive initial time, got {text!r}")
+        return {"kind": "clock", "initial_ms": initial_ms, "increment_ms": increment_ms}
+    raise SystemExit(f"unknown time control {text!r} (use nodes:N, movetime:MS or clock:SEC+INC)")
 
 
 def opening_bank(name: str) -> list[list[str]]:
@@ -297,6 +304,12 @@ def play_game(job: dict) -> dict:
     moves: list[str] = []
     cand_times: list[float] = []
     opp_times: list[float] = []
+    if tc["kind"] == "clock":
+        if tc_opp["kind"] != "clock":
+            raise ValueError("clock time control requires both sides to use clock")
+        clocks = {"cand": int(tc["initial_ms"]), "opp": int(tc_opp["initial_ms"])}
+    else:
+        clocks = {}
     for side in ("cand", "opp"):
         side_name = "candidate" if side == "cand" else "opponent"
         cmd = job[f"{side_name}_cmd"]
@@ -338,11 +351,23 @@ def play_game(job: dict) -> dict:
             proc.send(initial_position_command(initial_fen, history))
             tcs = tc if cand_turn else tc_opp
             mt = tcs.get("movetime_ms", 0) / 1000.0 if tcs["kind"] == "movetime" else 0.0
-            go = f"go nodes {tcs['nodes']}" if tcs["kind"] == "nodes" else f"go movetime {int(tcs['movetime_ms'])}"
+            if tcs["kind"] == "nodes":
+                go = f"go nodes {tcs['nodes']}"
+                wait_timeout = max(30.0, mt * 30 + 10)
+            elif tcs["kind"] == "movetime":
+                go = f"go movetime {int(tcs['movetime_ms'])}"
+                wait_timeout = max(30.0, mt * 30 + 10)
+            else:
+                w_clock = clocks["cand"] if cand_white else clocks["opp"]
+                b_clock = clocks["opp"] if cand_white else clocks["cand"]
+                w_inc = tc["increment_ms"] if cand_white else tc_opp["increment_ms"]
+                b_inc = tc_opp["increment_ms"] if cand_white else tc["increment_ms"]
+                go = f"go wtime {w_clock} btime {b_clock} winc {w_inc} binc {b_inc}"
+                wait_timeout = max(5.0, clocks[who] / 1000.0 + 5.0)
             proc.send(go)
             ts = time.perf_counter()
             try:
-                line = proc.wait_for(lambda s: s.startswith("bestmove "), timeout=max(30.0, mt * 30 + 10))
+                line = proc.wait_for(lambda s: s.startswith("bestmove "), timeout=wait_timeout)
             except Exception as exc:
                 forfeits[side_name] = True
                 if "timeout" in str(exc).lower():
@@ -359,6 +384,14 @@ def play_game(job: dict) -> dict:
                 if dt > mt * 1.5 + 0.15:
                     overruns[side_name] += 1
                 if dt > mt * 3.0 + 0.5:
+                    forfeits[side_name] = True
+                    time_forfeits[side_name] = True
+                    term = f"time_forfeit:{side_name}"
+                    winner = "black" if board.turn == chess.WHITE else "white"
+                    break
+            elif tcs["kind"] == "clock":
+                clocks[who] -= int(round(dt * 1000))
+                if clocks[who] <= 0:
                     forfeits[side_name] = True
                     time_forfeits[side_name] = True
                     term = f"time_forfeit:{side_name}"
@@ -561,6 +594,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--pgn", default="")
     ap.add_argument("--transcript-dir", default="")
+    ap.add_argument("--resume-jsonl", default="",
+                    help="append each finished game as a JSON line and skip already recorded games on rerun")
     args = ap.parse_args(argv)
 
     def env_of(text):
@@ -601,14 +636,56 @@ def main(argv=None) -> int:
             })
             gid += 1
 
+    config_fingerprint = hashlib.sha256(json.dumps({
+        "protocol": PROTOCOL, "candidate": args.candidate_name, "opponent": args.opponent_name,
+        "candidate_cmd": args.candidate_cmd, "opponent_cmd": args.opponent_cmd,
+        "candidate_env": args.candidate_env, "opponent_env": args.opponent_env,
+        "candidate_options": cand_opts, "opponent_options": opp_opts,
+        "tc": tc, "tc_opp": tc_opp, "games": args.games, "seed": args.seed,
+        "openings": args.openings, "max_plies": args.max_plies, "initial_fen": args.initial_fen,
+        "bank_sha": hashlib.sha256(json.dumps(bank).encode()).hexdigest(),
+    }, sort_keys=True, default=str).encode()).hexdigest()
+
+    resume_path = Path(args.resume_jsonl) if args.resume_jsonl else None
+    existing: dict[int, dict] = {}
+    resume_fh = None
+    if resume_path is not None:
+        resume_path.parent.mkdir(parents=True, exist_ok=True)
+        if resume_path.exists() and resume_path.stat().st_size > 0:
+            for line in resume_path.read_text().splitlines():
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                if item.get("_header"):
+                    if item.get("config_fingerprint") != config_fingerprint:
+                        raise SystemExit("resume jsonl belongs to a different match configuration")
+                    continue
+                existing[int(item["game"])] = item
+        else:
+            resume_fh = open(resume_path, "w")
+            resume_fh.write(json.dumps({"_header": True, "config_fingerprint": config_fingerprint}) + "\n")
+            resume_fh.flush()
+        if resume_fh is None:
+            resume_fh = open(resume_path, "a")
+
+    pending = [j for j in jobs if j["game"] not in existing]
     t0 = time.perf_counter()
-    ctx = mp.get_context("spawn")
-    with ctx.Pool(args.workers) as pool:
-        records = []
-        for rec in pool.imap_unordered(play_game, jobs):
-            records.append(rec)
-            print(f"game {rec['game']:3d} score={rec['score']} plies={rec['plies']:3d} "
-                  f"{rec['termination']} wall={rec['wall_seconds']}s", flush=True)
+    try:
+        if pending:
+            ctx = mp.get_context("spawn")
+            with ctx.Pool(args.workers) as pool:
+                for rec in pool.imap_unordered(play_game, pending):
+                    existing[int(rec["game"])] = rec
+                    if resume_fh is not None:
+                        resume_fh.write(json.dumps(rec) + "\n")
+                        resume_fh.flush()
+                        os.fsync(resume_fh.fileno())
+                    print(f"game {rec['game']:3d} score={rec['score']} plies={rec['plies']:3d} "
+                          f"{rec['termination']} wall={rec['wall_seconds']}s", flush=True)
+    finally:
+        if resume_fh is not None:
+            resume_fh.close()
+    records = [existing[g] for g in sorted(existing) if 0 <= g < args.games]
     records.sort(key=lambda r: r["game"])
     wins = sum(1 for r in records if r["score"] == 1.0)
     losses = sum(1 for r in records if r["score"] == 0.0)
@@ -622,7 +699,12 @@ def main(argv=None) -> int:
     for r in records:
         by_opening.setdefault(str(r["opening_index"]), []).append(r)
     per_opening = {k: _aggregate(v) for k, v in sorted(by_opening.items(), key=lambda kv: int(kv[0]))}
-    tc_label = f"{tc['nodes']} nodes/move" if tc["kind"] == "nodes" else f"{tc['movetime_ms']:g} ms/move"
+    if tc["kind"] == "nodes":
+        tc_label = f"{tc['nodes']} nodes/move"
+    elif tc["kind"] == "movetime":
+        tc_label = f"{tc['movetime_ms']:g} ms/move"
+    else:
+        tc_label = f"{tc['initial_ms'] / 1000:g}+{tc['increment_ms'] / 1000:g}"
     meta0 = next((r["engine_meta"] for r in records
                   if r.get("engine_meta", {}).get("cand") and r.get("engine_meta", {}).get("opp")), {})
     summary = {
